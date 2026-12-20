@@ -44,7 +44,10 @@ int ifwin_mostra(struct Screen *scr, const char *nome, const struct BitMap *bm,
 /* PORT (13/11/26): immagini non IFF con datatypes.library */
 int ifwin_mostra_datatype(struct Screen *scr, const char *nome, int idx, int tot);
 /* PORT 1.1.1: lo stesso su uno schermo suo (scelta "schermo dedicato") */
-int ifwin_mostra_datatype_schermo(const char *nome, int idx, int tot);
+/* PORT 1.1.2: a schermo pieno; attesa = decimi di secondo, 0 = finche' si vuole */
+int ifwin_mostra_datatype_schermo(const char *nome, int idx, int tot, int attesa);
+/* PORT 1.1.2: sfondo nero dello Show multiplo, nel modo del Workbench (o NULL) */
+struct Screen *ifwin_schermo_nero(void);
 int ifwin_mostra_profonda(struct Screen *scr, const char *nome,
                           const UBYTE *body, ULONG bodylen, int w, int h,
                           int depth, int comp, int masking, int idx, int tot);

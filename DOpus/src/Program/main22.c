@@ -1226,7 +1226,9 @@ functionloop:
                             config->viewbits&VIEWBITS_SHOWBLACK &&
                             !(ifwin_finestra_preferita() &&
                               ifwin_possibile(Window->WScreen))) {
-                            if (blankscreen=OpenScreen((struct NewScreen *)&blank_scr))
+                            /* PORT 1.1.2: nero nel modo del Workbench, se si puo' */
+                            if (!(blankscreen=ifwin_schermo_nero()) &&
+                                (blankscreen=OpenScreen((struct NewScreen *)&blank_scr)))
                                 SetRGB4(&blankscreen->ViewPort,0,0,0,0);
                             setnullpointer(Window);
                             pt=0;

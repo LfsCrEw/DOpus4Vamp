@@ -222,7 +222,8 @@ char *name;
         }
         /* PORT 1.1.1 (30/11/26): "schermo dedicato" (o schermo di DOpus non
            RTG): prima qui non si apriva nulla, ora uno schermo suo */
-        else if ((a=ifwin_mostra_datatype_schermo(picturename,showpic_index,showpic_total)))
+        else if ((a=ifwin_mostra_datatype_schermo(picturename,showpic_index,showpic_total,
+                                                  config->showdelay*10)))
             retcode=(a==2)?-1:1;
         goto endiff;
     }

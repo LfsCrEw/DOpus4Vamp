@@ -567,7 +567,7 @@ A_ttiva
 ;O_n
 ;
 VS_G_TDET
-D_ettagliata
+Dettag_liata
 ;D_etailed
 ;
 VS_G_DRAWER
@@ -1680,9 +1680,17 @@ Con_fig
 ;
 VS_G_AVVIOULT
 _Ultime usate
-;_Last used
+;La_st used
 ;
 VS_P_AVVIO
 Config: le cartelle scritte in Config, System, Startup; dove non ce n'e' una, l'ultima usata. Ultime usate: sempre quelle che avevi lasciato aperte.
 ;Config: the drawers set in Config, System, Startup; where none is set, the last one used. Last used: always the drawers you left open.
+;
+VS_G_MISC
+Mist_e
+;Misce_llaneous
+;
+VS_T_MISC
+Miste
+;Miscellaneous
 ;

@@ -56,12 +56,21 @@ More sound formats
 Last drawers
   * The last drawers are saved while you work, not only when you quit: a
     reset with DOpus open no longer loses them.
-  * Vampire Center, Diagnostics, "Start drawers": the ones set in Config
+  * Vampire Center, new Miscellaneous page, "Start drawers": the ones set
+    in Config
     (as before) or always the last ones used. A drawer that no longer
     exists is replaced by its parent.
 
 Copy and paste
   * Also in the fields of the Disk, Icon and Print windows.
+
+Pictures
+  * "Dedicated screen" now shows PNG, JPEG and the other datatypes full
+    screen, like the original viewer: no window, black background. Click or
+    Return = next, ESC or right button = stop. Big pictures scroll with the
+    mouse at the edges, by dragging, with the arrows or the wheel. The delay
+    set in Config works here too.
+  * The black screen between pictures no longer changes the screen mode.
 
 Keyboard
   * cursor.frame = always | keys | never in DirectoryOpus.opts: keys shows
@@ -505,12 +514,21 @@ Altri formati audio
 Ultime cartelle
   * Le ultime cartelle si salvano mentre lavori, non solo uscendo: un
     reset con DOpus aperto non le perde piu'.
-  * Vampire Center, Diagnostica, "Cartelle all'avvio": quelle della Config
+  * Vampire Center, nuova pagina Miste, "Cartelle all'avvio": quelle della
+    Config
     (come prima) o sempre le ultime usate. Se una cartella non c'e' piu'
     si apre quella che la conteneva.
 
 Copia e incolla
   * Anche nei campi delle finestre Disk, Icon e Print.
+
+Immagini
+  * Lo "Schermo dedicato" mostra PNG, JPEG e gli altri datatype a schermo
+    pieno, come il visore originale: niente finestra, sfondo nero. Clic o
+    Invio = avanti, ESC o tasto destro = ferma. Le immagini grandi scorrono
+    col mouse ai bordi, trascinando, con le frecce o la rotella. Vale anche
+    l'attesa scelta in Config.
+  * Lo schermo nero fra un'immagine e l'altra non cambia piu' risoluzione.
 
 Tastiera
   * cursor.frame = always | keys | never in DirectoryOpus.opts: con keys

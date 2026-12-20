@@ -346,3 +346,5 @@ VS_AVVIO_ULT	die zuletzt benutzten
 VS_G_AVVIOCFG	Kon_fig
 VS_G_AVVIOULT	_Letzte
 VS_P_AVVIO	Konfig: die Verzeichnisse aus Config, System, Startup; wo keines steht, das zuletzt benutzte. Letzte: immer die zuletzt offenen.
+VS_G_MISC	Versc_hiedenes
+VS_T_MISC	Verschiedenes

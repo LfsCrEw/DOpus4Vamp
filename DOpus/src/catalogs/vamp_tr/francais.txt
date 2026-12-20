@@ -282,7 +282,7 @@ VS_AX_ON	ACTIVÉ : DOpus utilise l'AMMX
 VS_AX_OFF	DÉSACTIVÉ : DOpus utilise le 68k
 VS_AX_NO080	68k (pas de 68080)
 VS_G_AX_AUDIO	A_udio oui/non
-VS_G_AX_PIC	_Visionneuse oui/non
+VS_G_AX_PIC	Vi_sionneuse oui/non
 VS_P_AMMX4	Les interrupteurs choisissent seulement ce que DOpus utilise pour Play et Show.
 VS_P_AMMX5	"identiques" = mêmes octets que le 68k. Gain = 68k/AMMX.
 VS_UNDO_NIENTE	Annuler : rien à annuler
@@ -346,3 +346,5 @@ VS_AVVIO_ULT	les derniers utilisés
 VS_G_AVVIOCFG	Confi_g
 VS_G_AVVIOULT	Derni_ers
 VS_P_AVVIO	Config : les répertoires de Config, System, Startup ; s'il n'y en a pas, le dernier utilisé. Derniers : toujours ceux laissés ouverts.
+VS_G_MISC	Di_vers
+VS_T_MISC	Divers

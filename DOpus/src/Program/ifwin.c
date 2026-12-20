@@ -38,7 +38,9 @@
 #include <exec/memory.h>
 #include <dos/dos.h>
 #include <intuition/intuition.h>
+#include <intuition/intuitionbase.h>
 #include <intuition/screens.h>
+#include <devices/inputevent.h>
 #include <graphics/gfx.h>
 #include <proto/exec.h>
 #include <proto/dos.h>
@@ -56,6 +58,7 @@
 #include "chunky.h"
 #include "ammx_uso.h"     /* PORT 1.1: piani -> chunky in AMMX */
 #include "trace.h"
+extern void setnullpointer();
 extern char *showpic_nome;   /* PORT (13/11/26): nome vero dentro un archivio */
 
 /* Base della libreria: la dichiara proto/Picasso96.h, la definisce qui. */
@@ -78,6 +81,17 @@ struct Library *P96Base = NULL;
 #define IFWIN_RK_DOWN   0x4D
 #define IFWIN_RK_RIGHT  0x4E
 #define IFWIN_RK_LEFT   0x4F
+#define IFWIN_RK_WSU    0x7A    /* rotella, codici del sistema ... */
+#define IFWIN_RK_WGIU   0x7B
+#define IFWIN_NM_WSU    0x101   /* ... e di NewMouse (newmouse.h)  */
+#define IFWIN_NM_WGIU   0x102
+
+/* PORT 1.1.2 (20/12/26, utente): "schermo dedicato" = immagine a schermo
+   PIENO, come il visore del 1992: niente bordi ne' barre, sfondo nero,
+   puntatore nascosto. Lo accende solo ifwin_mostra_datatype_schermo().
+   ifwin_attesa = decimi di secondo prima di passare oltre (Config, 0 = mai). */
+static int ifwin_pieno = 0;
+static int ifwin_attesa = 0;
 
 struct ifwin_ctx {
     struct Window    *win;
@@ -305,6 +319,12 @@ static void ifwin_misura(int img, int vista, int canalina, int *pos, int *len)
    titolo della finestra. Rimettere 1 per riaverla. */
 #define IFWIN_STRISCIA 0
 
+/* tutto nero: lo sfondo dello schermo pieno attorno all'immagine */
+static void ifwin_nero(struct RastPort *rp, int w, int h)
+{
+    p96RectFill(rp, 0, 0, (UWORD)(w - 1), (UWORD)(h - 1), 0);
+}
+
 static void ifwin_disegna(struct ifwin_ctx *c)
 {
     struct Window *win;
@@ -449,6 +469,7 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
        TUTTA la serie dello Show (prima ESC chiudeva solo l'immagine e la
        serie andava avanti fino in fondo). Clic e Q = solo "prossima". */
     int               esci = 0;
+    int               pieno = ifwin_pieno, tic = 0;
     WORD              ultx = 0, ulty = 0, primox = 0, primoy = 0;
 
     c.win = NULL;
@@ -493,7 +514,21 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
                 showpic_nome ? showpic_nome : (nome ? (char *)FilePart((STRPTR)nome) : "immagine"), (long)w, (long)h, (long)depth);
 
     TraceLine("ifwin: apro la finestra");
-    win = OpenWindowTags(NULL,
+    if (pieno)
+        win = OpenWindowTags(NULL,
+            WA_CustomScreen, (ULONG)scr,
+            WA_Left,         0,
+            WA_Top,          0,
+            WA_Width,        (ULONG)scr->Width,
+            WA_Height,       (ULONG)scr->Height,
+            WA_Flags,        WFLG_BACKDROP | WFLG_BORDERLESS | WFLG_ACTIVATE |
+                             WFLG_RMBTRAP | WFLG_REPORTMOUSE,
+            WA_IDCMP,        IDCMP_REFRESHWINDOW | IDCMP_VANILLAKEY | IDCMP_RAWKEY |
+                             IDCMP_MOUSEBUTTONS | IDCMP_MOUSEMOVE |
+                             IDCMP_INTUITICKS | IDCMP_INACTIVEWINDOW,
+            TAG_END);
+    else
+        win = OpenWindowTags(NULL,
             WA_CustomScreen, (ULONG)scr,
             WA_InnerWidth,   (ULONG)ww,
             WA_InnerHeight,  (ULONG)wh,
@@ -520,7 +555,7 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
     }
 
     c.win = win;
-    WindowToFront(win);
+    if (!pieno) WindowToFront(win);
     ActivateWindow(win);
 
     /* servono le barre? si decide sui bordi veri, dopo l'apertura */
@@ -534,6 +569,7 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
     c.servh = (w > (c.vpw - (c.servv ? IFWIN_SB : 0)));
     c.servv = (h > (c.vph - (c.servh ? IFWIN_SB : 0)));
     c.servh = (w > (c.vpw - (c.servv ? IFWIN_SB : 0)));
+    if (pieno) c.servh = c.servv = 0;
 
     if (IFWIN_STRISCIA && c.tot > 1) {
         c.pbuf = (UBYTE *)AllocMem((ULONG)c.vpw * 4 * c.byteppx, MEMF_PUBLIC);
@@ -559,8 +595,17 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
 
     TraceLine((c.servh || c.servv) ? "ifwin: barre disegnate (nostre, non gadget)"
                                     : "ifwin: immagine intera, niente barre");
+    if (pieno) {
+        setnullpointer(win);
+        ifwin_nero(win->RPort, win->Width, win->Height);
+    }
     ifwin_disegna(&c);
-    TraceLine("ifwin: finestra aperta");
+    if (pieno) {
+        /* lo schermo e' nato dietro: si mostra solo a disegno finito */
+        ScreenToFront(scr);
+        ActivateWindow(win);
+    }
+    TraceLine(pieno ? "ifwin: immagine a schermo pieno" : "ifwin: finestra aperta");
 
     {
         ULONG sig = 1L << win->UserPort->mp_SigBit;
@@ -572,6 +617,7 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
             while ((msg = (struct IntuiMessage *)GetMsg(win->UserPort))) {
                 ULONG cls  = msg->Class;
                 UWORD code = msg->Code;
+                UWORD qual = msg->Qualifier;
                 WORD  mx   = msg->MouseX;
                 WORD  my   = msg->MouseY;
                 int   x0   = win->BorderLeft;
@@ -586,24 +632,36 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
 
                     case IDCMP_REFRESHWINDOW:
                         BeginRefresh(win);
+                        if (pieno) ifwin_nero(win->RPort, win->Width, win->Height);
                         ifwin_disegna(&c);
                         EndRefresh(win, TRUE);
                         break;
 
                     case IDCMP_VANILLAKEY:
                         if (code == 27) { fatto = 1; esci = 1; }
-                        else if (code == 'q' || code == 'Q') fatto = 1;
+                        else if (code == 'q' || code == 'Q' || code == 13) fatto = 1;
                         break;
 
                     case IDCMP_RAWKEY:
                         if (!(code & 0x80)) {
-                            int muovi = 0;
+                            int muovi = 0, px = IFWIN_PASSO, py = IFWIN_PASSO;
+
+                            /* come nel 1992: Maiusc = una schermata, Ctrl = in fondo */
+                            if (qual & IEQUALIFIER_CONTROL) { px = c.w; py = c.h; }
+                            else if (qual & (IEQUALIFIER_LSHIFT | IEQUALIFIER_RSHIFT)) {
+                                if (c.vpw > 40) px = c.vpw - 20;
+                                if (c.vph > 40) py = c.vph - 20;
+                            }
 
                             switch (code) {
-                                case IFWIN_RK_UP:    c.oy -= IFWIN_PASSO; muovi = 1; break;
-                                case IFWIN_RK_DOWN:  c.oy += IFWIN_PASSO; muovi = 1; break;
-                                case IFWIN_RK_LEFT:  c.ox -= IFWIN_PASSO; muovi = 1; break;
-                                case IFWIN_RK_RIGHT: c.ox += IFWIN_PASSO; muovi = 1; break;
+                                case IFWIN_RK_WSU:
+                                case IFWIN_NM_WSU:   c.oy -= 3 * IFWIN_PASSO; muovi = 1; break;
+                                case IFWIN_RK_WGIU:
+                                case IFWIN_NM_WGIU:  c.oy += 3 * IFWIN_PASSO; muovi = 1; break;
+                                case IFWIN_RK_UP:    c.oy -= py; muovi = 1; break;
+                                case IFWIN_RK_DOWN:  c.oy += py; muovi = 1; break;
+                                case IFWIN_RK_LEFT:  c.ox -= px; muovi = 1; break;
+                                case IFWIN_RK_RIGHT: c.ox += px; muovi = 1; break;
                                 case IFWIN_RK_ESC:   fatto = 1; esci = 1; break;
                                 default: break;
                             }
@@ -648,6 +706,44 @@ static int ifwin_finestra(struct Screen *scr, const char *nome, ULONG *rgb,
                                DOpus riprende e la finestra si chiude da sola. */
                             if (mouse == 3 && !mosso) fatto = 1;
                             mouse = 0;
+                        }
+                        break;
+
+                    case IDCMP_INACTIVEWINDOW:
+                        /* come nel 1992: se si passa a un altro schermo il
+                           visore si chiude (non resta nascosto a bloccare
+                           DOpus); se e' un caso, si riprende la tastiera */
+                        if (win->Flags & WFLG_WINDOWACTIVE) break;   /* gia' ripresa */
+                        if (IntuitionBase->ActiveScreen != scr) { fatto = 1; esci = 1; }
+                        else ActivateWindow(win);
+                        break;
+
+                    case IDCMP_INTUITICKS:
+                        if (ifwin_attesa > 0 && mouse == 0 && ++tic >= ifwin_attesa) {
+                            fatto = 1;
+                            break;
+                        }
+                        /* immagine piu' grande dello schermo: il mouse contro
+                           un bordo la fa scorrere, come l'AutoScroll di prima */
+                        if (mouse == 0) {
+                            int vx = c.ox, vy = c.oy, dx = c.w - c.vpw, dy = c.h - c.vph;
+
+                            if (dx > 0) {
+                                if (mx <= 0) vx -= c.vpw / 20;
+                                else if (mx >= win->Width - 1) vx += c.vpw / 20;
+                                if (vx > dx) vx = dx;
+                                if (vx < 0) vx = 0;
+                            }
+                            if (dy > 0) {
+                                if (my <= 0) vy -= c.vph / 20;
+                                else if (my >= win->Height - 1) vy += c.vph / 20;
+                                if (vy > dy) vy = dy;
+                                if (vy < 0) vy = 0;
+                            }
+                            if (vx != c.ox || vy != c.oy) {
+                                c.ox = vx; c.oy = vy;
+                                ifwin_disegna(&c);
+                            }
                         }
                         break;
 
@@ -1006,11 +1102,12 @@ fine:
  * dedicato scelto nel Vampire Center gli IFF andavano sullo schermo esterno
  * ma le altre immagini non si aprivano ("non e' un ILBM"). Ora si apre uno
  * schermo nello stesso modo del Workbench (RTG: colori veri) e l'immagine si
- * mostra li' con lo stesso codice della finestra; alla fine (clic, Esc,
+ * mostra li' con lo stesso codice della finestra (dalla 1.1.2 a schermo
+ * pieno, senza finestra: vedi ifwin_pieno); alla fine (clic, Esc,
  * tasto destro) lo schermo si chiude. Ritorna come ifwin_mostra_datatype:
  * 0 = non riuscito (chi chiama da' il solito errore).
  * ====================================================================== */
-int ifwin_mostra_datatype_schermo(const char *nome, int idx, int tot)
+int ifwin_mostra_datatype_schermo(const char *nome, int idx, int tot, int attesa)
 {
     struct Screen *scr;
     int a = 0;
@@ -1020,14 +1117,47 @@ int ifwin_mostra_datatype_schermo(const char *nome, int idx, int tot)
                          SA_Title,         (ULONG)"DOpus4 Vampire",
                          SA_ShowTitle,     FALSE,
                          SA_Quiet,         TRUE,
+                         SA_Behind,        TRUE,
                          SA_Type,          CUSTOMSCREEN,
                          TAG_END);
     if (!scr) {
         TraceLine("ifwin: schermo dedicato per datatypes non si apre");
         return 0;
     }
-    if (ifwin_possibile(scr)) a = ifwin_mostra_datatype(scr, nome, idx, tot);
+    if (ifwin_possibile(scr)) {
+        ifwin_pieno = 1; ifwin_attesa = attesa;
+        a = ifwin_mostra_datatype(scr, nome, idx, tot);
+        ifwin_pieno = 0; ifwin_attesa = 0;
+    }
     else TraceLine("ifwin: lo schermo dedicato non e' RTG, niente datatypes");
     CloseScreen(scr);
     return a;
+}
+
+/* PORT 1.1.2 (20/12/26): lo schermo nero che resta dietro fra un'immagine e
+   l'altra dello Show multiplo. Quello del 1992 e' un modo chipset a bassa
+   risoluzione: sulla V4 il cambio di modo puo' lasciare il monitor tutto
+   grigio (visto il 10/11). Con Picasso96 se ne apre uno nel modo del
+   Workbench. NULL = non si puo': chi chiama usa quello vecchio. */
+struct Screen *ifwin_schermo_nero(void)
+{
+    struct Screen *scr;
+
+    if (!(scr = OpenScreenTags(NULL,
+                               SA_LikeWorkbench, TRUE,
+                               SA_ShowTitle,     FALSE,
+                               SA_Quiet,         TRUE,
+                               SA_Behind,        TRUE,
+                               SA_Type,          CUSTOMSCREEN,
+                               TAG_END))) return NULL;
+    if (!ifwin_possibile(scr) ||
+        !(P96Base = OpenLibrary((CONST_STRPTR)"Picasso96API.library", 0))) {
+        CloseScreen(scr);
+        return NULL;
+    }
+    ifwin_nero(&scr->RastPort, scr->Width, scr->Height);
+    CloseLibrary(P96Base);
+    P96Base = NULL;
+    ScreenToFront(scr);
+    return scr;
 }

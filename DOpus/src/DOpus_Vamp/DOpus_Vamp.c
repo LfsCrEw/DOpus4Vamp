@@ -387,16 +387,17 @@ static void pagina_diagnostica(void)
               S(VS_P_TRACE1));
     paragrafo(VG_RIGA_AZIONI + 7,
               S(VS_P_TRACE2));
+}
 
-    /* PORT 1.1.2 (20/12/26): da quali cartelle parte DOpus */
-    {
-        const char *av[] = { S(VS_L_AVVIO), NULL };
-        int c = gui_colonna_valori(VG_COL_ETICH, av);
+/* PORT 1.1.2 (20/12/26): pagina Miste: da quali cartelle parte DOpus */
+static void pagina_miste(void)
+{
+    const char *et[] = { S(VS_L_AVVIO), NULL };
+    int colv = gui_colonna_valori(VG_COL_ETICH, et);
 
-        gui_campo_largo(VD_RIGA_AVVIO, VG_COL_ETICH, c, av[0],
-                        avvio_ultime() ? S(VS_AVVIO_ULT) : S(VS_AVVIO_CFG), LARG_VAL(c));
-        paragrafo_da(VG_COL_ETICH, VD_RIGA_AVVIO + 4, S(VS_P_AVVIO), 4);
-    }
+    gui_campo_largo(VT_RIGA_AVVIO, VG_COL_ETICH, colv, et[0],
+                    avvio_ultime() ? S(VS_AVVIO_ULT) : S(VS_AVVIO_CFG), LARG_VAL(colv));
+    paragrafo(VT_RIGA_AVVIO + 5, S(VS_P_AVVIO));
 }
 
 /* ------------------------------------------------------- Ottimizzazioni */
@@ -921,6 +922,7 @@ static void disegna_pagina(void)
         case VG_PAG_AUDIO:       pagina_audio();       break;
         case VG_PAG_IMMAGINE:    pagina_immagine();    break;
         case VG_PAG_AMMX:        pagina_ammx();        break;
+        case VG_PAG_MISTE:       pagina_miste();       break;
     }
     gui_ridisegna_gadget_pagina();   /* pulisci_pagina ha cancellato anche loro */
 }
@@ -960,6 +962,7 @@ static void localizza_gadget(void)
     for (i = 0; i < VO_NUM; i++) vo_testi[i] = S(vo_ids[i]);
     for (i = 0; i < VI_NUM; i++) vi_testi[i] = S(vi_ids[i]);
     for (i = 0; i < VX_NUM; i++) vx_testi[i] = S(vx_ids[i]);
+    for (i = 0; i < VT_NUM; i++) vt_testi[i] = S(vt_ids[i]);
 }
 
 /* ------------------------------------------- collaudi senza finestra (CLI) */
@@ -1090,6 +1093,13 @@ int main(int argc, char *argv[])
         goto fine;
     }
     for (i = 0; i < VX_NUM; i++) gui_tasto_pagina(VX_PROVA + i, tasto_di(vx_testi[i]));
+
+    if (!gui_gadget_pagina(VG_PAG_MISTE, vt_tags, vt_testi, VT_NUM)) {
+        TraceLine("vamp: gadget delle Miste non creati");
+        gui_chiudi();
+        goto fine;
+    }
+    for (i = 0; i < VT_NUM; i++) gui_tasto_pagina(VT_AVVIOCFG + i, tasto_di(vt_testi[i]));
     gui_mostra_pagina(vm_pagina);
 
     /* ordine di disegno: cornici + gadget -> refresh -> solo ora i testi */
@@ -1241,8 +1251,8 @@ int main(int argc, char *argv[])
                             vm_misurato = 0;
                         disegna_pagina();
                     }
-                    else if (ev.id == VD_AVVIOCFG || ev.id == VD_AVVIOULT) {
-                        scrivi_var("DOpusAvvio", (ev.id == VD_AVVIOULT) ? "1" : "0");
+                    else if (ev.id == VT_AVVIOCFG || ev.id == VT_AVVIOULT) {
+                        scrivi_var("DOpusAvvio", (ev.id == VT_AVVIOULT) ? "1" : "0");
                         disegna_pagina();
                     }
                     else if (ev.id == VD_CARTELLA) {

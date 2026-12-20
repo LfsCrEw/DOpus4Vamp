@@ -5,7 +5,7 @@
  *
  * Griglia: 80 x 24 caratteri.
  *
- *   col 2..16       colonna delle pagine (cinque pulsanti, righe 2,4,6,8,10)
+ *   col 2..16       colonna delle pagine (sette pulsanti, righe 2,4..14)
  *   col 0           segno ">" accanto alla pagina mostrata
  *   col 18..77      riquadro della pagina, righe 1..20, titolo = nome pagina
  *   riga 22         Aggiorna (sinistra) ........................ Chiudi (destra)
@@ -29,12 +29,13 @@ enum {
     VG_PAG_AUDIO,
     VG_PAG_IMMAGINE,
     VG_PAG_AMMX,          /* PORT 1.1 (25/11/26) */
+    VG_PAG_MISTE,         /* PORT 1.1.2 (20/12/26) */
     VG_BTN_AGG,
     VG_BTN_CHIUDI,
     VG_NUM_GADGETS
 };
 
-#define VG_NUM_PAGINE  6
+#define VG_NUM_PAGINE  7
 
 #define VG_LARG        80
 #define VG_ALT         34      /* PORT 1.1: era 24; 34 per la pagina AMMX (righe distanziate) */
@@ -71,6 +72,7 @@ static struct TagItem
     vg_pag_audio[]       = { VG_PAGINA(VG_PAG_AUDIO,       VG_RIGA_PAG + 6, "_Audio") },
     vg_pag_immagine[]    = { VG_PAGINA(VG_PAG_IMMAGINE,    VG_RIGA_PAG + 8, "_Immagine") },
     vg_pag_ammx[]        = { VG_PAGINA(VG_PAG_AMMX,        VG_RIGA_PAG + 10, "AMM_X") },
+    vg_pag_miste[]       = { VG_PAGINA(VG_PAG_MISTE,       VG_RIGA_PAG + 12, "Mist_e") },
 
     vg_btn_agg[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
@@ -92,11 +94,11 @@ static struct TagItem
 
 static struct TagItem *vg_tags[VG_NUM_GADGETS] = {
     vg_pag_macchina, vg_pag_diagnostica, vg_pag_misure, vg_pag_audio, vg_pag_immagine,
-    vg_pag_ammx, vg_btn_agg, vg_btn_chiudi };
+    vg_pag_ammx, vg_pag_miste, vg_btn_agg, vg_btn_chiudi };
 
 /* etichette dei gadget fissi (RO_Text si sostituisce a runtime) */
 static const int vg_ids[VG_NUM_GADGETS] = {
-    VS_G_MACHINE, VS_G_DIAG, VS_G_OPT, VS_G_AUDIO, VS_G_PICTURE, VS_G_AMMX, VS_G_UPDATE, VS_G_CLOSE };
+    VS_G_MACHINE, VS_G_DIAG, VS_G_OPT, VS_G_AUDIO, VS_G_PICTURE, VS_G_AMMX, VS_G_MISC, VS_G_UPDATE, VS_G_CLOSE };
 
 /* ------------------------------------------------- gadget di pagina
  * ID da 20 in su (non si confondono con VG_*). Niente RO_Text: l'etichetta
@@ -124,23 +126,18 @@ enum {
     VD_ATTIVA,
     VD_DETTAGLIATA,
     VD_CARTELLA,
-    VD_AVVIOCFG,        /* PORT 1.1.2: cartelle all'avvio: Config o ultime usate */
-    VD_AVVIOULT,
     VD_FINE
 };
 #define VD_NUM (VD_FINE - VD_SPENTA)
-#define VD_RIGA_AVVIO (VG_RIGA_AZIONI + 12)
 
 static struct TagItem
     vd_spenta[]      = { VG_AZIONE(VD_SPENTA,      0) },
     vd_attiva[]      = { VG_AZIONE(VD_ATTIVA,      1) },
     vd_dettagliata[] = { VG_AZIONE(VD_DETTAGLIATA, 2) },
-    vd_cartella[]    = { VG_AZIONE(VD_CARTELLA,    3) },
-    vd_avviocfg[]    = { VG_AZIONE_R(VD_AVVIOCFG,  0, VD_RIGA_AVVIO + 2) },
-    vd_avvioult[]    = { VG_AZIONE_R(VD_AVVIOULT,  1, VD_RIGA_AVVIO + 2) };
+    vd_cartella[]    = { VG_AZIONE(VD_CARTELLA,    3) };
 
-static struct TagItem *vd_tags[VD_NUM] = { vd_spenta, vd_attiva, vd_dettagliata, vd_cartella, vd_avviocfg, vd_avvioult };
-static const int   vd_ids[VD_NUM]   = { VS_G_TOFF, VS_G_TON, VS_G_TDET, VS_G_DRAWER, VS_G_AVVIOCFG, VS_G_AVVIOULT };
+static struct TagItem *vd_tags[VD_NUM] = { vd_spenta, vd_attiva, vd_dettagliata, vd_cartella };
+static const int   vd_ids[VD_NUM]   = { VS_G_TOFF, VS_G_TON, VS_G_TDET, VS_G_DRAWER };
 static const char *vd_testi[VD_NUM];
 
 /* ------------------------------------------------- pagina Audio */
@@ -259,8 +256,27 @@ static struct TagItem *vx_tags[VX_NUM] = { vx_prova, vx_audio, vx_visore };
 static const int   vx_ids[VX_NUM]   = { VS_G_AMMXTEST, VS_G_AX_AUDIO, VS_G_AX_PIC };
 static const char *vx_testi[VX_NUM];
 
+/* ------------------------------------------------- pagina Miste (1.1.2)
+ * 20/12/26 (utente): le scelte generali che non c'entrano con le altre
+ * pagine. La prima: da quali cartelle parte DOpus (era in Diagnostica). */
+#define VT_RIGA_AVVIO VG_RIGA_TESTO
+enum {
+    VT_AVVIOCFG = 70,
+    VT_AVVIOULT,
+    VT_FINE
+};
+#define VT_NUM (VT_FINE - VT_AVVIOCFG)
+
+static struct TagItem
+    vt_avviocfg[] = { VG_AZIONE_R(VT_AVVIOCFG, 0, VT_RIGA_AVVIO + 2) },
+    vt_avvioult[] = { VG_AZIONE_R(VT_AVVIOULT, 1, VT_RIGA_AVVIO + 2) };
+
+static struct TagItem *vt_tags[VT_NUM] = { vt_avviocfg, vt_avvioult };
+static const int   vt_ids[VT_NUM]   = { VS_G_AVVIOCFG, VS_G_AVVIOULT };
+static const char *vt_testi[VT_NUM];
+
 static const int vg_titoli_ids[VG_NUM_PAGINE] = {
-    VS_T_MACHINE, VS_T_DIAG, VS_T_OPT, VS_T_AUDIO, VS_T_PICTURE, VS_T_AMMX };
+    VS_T_MACHINE, VS_T_DIAG, VS_T_OPT, VS_T_AUDIO, VS_T_PICTURE, VS_T_AMMX, VS_T_MISC };
 #define vg_titoli_s(p) S(vg_titoli_ids[p])
 
 #endif

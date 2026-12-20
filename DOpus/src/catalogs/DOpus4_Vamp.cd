@@ -1259,8 +1259,14 @@ VS_G_AVVIOCFG (418//)
 Confi_g
 ;
 VS_G_AVVIOULT (419//)
-_Last used
+La_st used
 ;
 VS_P_AVVIO (420//)
 Config: the drawers set in Config, System, Startup; where none is set, the last one used. Last used: always the drawers you left open.
+;
+VS_G_MISC (421//)
+Misce_llaneous
+;
+VS_T_MISC (422//)
+Miscellaneous
 ;
