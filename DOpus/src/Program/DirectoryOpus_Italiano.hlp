@@ -1,0 +1,225 @@
+; Directory Opus 4 - aiuto in italiano (traduzione del .hlp originale tedesco)
+; formato: **chiave / testo / ^    (chiavi identiche all'originale)
+
+**about
+Questa funzione mostra alcune informazioni sul programma, sull'autore e
+sul copyright.^
+**iconify
+Chiude lo schermo di Directory Opus e mostra un orologio sulla Workbench.
+E' un modo per risparmiare memoria tenendo DOpus sempre a portata di mano.
+Per riattivare il programma basta cliccare la finestra con il tasto destro
+del mouse.^
+**quit
+Termina Directory Opus. Se durante la sessione la configurazione e' stata
+modificata, viene chiesto se salvarla.^
+**configure
+Carica il programma di configurazione di Directory Opus: permette di
+modificare il programma in profondita', DOpus e' completamente
+configurabile.^
+**archive
+Serve a comprimere file e directory in un archivio. Il packer non viene
+riconosciuto automaticamente: viene usato quello che compare per primo
+nella configurazione. L'archivio viene creato nella directory di
+destinazione.^
+**all
+Questa funzione seleziona TUTTI i file e le directory nella finestra
+attiva.^
+**none
+Fa l'opposto di ALL: tutti i file e le directory vengono deselezionati.^
+**toggle
+Funziona da interruttore di selezione: i file attivi diventano inattivi e
+viceversa.^
+**parent
+Carica la directory superiore di quella corrente.^
+**root
+Carica la directory radice di quella corrente.^
+**saveconfig
+Salva la configurazione attuale con il nome della configurazione caricata
+(la sovrascrive). DOpus cerca prima il file "DirectoryOpus.CFG" nella
+directory corrente e poi in S:.^
+**lastsaved
+Rimette attiva l'ultima configurazione caricata. Se nel frattempo e' stata
+modificata, DOpus chiede conferma.^
+**defaults
+Ripristina le impostazioni predefinite del programma. Utile quando la
+configurazione e' stata rovinata.^
+**date
+Permette di impostare ora e data, per esempio se non c'e' un orologio
+hardware.^
+**cd
+Imposta la directory di lavoro corrente per DOpus.^
+**errorhelp
+Mostra informazioni sui messaggi di errore di AmigaDOS, piu' dettagliate
+che sul manuale.^
+**format
+Serve a formattare un dischetto vuoto.
+
+Scegliendo questa funzione appare un requester con vari pulsanti: si
+impostano l'unita' e il nome del nuovo disco.
+
+Con Verify il dischetto viene anche verificato.
+
+Con Quick il dischetto viene formattato velocemente, scrivendo solo
+l'intestazione DOS.^
+**diskcopy
+Questa funzione copia dischetti.^
+**install
+Installa un bootblock su un dischetto, rendendolo avviabile.
+Con Check si verifica se il dischetto ha un bootblock standard: se non ce
+l'ha e' consigliabile controllarlo con un antivirus.^
+**relabel
+Permette di rinominare il dischetto nella finestra attiva.^
+**search
+Cerca in tutti i file della finestra attuale il contenuto di una certa
+stringa. Se un file viene trovato puo' essere mostrato subito; poi si
+decide se continuare la ricerca o annullare.^
+**protect
+Permette di cambiare i bit di protezione di un file o di una directory:
+H (Hidden) il file diventa invisibile.
+S (Script) uno script puo' essere avviato senza Execute.
+P (Pure) il programma puo' diventare residente.
+A (Archived) il file e' stato salvato da un disco.
+R (Readable) il file puo' essere letto.
+W (Writeable) il file puo' essere scritto.
+E (Executable) il file e' un programma.
+D (Deletable) il file non e' protetto da cancellazione.
+Per attivare o disattivare un bit basta cliccare la lettera.^
+**printdir
+Stampa il contenuto della directory corrente sulla stampante impostata
+nelle Preferenze.^
+**print
+Stampa tutti i file selezionati; ci sono molti parametri impostabili, che
+corrispondono alle Preferenze della Workbench. Si puo' indicare anche un
+titolo da stampare in testa a ogni pagina, insieme al nome del file,
+all'ora e al numero di pagina.^
+**hunt
+Permette di cercare un file in tutte le directory selezionate. Se lo
+trova, mostra la directory e seleziona il file. Sono ammessi i caratteri
+jolly.^
+**encrypt
+Cifra i file con una parola d'ordine; il file cifrato viene copiato nella
+directory di destinazione. Se prima della parola si mette un "-" il file
+viene decifrato.^
+**datestamp
+Permette di modificare la data di creazione di un file.^
+**comment
+Modifica o crea un commento per un file. Attenzione: sono ammessi solo 79
+caratteri.^
+**assign
+Assegna una unita' logica alla directory corrente, cosi' un percorso lungo
+puo' essere abbreviato; per esempio
+Dh0:Programmi/testo/importante/affari diventa txt:.^
+**addicon
+Crea un'icona per una directory o per un file, cosi' da renderli visibili
+sulla Workbench; DOpus riconosce da solo il tipo di icona. Le icone
+possono essere predefinite nel programma di configurazione.^
+**addbuffers
+Crea un buffer di cache per l'unita' indicata: velocizza molto alcune
+operazioni (soprattutto sui floppy), ma i buffer occupano memoria.^
+**makedir
+Crea una nuova directory.^
+**delete
+Cancella TUTTI i file e le directory selezionati nella finestra attiva.
+Nel programma di configurazione si possono attivare richieste di conferma.^
+**copy
+Copia i file e le directory selezionati nella seconda finestra: si copia
+sempre dalla finestra attiva a quella non attiva.^
+**clone
+Crea copie dei file e delle directory selezionati nella stessa directory,
+con un altro nome.^
+**rename
+Permette di rinominare file e directory. Piu' file possono ricevere
+un'estensione in un colpo solo: basta indicare *. nella parte bassa del
+requester.^
+**move
+Sposta un file o una directory nell'altra finestra; l'originale viene
+cancellato.^
+**nnmove
+Sposta tutti i file e le directory selezionati nella directory di
+destinazione, dando a ciascuno un nuovo nome.^
+**run
+Avvia un programma eseguibile; nel requester che appare si possono
+inserire gli argomenti.^
+**execute
+Avvia un file script.^
+**play
+Riproduce suoni: IFF 8SVX (mono, stereo, compressi) e WAV (PCM 8, 16, 24
+e 32 bit, float, A-law, mu-law, piu' di due canali). I WAV partono
+subito: vengono letti mentre suonano. Se in Libs: c'e' una libreria per
+la musica suona anche i moduli Soundtracker. Lo stesso effetto si ottiene
+con un doppio click sul file. ESC o un click del mouse fermano il suono.^
+**playst
+Riproduce un brano Soundtracker senza controllare che il nome contenga
+"mod.".^
+**stopst
+Ferma la riproduzione di un brano Soundtracker.^
+**contst
+Riprende un brano fermato con stopst.^
+**show
+Mostra icone, font e immagini IFF; basta anche un doppio click sul file e
+DOpus capisce cos'e'. Mentre l'immagine e' a video, il tasto P ne avvia la
+stampa; il color cycling, se presente, si avvia e si ferma con Tab.^
+**read
+Mostra i testi. Il mouse serve a scorrere e la velocita' dipende dalla sua
+posizione; si possono usare anche i tasti cursore e la barra spaziatrice.
+Vengono mostrate la riga corrente e la percentuale del testo; cliccandoci
+sopra appare un requester per inserire i valori. In basso a destra ci sono
+i gadget T=inizio, B=fine, U=pagina su, D=pagina giu', P=stampa, S=cerca.^
+**hexread
+Permette di vedere anche file che non contengono solo testo; le funzioni
+sono identiche a quelle del visualizzatore di testi.^
+**smartread
+E' la funzione usata dal doppio click su un file di testo: DOpus controlla
+se ci sono caratteri binari; se ci sono usa il lettore esadecimale,
+altrimenti il visualizzatore di testi.^
+**getdevices
+Mostra nella finestra corrente tutti i device, indicando se sono logici o
+fisici. Con un doppio click si apre il device; sono possibili anche
+operazioni di copia.^
+**select
+Seleziona piu' file secondo un modello di ricerca; sono ammessi i
+caratteri jolly (per esempio *.info seleziona tutte le icone della
+directory).^
+**arexx
+Avvia un programma ARexx esterno.^
+**dirtree
+Mostra l'intera struttura delle directory come albero: cosi' si passa
+rapidamente in una sottodirectory profonda.^
+**nncopy
+Copia i file e le directory selezionati nella finestra inattiva, dando a
+ogni file un nuovo nome.^
+**lplay
+Riproduce campioni 8SVX o WAV e moduli Soundtracker senza fermarsi alla
+fine; ESC o un click del mouse li fermano.^
+**byte
+Calcola il contenuto totale delle directory selezionate.^
+**unbyte
+Toglie le dimensioni calcolate dalla funzione Byte.^
+**reselect
+Riseleziona tutte le voci che erano attive prima dell'ultima operazione.^
+**rescan
+Rilegge la directory: utile, per esempio, quando un editor di testi ha
+appena creato un nuovo file.^
+**bufferlist
+Mostra la lista di tutte le directory lette (molto utile con i floppy).
+Con un doppio click si torna a mostrare quella directory.^
+**clearbuffers
+Cancella tutti i buffer: utile quando la memoria scarseggia, perche' i
+buffer la occupano.^
+**diskinfo
+Fornisce informazioni sul dischetto o sul disco fisso: filesystem, spazio
+libero e occupato ed eventuali errori.^
+**version
+Mostra le versioni di Directory Opus, del Kickstart e della Workbench.^
+**drivegadgets
+Sono i gadget delle unita': cliccandoli il contenuto del disco compare
+nella finestra attiva. Col tasto destro si scelgono altre quattro pagine
+di unita'; le unita' si impostano nel programma di configurazione.^
+**vampire
+Apre il Vampire Center: dati della macchina letti dai registri Apollo,
+interruttore della traccia, misure dal vivo delle ottimizzazioni di DOpus,
+prove audio, WAV info, e dove mostrare le immagini ferme.^
+**agenteia
+Apre il modulo AgenteIA: il bus di comandi che permette a un agente
+esterno (per esempio un'IA tramite Amigent) di leggere i lister ed
+eseguire funzioni di DOpus con C:DOpusCmd.^

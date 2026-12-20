@@ -1,0 +1,303 @@
+STR_ABOUT	-
+STR_VERSION_CONTENTS	-
+STR_PROTBIT_ALLBITS	-
+STR_PROTBIT_HSPA	-
+STR_PROTBIT_RWED	-
+STR_ARGUMENT_MISSING	Argument manquant après "="
+STR_ARG_LINE_TOO_LONG	Ligne d'arguments invalide ou trop longue
+STR_BAD_NUMBER	Nombre incorrect
+STR_BAD_TEMPLATE	Modèle incorrect
+STR_CHECKFIT_STRING	Octets requis : %11ld   Octets libres : %11ld   Tient : %s%%
+STR_CLOCK_MEMORY	MÉMOIRE:
+STR_COMMENT_TOO_LONG	Commentaire trop long
+STR_CUSTPORT_NOT_FOUND	Le port du gestionnaire personnalisé\n"%s"\nest introuvable !
+STR_DAY_FRI	Ven
+STR_DAY_FRIDAY	Vendredi
+STR_DAY_FUTURE	Futur
+STR_DAY_MON	Lun
+STR_DAY_MONDAY	Lundi
+STR_DAY_SAT	Sam
+STR_DAY_SATURDAY	Samedi
+STR_DAY_SUN	Dim
+STR_DAY_SUNDAY	Dimanche
+STR_DAY_THU	Jeu
+STR_DAY_THURSDAY	Jeudi
+STR_DAY_TODAY	Aujourd'hui
+STR_DAY_TOMORROW	Demain
+STR_DAY_TUE	Mar
+STR_DAY_TUESDAY	Mardi
+STR_DAY_WED	Mer
+STR_DAY_WEDNESDAY	Mercredi
+STR_DAY_YESTERDAY	Hier
+STR_DELETE	Effacer
+STR_DIRECTORY_NOT_EMPTY	Répertoire non vide
+STR_DIRS_IN_BUFFERS	%ld répertoires en mémoire
+STR_DIR_NOT_FOUND	Répertoire introuvable
+STR_DISKINFO_PERCENT	Pourcentage
+STR_DISK_FULL	Disque plein
+STR_DISK_NOT_VALIDATED	Disque non validé
+STR_DISK_WRITE_PROTECTED	Disque protégé en écriture
+STR_ENTRIES_IN_TREE	%ld entrées dans l'arbre
+STR_ERROR_ERROR_HELP	Aide sur l'erreur
+STR_ERROR_OCCURED	Une erreur s'est produite %s "%s"\n%s
+STR_ERROR_PRINTING_FILE	Erreur d'impression du fichier ! IoErr = %ld\n
+STR_FILE	Fichier
+STR_FILE_NOT_EXECUTABLE	Le fichier n'est pas exécutable
+STR_FILE_TYPE	Type de fichier
+STR_INVALID_LIBRARY	Bibliothèque résidente invalide
+STR_INVALID_LOCK	Verrou d'objet invalide
+STR_INVALID_WINDOW	Description de fenêtre invalide
+STR_MATCHED_FILES	Trouvé dans %ld fichiers.
+STR_MONTH_APR	Avr
+STR_MONTH_APRIL	Avril
+STR_MONTH_AUG	Aoû
+STR_MONTH_AUGUST	Août
+STR_MONTH_DEC	Déc
+STR_MONTH_DECEMBER	Décembre
+STR_MONTH_FEB	Fév
+STR_MONTH_FEBRUARY	Février
+STR_MONTH_JAN	Jan
+STR_MONTH_JANUARY	Janvier
+STR_MONTH_JUL	Jul
+STR_MONTH_JULY	Juillet
+STR_MONTH_JUN	Jun
+STR_MONTH_JUNE	Juin
+STR_MONTH_MAR	Mar
+STR_MONTH_MARCH	Mars
+STR_MONTH_MAY	Mai
+STR_MONTH_MAY_LONG	Mai
+STR_MONTH_NOV	Nov
+STR_MONTH_NOVEMBER	Novembre
+STR_MONTH_OCT	Oct
+STR_MONTH_OCTOBER	Octobre
+STR_MONTH_SEP	Sep
+STR_MONTH_SEPTEMBER	Septembre
+STR_MULTI_DRAG	Glisser multiple - %ld fichiers sélectionnés
+STR_NEW_DISK_INSERTED	Un nouveau disque a été inséré dans DF%ld:\nVoulez-vous le lire ?
+STR_NOT_ENOUGH_MEMORY	Pas assez de mémoire
+STR_NOT_VALID_DOS_DISK	Ce n'est pas un disque DOS valide
+STR_NO_HELP_FOR_ERROR	Pas d'aide pour ce code d'erreur !
+STR_NO_MORE_ENTRIES	Plus d'entrées dans le répertoire
+STR_OBJECT_BAD_TYPE	L'objet n'est pas du type requis
+STR_OBJECT_DELETE_PROTECTED	L'objet est protégé contre l'effacement
+STR_OBJECT_EXISTS	L'objet existe déjà
+STR_OBJECT_IN_USE	L'objet est en cours d'utilisation
+STR_OBJECT_IS_SOFT_LINK	L'objet est un lien symbolique
+STR_OBJECT_NAME_INVALID	Nom d'objet invalide
+STR_OBJECT_NOT_FOUND	Objet introuvable
+STR_OBJECT_READ_PROTECTED	Fichier protégé en lecture
+STR_OBJECT_WRITE_PROTECTED	Fichier protégé en écriture
+STR_OLD_NEW_FILE_REPLACE	"%s" existe déjà ! Remplacer ?\n\nNouveau - Taille : %7ld  Date : %19s\nAncien  - Taille : %7ld  Date : %19s
+STR_PRINTTITLE	Imprimer le _titre
+STR_PROCESS_TABLE_FULL	Table des processus pleine
+STR_PROTECT_DELETE	_Effacement
+STR_PROTECT_EXECUTE	E_xécution
+STR_PROTECT_HIDDEN	_Caché
+STR_QUERY_REMOVE_ASSIGN	Voulez-vous vraiment supprimer l'assignation "%s" ?
+STR_READY_PRINTER	Préparez l'imprimante et choisissez OK pour continuer
+STR_REMAINING	%ld sur %ld éléments
+STR_RENAME_DEVICES_ATTEMPTED	Renommage entre périphériques tenté
+STR_REPLACE_DIR_WITH_FILE	"%s" existe déjà ! Remplacer ?\n\nNouveau - Taille : %7ld  Date : %19s\nAncien  -                  Date : %19s
+STR_REPLACE_FILE_WITH_DIR	"%s" existe déjà ! Remplacer ?\n\nNouveau -                  Date : %19s\nAncien  - Taille : %7ld  Date : %19s
+STR_REQUIRED_ARG_MISSING	Argument obligatoire manquant
+STR_RUN	Exécuter
+STR_SEEK_ERROR	Erreur de positionnement
+STR_SELECT_A_DIRECTORY	Choisissez un répertoire
+STR_SELECT_DATE	Date
+STR_SORT_BY	Trier par
+STR_TEMPORARY_OUTPUT_FILE	Fichier de sortie temporaire
+STR_TOO_MANY_ARGUMENTS	Trop d'arguments
+STR_TOO_MANY_LEVELS	Trop de niveaux
+STR_UNKNOWN_PACKET	Type de requête de paquet inconnu
+STR_UNMATCHED_QUOTES	Guillemets non appariés
+STR_UNPROTECT	Déprotéger
+STR_USER_ENTRIES	%ld entrées définies par l'utilisateur
+STR_ENTER_DATE_AND_TIME	Entrez la date et l'heure (vide = maintenant)
+STR_ENTER_SEARCH_STRING	Entrez la chaîne à rechercher
+STR_STRING_NOT_FOUND	Désolé ! La chaîne n'a pas été trouvée !
+STR_NO_SOURCE_SELECTED	Aucun répertoire source sélectionné !
+STR_ENTER_ARGUMENTS	Entrez les arguments
+STR_SELECT_FUNCTION	Choisissez la fonction pour laquelle vous voulez de l'aide, ou Aide à nouveau pour annuler.
+STR_CONFIG_CHANGED_LOAD	Vous avez modifié la configuration.\nCharger vraiment un nouveau fichier de configuration ?
+STR_ABORTED	Interrompu...
+STR_ENTER_DOS_ERROR_CODE	Entrez le code d'erreur DOS
+STR_RENAME	Renommer
+STR_AS	En
+STR_ENTER_SELECT_PATTERN	Entrez le motif de sélection
+STR_FILE_ENCRYPTED	\nLe fichier est crypté !\n\n
+STR_READING_FILE	Lecture du fichier..
+STR_NO_MEMORY_TO_DECRUNCH	Mémoire insuffisante pour charger/décompacter tout le fichier !
+STR_BAD_PASSWORD	Mot de passe incorrect !
+STR_COUNTING_LINES	Comptage des lignes..
+STR_JUMP_TO_LINE	Aller à quelle ligne ?
+STR_JUMP_TO_PERCENTAGE	Aller à quel pourcentage ?
+STR_CANT_OPEN_PRINTER	Impossible d'ouvrir l'imprimante !
+STR_CANT_FIND_ICON	Impossible de trouver ou de charger une icône pour ce fichier.
+STR_ENCRYPTING	en cryptant
+STR_ENTER_DATE_1	Entrez la date sous la forme JJ-MMM-AA
+STR_ENTER_DATE_2	Entrez la date sous la forme AA-MM-JJ
+STR_ENTER_DATE_3	Entrez la date sous la forme MM-JJ-AA
+STR_ENTER_DATE_4	Entrez la date sous la forme JJ-MM-AA
+STR_CONTINUE_WITH_SEARCH	Voulez-vous continuer la recherche ?
+STR_REALLY_QUIT	Voulez-vous vraiment quitter Directory Opus ?
+STR_REALLY_PROCEED	Voulez-vous vraiment effectuer cette opération ?
+STR_SCREEN_MODE_UNAVAILABLE	Mode d'écran non disponible.
+STR_ERROR_INITIALISING_PRINTER	Erreur d'initialisation de l'imprimante.\nVérifiez le câble et les connexions.
+STR_REALLY_ABORT_PRINT	Interrompre vraiment l'impression ?
+STR_SELECT_SOURCE_DIR	Choisissez le répertoire source
+STR_SELECT_DESTINATION_DIR	Choisissez le répertoire de destination
+STR_SELECT_A_FILE	Choisissez un fichier
+STR_LEFT_WINDOW	Fenêtre gauche
+STR_RIGHT_WINDOW	Fenêtre droite
+STR_DEVICE_LIST_TITLE	<Liste des périphériques>
+STR_DIR_NOT_AVAILABLE_TITLE	<Répertoire non disponible>
+STR_BUFFER_LIST_TITLE	<Liste des tampons>
+STR_TRY_AGAIN	Réessayer
+STR_RETRY	Réessayer
+STR_ABORT	Interrompre
+STR_REPLACE	Remplacer
+STR_SKIP	Passer
+STR_ALL	Tous
+STR_REMOVE	Supprimer
+STR_QUIT	Quitter
+STR_SAVE_QUIT	Sauver et quitter
+STR_LOAD	Charger
+STR_SAVE	Sauver
+STR_DEFAULTS	Défaut
+STR_CLOSE	Fermer
+STR_LEAVE	Garder
+STR_YES	Oui
+STR_NO	Non
+STR_ICONIFY	Iconifier
+STR_CONTINUE	Continuer
+STR_OKAY	Ok
+STR_CANCEL	Annuler
+STR_OKAY_TITLE	OK
+STR_DESCRIPTION	Description
+STR_PRINT_CONTROL	Contrôle d'impression
+STR_IMAGE_SIZE	Taille de l'image
+STR_PAGE_SIZE	Taille de la page
+STR_SCREEN_SIZE	Taille de l'écran
+STR_DEPTH	Profondeur
+STR_COLOURS	Couleurs
+STR_SCREEN_MODES	Modes d'écran
+STR_ASPECT	_Aspect :
+STR_IMAGE	_Image :
+STR_SHADE	_Teinte :
+STR_PLACEMENT	_Position :
+STR_FORMFEED	_Saut de page
+STR_PRINT	Imprimer
+STR_ABORT_PRINT	Interrompre l'impression
+STR_PORTRAIT	Portrait
+STR_LANDSCAPE	Paysage
+STR_POSITIVE	Positif
+STR_NEGATIVE	Négatif
+STR_BLACK_WHITE	Noir&Blanc
+STR_GRAY_SCALE	Niveaux de gris
+STR_COLOUR	Couleur
+STR_CENTER	Centré
+STR_FULL_LEFT	À gauche
+STR_FONT	Police
+STR_FONT_SIZE	Taille de police
+STR_NUM_CHARS	Caractères
+STR_FONT_STYLE	Style de police
+STR_FONT_FLAGS	Attributs de police
+STR_ICON	Icône
+STR_ICON_TYPE	Type d'icône
+STR_ICON_ALTERNATE	Image alt.
+STR_ICON_DEFAULTTOOL	Outil par défaut
+STR_NUM_FRAMES	Image
+STR_PLAYING_ANIM	Lecture de l'animation sélectionnée...
+STR_CUSTOM_LIST	Liste personnalisée
+STR_COMPLETED	Terminé
+STR_UNICONIFY	Désiconifier
+STR_DIR_TREE	<Arborescence>
+STR_BUILDING_TREE	Création de l'arborescence...
+STR_UNPROTECT_ALL	Tout déprotéger
+STR_READING_CHANGED_DIRECTORY	Répertoire en mémoire modifié - relecture
+STR_CREATING_DIRECTORY	en créant le répertoire
+STR_STARTING_DISK_MODULE	Démarrage du module disque...
+STR_UNABLE_TO_LOAD_MODULE	Impossible de charger le module externe
+STR_SELECT_ALL_ENTRIES	Toutes les entrées
+STR_SELECT_ONLY_FILES	Fichiers seulement
+STR_SELECT_ONLY_DIRS	Répertoires seulement
+STR_SELECT_NAME	Nom
+STR_SELECT_BITS	Attributs
+STR_STARTING_PRINT_MODULE	Démarrage du module d'impression...
+STR_SEARCH_NO_CASE	Traiter majuscules et minuscules comme identiques
+STR_SEARCH_WILD	Reconnaître ? comme caractère joker
+STR_SEARCH_ONLYWORD	Seulement les mots entiers
+STR_ENTER_FILTER	Entrez le filtre de fichiers
+STR_SELECT_PROTECTION_BITS	Choisissez les nouveaux attributs
+STR_DIRECTORY_OPUS_REQUEST	Requête Directory Opus
+STR_CLOCK_CHIP	CHIP :
+STR_CLOCK_FAST	FAST :
+STR_CLOCK_TOTAL	TOTAL :
+STR_CLOCK_MEM	MÉM :
+STR_KEY	Touche :
+STR_DISKINFO_DEVICE	Périphérique
+STR_DISKINFO_NAME	Nom
+STR_DISKINFO_SIZE	Taille
+STR_DISKINFO_USED	Utilisé
+STR_DISKINFO_FREE	Libre
+STR_DISKINFO_DENSITY	Densité
+STR_DISKINFO_ERRORS	Erreurs
+STR_DISKINFO_STATUS	État
+STR_DISKINFO_DATE	Date
+STR_DISKINFO_BYTES	octets
+STR_DISKINFO_BLOCKS	blocs
+STR_DISKINFO_FULL	plein
+STR_DISKINFO_SFREE	libre
+STR_DISKINFO_BYTESPERBLOCK	octets/bloc
+STR_TEXT_VIEWER_TITLE	Visualiseur de texte Directory Opus
+STR_PROTECT_ALL_BITS	Tous
+STR_PROTECT_NONE	Aucun
+STR_PROTECT_TOGGLE	Inverser
+STR_PROTECT_REVERT	Rétablir
+STR_PROTECT_OLD	Ancien :
+STR_PROTECT_NEW	Nouveau :
+STR_PROTECT_MASK	Masque :
+STR_PROTECT_SCRIPT	_Script
+STR_PROTECT_PURE	_Pur
+STR_PROTECT_ARCHIVE	_Archive
+STR_PROTECT_READ	_Lecture
+STR_PROTECT_WRITE	É_criture
+STR_FILE_REQUEST	Choix de fichier
+STR_OF	de
+STR_FRAME	Image
+STR_DISK_OP_TITLE	Opérations disque Directory Opus
+STR_BUTTON_STRIP	Barre de boutons Directory Opus
+STR_FTYPE_DEFAULT	Défaut
+STR_FTYPE_UNKNOWN	Type de fichier inconnu
+STR_PRESS_MOUSE_BUTTON	Appuyez sur le bouton gauche de la souris pour continuer...
+STR_NETWORK_NO_OWNER	Pas de propriétaire
+STR_NETWORK_NO_GROUP	Pas de groupe
+STR_SKIP_ALL	Tout _passer
+STR_PARENT_MULTI	Parents et assignations multiples...
+STR_DISKINFO_FILESYSTEM	Syst. fich.
+STR_ANIM_TYPE	Type d'anim
+STR_GFX_NATIVE	Natif
+STR_OPENING_ARCHIVE	Ouverture de l'archive...
+STR_FILE_NAME	Nom du fichier
+STR_FILE_SIZE	Taille du fichier
+STR_PROTECTION_BITS	Attributs
+STR_CREATION_DATE	Date de création
+STR_FILE_COMMENT	Commentaire
+STR_OWNER	Propriétaire
+STR_GROUP	Groupe
+STR_NET_PROTECTION_BITS	Attributs réseau
+STR_REVERSE_ORDER	Ordre inverse
+STR_SIZE_AS_KMG	Taille en K/M/G
+STR_BRING_TO_FRONT	Mettre au premier plan
+STR_OPERATION_NOT_SUPPORTED	Opération non supportée
+STR_VERSION_HEADER	Informations de version...
+STR_ENTER_MAKELINK_PARAMS	Entrez les paramètres du lien
+STR_MAKELINK_TYPE_SOFT	Symbolique
+STR_MAKELINK_TYPE_HARD	Physique
+STR_MAKELINK_TYPE	Type
+STR_MAKELINK_NAME	Nom du lien
+STR_MAKELINK_DESTINATION	Destination du lien
+STR_TINY_BUTTONS	-
+STR_VIEW_BUTTONS	-
+STR_NO_FIT	-
+STR_YES_FIT	-

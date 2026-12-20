@@ -1,0 +1,303 @@
+; Install - Directory Opus 4 Vampire Edition 1.1
+; Installer script (Installer 43 / AmigaOS 3.x)
+;
+; The archive drawer contains:
+;   Program/   the program drawer, copied where the user chooses
+;   Catalogs/  locale catalogs, one drawer per language (ASCII names: they
+;              are copied to LOCALE:Catalogs/ with the real language name)
+;   Help/      DirectoryOpus.HLP in English, Italian and German
+;   Default/   DirectoryOpus.CFG, the default configuration (first install)
+;              DirectoryOpus.CLA, the file classes for ConfigOpus (S:)
+;
+; Trace (diagnostics) and the AgenteIA bus stay OFF after installation:
+; this script never sets DOpusTrace or DOpusAgent.
+
+(set #version "1.1")
+; ------------------------------------------------------------- texts
+; PORT 1.1 (26/11/26): script texts in the system language (en/it/de/fr).
+    (set #t_abort "Directory Opus 4 Vampire Edition needs AmigaOS 3.0 or newer.")
+    (set #t_intro "The classic file manager, tuned for the Vampire (68080); it also runs on other 68020+ Amigas.\n\nIt uses its own library (dopus4vamp.library) and leaves other Directory Opus versions and your configuration alone.\n\nPlease quit Directory Opus 4 Vampire Edition before you continue.")
+    (set #t_new "New in 1.1:\n\n- archives open like drawers\n- Undo of the last operation\n- copy and paste in every text field\n- selection in Read and HexRead\n- AIFF sound\n- 64 file classes\n\n... and much more")
+    (set #t_dest "Where should the DOpus4Vamp drawer be created?")
+    (set #t_ex1 "\nThe drawer\n\n")
+    (set #t_ex2 "\n\nalready exists.\nThe program files in it will be replaced; files you added yourself are left alone.")
+    (set #t_icon "Copying the drawer icon")
+    (set #t_copy "Copying Directory Opus 4 Vampire Edition")
+    (set #t_lib "Installing dopus4vamp.library in LIBS:")
+    (set #t_cfg "Installing the default configuration")
+    (set #t_cla "Installing the file classes in S:")
+    (set #t_claask "S:DirectoryOpus.CLA already exists.\n\nReplace it with the new file classes of version 1.1 (64 types: PNG, WebP, MP3, FLAC, AIFF, LZX, 7z, PDF...)?\n\nYour file is kept as S:DirectoryOpus.CLA.old.")
+    (set #t_clahelp "The file classes are used by ConfigOpus to recognise file types. Choose No to keep your own classes.")
+    (set #t_hlpask "Language of the DirectoryOpus help file (Help key):")
+    (set #t_hlphelp "The help file is shown by Directory Opus when you press Help on a function.")
+    (set #t_hlpcopy "Installing the help file")
+    (set #t_cat1 "Installing the catalogs: ")
+    (set #t_catask "Install the catalogs for these languages\n(English is built in):")
+    (set #t_cathelp "Catalogs are copied to LOCALE:Catalogs/<language>/. Directory Opus uses the language set in the Locale preferences. Texts that are not translated yet appear in English.")
+    (set #t_cask "Copy DOpusCmd and DOpusRT to C: as well?\n\nDOpusCmd is the command line client of the DOpus command bus (for scripts and AI agents); DOpusRT is used by some DOpus functions. Directory Opus also finds them in its own C drawer, so this is optional.")
+    (set #t_chelp "Choose Yes if you want to call DOpusCmd from any Shell or script.")
+    (set #t_ccopy "Copying DOpusCmd and DOpusRT to C:")
+    (set #t_end1 "Directory Opus 4 Vampire Edition is installed in\n\n")
+    (set #t_end2 "\n\nStart it with DirectoryOpus. The guides are in the Docs drawer.\n\nArchives need xadmaster.library, pictures other than IFF need the datatypes, pictures in a window need Picasso96.\n\nIf you installed catalogs, a reboot (or Avail FLUSH) makes sure the new ones are used.")
+(if (= @language "italiano") (
+    (set #t_abort "Directory Opus 4 Vampire Edition richiede AmigaOS 3.0 o successivo.")
+    (set #t_intro "Il classico file manager, ottimizzato per il Vampire (68080); funziona anche sugli altri Amiga 68020+.\n\nUsa una sua libreria (dopus4vamp.library) e non tocca gli altri Directory Opus né la tua configurazione.\n\nChiudi Directory Opus 4 Vampire Edition prima di continuare.")
+    (set #t_new "Novità della 1.1:\n\n- archivi aperti come cassetti\n- Annulla dell'ultima operazione\n- copia e incolla in ogni campo di testo\n- selezione in Read e HexRead\n- suono AIFF\n- 64 classi di file\n\n... e tanto altro")
+    (set #t_dest "Dove creare il cassetto DOpus4Vamp?")
+    (set #t_ex1 "\nIl cassetto\n\n")
+    (set #t_ex2 "\n\nesiste già.\nI file del programma verranno sostituiti; quelli aggiunti da te restano dove sono.")
+    (set #t_icon "Copia dell'icona del cassetto")
+    (set #t_copy "Copia di Directory Opus 4 Vampire Edition")
+    (set #t_lib "Installazione di dopus4vamp.library in LIBS:")
+    (set #t_cfg "Installazione della configurazione predefinita")
+    (set #t_cla "Installazione delle classi di file in S:")
+    (set #t_claask "S:DirectoryOpus.CLA esiste già.\n\nSostituirlo con le nuove classi di file della 1.1 (64 tipi: PNG, WebP, MP3, FLAC, AIFF, LZX, 7z, PDF...)?\n\nIl tuo file resta come S:DirectoryOpus.CLA.old.")
+    (set #t_clahelp "Le classi di file servono a ConfigOpus per riconoscere i tipi di file. Scegli No per tenere le tue.")
+    (set #t_hlpask "Lingua del file di aiuto di DirectoryOpus (tasto Help):")
+    (set #t_hlphelp "Directory Opus mostra il file di aiuto quando premi Help su una funzione.")
+    (set #t_hlpcopy "Installazione del file di aiuto")
+    (set #t_cat1 "Installazione dei cataloghi: ")
+    (set #t_catask "Installare i cataloghi per queste lingue\n(l'inglese è già incluso):")
+    (set #t_cathelp "I cataloghi vengono copiati in LOCALE:Catalogs/<lingua>/. Directory Opus usa la lingua scelta nelle preferenze Locale. I testi non ancora tradotti appaiono in inglese.")
+    (set #t_cask "Copiare DOpusCmd e DOpusRT anche in C:?\n\nDOpusCmd è il client da riga di comando del bus comandi di DOpus (per script e agenti IA); DOpusRT serve ad alcune funzioni di DOpus. Directory Opus li trova anche nel suo cassetto C, quindi è facoltativo.")
+    (set #t_chelp "Scegli Sì se vuoi usare DOpusCmd da qualsiasi Shell o script.")
+    (set #t_ccopy "Copia di DOpusCmd e DOpusRT in C:")
+    (set #t_end1 "Directory Opus 4 Vampire Edition è installato in\n\n")
+    (set #t_end2 "\n\nAvvialo con DirectoryOpus. Le guide sono nel cassetto Docs.\n\nGli archivi richiedono xadmaster.library, le immagini non IFF i datatype, le immagini in finestra Picasso96.\n\nSe hai installato i cataloghi, un riavvio (o Avail FLUSH) assicura che vengano usati quelli nuovi.")
+))
+(if (= @language "deutsch") (
+    (set #t_abort "Directory Opus 4 Vampire Edition benötigt AmigaOS 3.0 oder neuer.")
+    (set #t_intro "Der klassische Dateimanager, optimiert für den Vampire (68080); er läuft auch auf anderen 68020+ Amigas.\n\nEr benutzt eine eigene Library (dopus4vamp.library) und lässt andere Directory Opus und Ihre Konfiguration unberührt.\n\nBitte beenden Sie Directory Opus 4 Vampire Edition, bevor Sie fortfahren.")
+    (set #t_new "Neu in 1.1:\n\n- Archive öffnen sich wie Schubladen\n- Rückgängig der letzten Aktion\n- Kopieren und Einfügen in jedem Textfeld\n- Auswahl in Read und HexRead\n- AIFF-Klang\n- 64 Dateiklassen\n\n... und vieles mehr")
+    (set #t_dest "Wo soll die Schublade DOpus4Vamp angelegt werden?")
+    (set #t_ex1 "\nDie Schublade\n\n")
+    (set #t_ex2 "\n\nexistiert bereits.\nDie Programmdateien darin werden ersetzt; selbst hinzugefügte Dateien bleiben erhalten.")
+    (set #t_icon "Kopiere das Schubladen-Icon")
+    (set #t_copy "Kopiere Directory Opus 4 Vampire Edition")
+    (set #t_lib "Installiere dopus4vamp.library in LIBS:")
+    (set #t_cfg "Installiere die Standardkonfiguration")
+    (set #t_cla "Installiere die Dateiklassen in S:")
+    (set #t_claask "S:DirectoryOpus.CLA existiert bereits.\n\nDurch die neuen Dateiklassen der Version 1.1 ersetzen (64 Typen: PNG, WebP, MP3, FLAC, AIFF, LZX, 7z, PDF...)?\n\nIhre Datei bleibt als S:DirectoryOpus.CLA.old erhalten.")
+    (set #t_clahelp "ConfigOpus erkennt mit den Dateiklassen die Dateitypen. Wählen Sie Nein, um Ihre eigenen zu behalten.")
+    (set #t_hlpask "Sprache der DirectoryOpus-Hilfedatei (Help-Taste):")
+    (set #t_hlphelp "Directory Opus zeigt die Hilfedatei, wenn Sie bei einer Funktion Help drücken.")
+    (set #t_hlpcopy "Installiere die Hilfedatei")
+    (set #t_cat1 "Installiere die Kataloge: ")
+    (set #t_catask "Kataloge für diese Sprachen installieren\n(Englisch ist eingebaut):")
+    (set #t_cathelp "Die Kataloge werden nach LOCALE:Catalogs/<Sprache>/ kopiert. Directory Opus benutzt die Sprache aus den Locale-Voreinstellungen. Noch nicht übersetzte Texte erscheinen auf Englisch.")
+    (set #t_cask "DOpusCmd und DOpusRT auch nach C: kopieren?\n\nDOpusCmd ist der Kommandozeilen-Client des DOpus-Befehlsbusses (für Skripte und KI-Agenten); DOpusRT wird von einigen DOpus-Funktionen benutzt. Directory Opus findet sie auch in seiner eigenen Schublade C, daher ist das freiwillig.")
+    (set #t_chelp "Wählen Sie Ja, um DOpusCmd aus jeder Shell oder jedem Skript aufzurufen.")
+    (set #t_ccopy "Kopiere DOpusCmd und DOpusRT nach C:")
+    (set #t_end1 "Directory Opus 4 Vampire Edition ist installiert in\n\n")
+    (set #t_end2 "\n\nStarten Sie es mit DirectoryOpus. Die Anleitungen sind in der Schublade Docs.\n\nArchive benötigen xadmaster.library, Bilder außer IFF die Datatypes, Bilder im Fenster Picasso96.\n\nWenn Sie Kataloge installiert haben, sorgt ein Neustart (oder Avail FLUSH) dafür, dass die neuen benutzt werden.")
+))
+(if (= @language "français") (
+    (set #t_abort "Directory Opus 4 Vampire Edition nécessite AmigaOS 3.0 ou plus récent.")
+    (set #t_intro "Le gestionnaire de fichiers classique, optimisé pour le Vampire (68080) ; il fonctionne aussi sur les autres Amiga 68020+.\n\nIl utilise sa propre bibliothèque (dopus4vamp.library) et ne touche ni aux autres Directory Opus ni à votre configuration.\n\nQuittez Directory Opus 4 Vampire Edition avant de continuer.")
+    (set #t_new "Nouveau dans la 1.1 :\n\n- archives ouvertes comme des tiroirs\n- Annuler la dernière opération\n- copier et coller dans chaque champ de texte\n- sélection dans Read et HexRead\n- son AIFF\n- 64 classes de fichiers\n\n... et bien plus encore")
+    (set #t_dest "Où créer le tiroir DOpus4Vamp ?")
+    (set #t_ex1 "\nLe tiroir\n\n")
+    (set #t_ex2 "\n\nexiste déjà.\nLes fichiers du programme seront remplacés ; ceux que vous avez ajoutés restent en place.")
+    (set #t_icon "Copie de l'icône du tiroir")
+    (set #t_copy "Copie de Directory Opus 4 Vampire Edition")
+    (set #t_lib "Installation de dopus4vamp.library dans LIBS:")
+    (set #t_cfg "Installation de la configuration par défaut")
+    (set #t_cla "Installation des classes de fichiers dans S:")
+    (set #t_claask "S:DirectoryOpus.CLA existe déjà.\n\nLe remplacer par les nouvelles classes de fichiers de la version 1.1 (64 types : PNG, WebP, MP3, FLAC, AIFF, LZX, 7z, PDF...) ?\n\nVotre fichier est conservé sous S:DirectoryOpus.CLA.old.")
+    (set #t_clahelp "ConfigOpus utilise les classes de fichiers pour reconnaître les types. Choisissez Non pour garder les vôtres.")
+    (set #t_hlpask "Langue du fichier d'aide de DirectoryOpus (touche Help) :")
+    (set #t_hlphelp "Directory Opus affiche le fichier d'aide quand vous appuyez sur Help sur une fonction.")
+    (set #t_hlpcopy "Installation du fichier d'aide")
+    (set #t_cat1 "Installation des catalogues : ")
+    (set #t_catask "Installer les catalogues pour ces langues\n(l'anglais est intégré) :")
+    (set #t_cathelp "Les catalogues sont copiés dans LOCALE:Catalogs/<langue>/. Directory Opus utilise la langue choisie dans les préférences Locale. Les textes pas encore traduits apparaissent en anglais.")
+    (set #t_cask "Copier aussi DOpusCmd et DOpusRT dans C: ?\n\nDOpusCmd est le client en ligne de commande du bus de commandes de DOpus (pour scripts et agents IA) ; DOpusRT sert à certaines fonctions de DOpus. Directory Opus les trouve aussi dans son tiroir C, c'est donc facultatif.")
+    (set #t_chelp "Choisissez Oui pour appeler DOpusCmd depuis n'importe quel Shell ou script.")
+    (set #t_ccopy "Copie de DOpusCmd et DOpusRT dans C:")
+    (set #t_end1 "Directory Opus 4 Vampire Edition est installé dans\n\n")
+    (set #t_end2 "\n\nLancez-le avec DirectoryOpus. Les guides sont dans le tiroir Docs.\n\nLes archives nécessitent xadmaster.library, les images autres que IFF les datatypes, les images en fenêtre Picasso96.\n\nSi vous avez installé des catalogues, un redémarrage (ou Avail FLUSH) garantit que les nouveaux sont utilisés.")
+))
+
+(set @app-name "DOpus4Vamp")
+
+(if (< (/ (getversion) 65536) 39)
+    (abort #t_abort))
+
+(welcome)
+
+(message
+  "\nDirectory Opus 4\nVampire Edition " #version "\n\n" #t_intro)
+
+(message "\n" #t_new)
+
+; ------------------------------------------------------------- destination
+(set #dest
+  (askdir
+    (prompt #t_dest)
+    (help @askdir-help)
+    (default "SYS:")))
+(set #target (tackon #dest "DOpus4Vamp"))
+(set @default-dest #target)
+
+(if (exists #target)
+    (message #t_ex1 #target #t_ex2))
+
+(if (not (exists #target)) (makedir #target))
+
+; PORT 1.1 (26/11/26): the drawer gets its own icon (Program.info), not the
+; default drawer icon that (makedir ... (infos)) would create.
+(copyfiles
+  (prompt #t_icon)
+  (help @copyfiles-help)
+  (source "Program.info")
+  (dest #dest)
+  (newname "DOpus4Vamp.info"))
+
+; PORT 1.1 (26/11/26): an old DirectoryOpus that another program keeps open
+; (seen with a dock that launched it) cannot be overwritten: "object in use".
+; Delete it first; if that fails too, rename it (rename works on a file in
+; use) to DirectoryOpus.old, so the new one can be copied.
+(set #exe (tackon #target "DirectoryOpus"))
+(set #old (tackon #target "DirectoryOpus.old"))
+(if (exists #old) (delete #old (optional "nofail" "force")))
+(if (exists #exe) (delete #exe (optional "nofail" "force")))
+(if (exists #exe) (if (not (exists #old)) (rename #exe #old)))
+
+(copyfiles
+  (prompt #t_copy)
+  (help @copyfiles-help)
+  (source "Program")
+  (dest #target)
+  (all)
+  (infos))
+
+; ------------------------------------------------------------- library
+(copylib
+  (prompt #t_lib)
+  (help @copylib-help)
+  (source "Program/Libs/dopus4vamp.library")
+  (dest "LIBS:")
+  (confirm))
+
+; ------------------------------------------------------------- configuration
+; DOpus looks for DirectoryOpus.CFG first in its own S drawer, then in S:.
+; The default one is installed only when neither exists (first install).
+(if (and (not (exists (tackon #target "S/DirectoryOpus.CFG")))
+         (not (exists "S:DirectoryOpus.CFG")))
+  (copyfiles
+    (prompt #t_cfg)
+    (help @copyfiles-help)
+    (source "Default/DirectoryOpus.CFG")
+    (dest (tackon #target "S")))
+)
+
+; ------------------------------------------------------------- file classes
+; PORT 1.1: ConfigOpus reads DirectoryOpus.CLA from S: (file type editor,
+; "Load classes"). 64 classes: PNG, JPEG, WebP, MP3, FLAC, AIFF, LZX, 7z...
+; An existing file is replaced only if the user says so, and kept as .old.
+(if (not (exists "S:DirectoryOpus.CLA"))
+  (copyfiles
+    (prompt #t_cla)
+    (help @copyfiles-help)
+    (source "Default/DirectoryOpus.CLA")
+    (dest "S:"))
+  (if
+    (askbool
+      (prompt #t_claask)
+      (help #t_clahelp)
+      (default 1))
+    (
+      (copyfiles (prompt "") (help "") (source "S:DirectoryOpus.CLA") (dest "S:")
+                 (newname "DirectoryOpus.CLA.old") (nogauge))
+      (copyfiles
+        (prompt #t_cla)
+        (help @copyfiles-help)
+        (source "Default/DirectoryOpus.CLA")
+        (dest "S:"))
+    )
+  )
+)
+
+; ------------------------------------------------------------- help file
+(set #helpdef 0)
+(if (= @language "italiano") (set #helpdef 1))
+(if (= @language "deutsch")  (set #helpdef 2))
+
+(set #help
+  (askchoice
+    (prompt #t_hlpask)
+    (help #t_hlphelp)
+    (choices "English" "Italiano" "Deutsch")
+    (default #helpdef)))
+
+(set #hlp "Help/DirectoryOpus_English.HLP")
+(if (= #help 1) (set #hlp "Help/DirectoryOpus_Italiano.HLP"))
+(if (= #help 2) (set #hlp "Help/DirectoryOpus_Deutsch.HLP"))
+
+(copyfiles
+  (prompt #t_hlpcopy)
+  (help @copyfiles-help)
+  (source #hlp)
+  (dest (tackon #target "S"))
+  (newname "DirectoryOpus.HLP"))
+
+; ------------------------------------------------------------- catalogs
+(procedure P_CATALOGO #da #lingua
+  (
+    (set #verso (tackon "LOCALE:Catalogs" #lingua))
+    (if (not (exists #verso)) (makedir #verso))
+    (copyfiles
+      (prompt (cat #t_cat1 #lingua))
+      (help @copyfiles-help)
+      (source (tackon "Catalogs" #da))
+      (dest #verso)
+      (all))
+  )
+)
+
+(set #langdef 0)
+(if (= @language "italiano")   (set #langdef 1))
+(if (= @language "deutsch")    (set #langdef 2))
+(if (= @language "polski")     (set #langdef 4))
+(if (= @language "suomi")      (set #langdef 8))
+(if (= @language "català")     (set #langdef 16))
+(if (= @language "español")    (set #langdef 32))
+(if (= @language "français")   (set #langdef 64))
+(if (= @language "türkçe")     (set #langdef 128))
+(if (= @language "èe¹tina")    (set #langdef 256))
+
+(set #langs
+  (askoptions
+    (prompt #t_catask)
+    (help #t_cathelp)
+    (choices "Italiano" "Deutsch" "Polski" "Suomi"
+             "Català" "Español" "Français" "Türkçe" "Èe¹tina")
+    (default #langdef)))
+
+(if (bitand #langs 1)   (P_CATALOGO "italiano" "italiano"))
+(if (bitand #langs 2)   (P_CATALOGO "deutsch"  "deutsch"))
+(if (bitand #langs 4)   (P_CATALOGO "polski"   "polski"))
+(if (bitand #langs 8)   (P_CATALOGO "suomi"    "suomi"))
+(if (bitand #langs 16)  (P_CATALOGO "catala"   "català"))
+(if (bitand #langs 32)  (P_CATALOGO "espanol"  "español"))
+(if (bitand #langs 64)  (P_CATALOGO "francais" "français"))
+(if (bitand #langs 128) (P_CATALOGO "turkce"   "türkçe"))
+(if (bitand #langs 256) (P_CATALOGO "cestina"  "èe¹tina"))
+
+; ------------------------------------------------------------- tools in C:
+(if
+  (askbool
+    (prompt #t_cask)
+    (help #t_chelp)
+    (default 1))
+  (
+    (copyfiles
+      (prompt #t_ccopy)
+      (help @copyfiles-help)
+      (source (tackon #target "C"))
+      (dest "C:")
+      (choices "DOpusCmd" "DOpusRT"))
+  )
+)
+
+(exit #t_end1 #target #t_end2)

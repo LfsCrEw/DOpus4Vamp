@@ -1,0 +1,1212 @@
+; DOpus4_Vamp.cd - testi dei moduli nuovi (Vampire Center, AgenteIA, WAV)
+; GENERATO da catalogs/make_vamp_cd.py: modificare port/vamp_strings.def
+;
+VS_M_NOTIMER (0//)
+timer.device not available: cannot measure
+;
+VS_M_NEEDTIMER (1//)
+timer.device (UNIT_MICROHZ) is needed for timing
+;
+VS_M_NODIR (2//)
+drawer [%s] not accessible
+;
+VS_M_NOMEM (3//)
+not enough memory for the measurement
+;
+VS_M_EXALL (4//)
+ExAll %ld entries: 1 KB buffer %s ms   8 KB %s ms   (%lu.%lux)
+;
+VS_M_EXALL2 (5//)
+ExAll %ld entries: 1 KB buffer %s ms   8 KB %s ms
+;
+VS_M_FEW (6//)
+name compare: drawer has fewer than 2 entries
+;
+VS_M_NOSORT (7//)
+sorting: not measurable
+;
+VS_M_DIRN (8//)
+drawer [%s]: %d entries
+;
+VS_M_CMP (9//)
+%ld compares: Stricmp %s ms   table %s ms   (%lu.%lux)   %s
+;
+VS_M_SAME (10//)
+identical results
+;
+VS_M_DIFF (11//)
+DIFFERENT RESULTS!
+;
+VS_M_SORT (12//)
+sort %ld names: insertion %s ms   merge %s ms   (%lu.%lux)   order %s
+;
+VS_M_SAMEORD (13//)
+identical
+;
+VS_M_DIFFORD (14//)
+DIFFERENT!
+;
+VS_M_SORT2 (15//)
+sort %ld names: insertion %s ms   merge %s ms
+;
+VS_M_NOTE (16//)
+measured on [%s], %ld entries, EClock %lu Hz
+;
+VS_A_NOMEM (17//)
+not enough memory for the audio tests
+;
+VS_A_BUF (18//)
+buffers in CHIP RAM at %08lx: %ld KB (8 bit) + %ld KB (16 bit), %ld samples at %ld Hz
+;
+VS_A_8NOTYET (19//)
+8 bit: test not run yet
+;
+VS_A_16NOTYET (20//)
+16 bit: test not run yet
+;
+VS_A_PAULA (21//)
+Paula (16 bit not available)
+;
+VS_A_8NOBUF (22//)
+8 bit: no buffer
+;
+VS_A_8NOAHI (23//)
+8 bit: ahi.device not available
+;
+VS_A_8RES (24//)
+8 bit AHI (mono, %ld Hz): %ld samples - %lu.%lu ms
+;
+VS_A_NOAHI (25//)
+%s: ahi.device not available
+;
+VS_A_16RES (26//)
+%s: AHI mono 16 bit, %ld Hz, %ld samples (%lu.%02lu s) - %lu.%lu ms
+;
+VS_A_16NOBUF (27//)
+16 bit: no buffer
+;
+VS_A_16NA (28//)
+16 bit: not available on this machine
+;
+VS_A_ARP (29//)
+arpeggio A-C#-E
+;
+VS_A_TNOBUF (30//)
+tone: no buffer
+;
+VS_A_TNA (31//)
+tone: not available on this machine
+;
+VS_A_TONE (32//)
+1000 Hz tone
+;
+VS_A_SNOBUF (33//)
+SAGA: no buffer
+;
+VS_A_SOFF (34//)
+direct SAGA: disabled (ENV:DOpusAudioSAGA=1 to try it)
+;
+VS_A_SNA (35//)
+SAGA: not available on this machine
+;
+VS_A_SRES (36//)
+direct SAGA: 1 kHz tone, %ld 16-bit stereo samples, mode 5, vol $7F7F - %lu.%lu ms
+;
+VS_A_NOSTOP (37//)
+Stop: nothing to stop (direct SAGA is off)
+;
+VS_A_STOPPED (38//)
+Audio stopped
+;
+VS_I_NOFILE (39//)
+no file given
+;
+VS_I_NOREAD (40//)
+cannot read %s
+;
+VS_I_NOTILBM (41//)
+not an ILBM (FORM...ILBM; PBM is not supported)
+;
+VS_I_NOBODY (42//)
+BMHD or BODY missing
+;
+VS_I_BADSIZE (43//)
+implausible size: %ldx%ld
+;
+VS_I_NOMEM (44//)
+not enough memory for %ldx%ld
+;
+VS_I_NOMEMPL (45//)
+not enough memory for the planes
+;
+VS_I_COMP (46//)
+compression %ld not supported
+;
+VS_I_CONV (47//)
+planar conversion: 1 pixel at a time %lu us, 8 pixels at a time %lu us (%s)
+;
+VS_I_SAME (48//)
+IDENTICAL results
+;
+VS_I_CONVNOMEM (49//)
+planar conversion: not measured (memory)
+;
+VS_I_RES (50//)
+%ldx%ld, %ld planes, %s%s: %lu.%03lu ms (%lu.%lu Mpixel/s)
+;
+VS_I_UNCOMP (51//)
+uncompressed
+;
+VS_W_NOFMT (52//)
+WAV without a 'fmt ' header
+;
+VS_W_NODATA (53//)
+WAV without data ('data' missing)
+;
+VS_W_EXTBAD (54//)
+incomplete WAV EXTENSIBLE header
+;
+VS_W_ADPCM1 (55//)
+ADPCM compressed WAV (format 
+;
+VS_W_ADPCM2 (56//)
+): not supported
+;
+VS_W_MP3 (57//)
+WAV containing MP3: not supported
+;
+VS_W_FMT1 (58//)
+WAV format 
+;
+VS_W_FMT2 (59//)
+: not supported
+;
+VS_W_NOCH (60//)
+WAV with 0 channels
+;
+VS_W_RATE1 (61//)
+WAV rate 
+;
+VS_W_RATE2 (62//)
+ Hz is not valid
+;
+VS_W_BITS1 (63//)
+WAV with 
+;
+VS_W_BITS2 (64//)
+ bits in this format: not supported
+;
+VS_W_NOMEM (65//)
+not enough memory for the WAV (
+;
+VS_W_NOTWAV (66//)
+not a WAV file (no RIFF/WAVE)
+;
+VS_W_CH1 (67//)
+ channel, 
+;
+VS_W_CHN (68//)
+ channels, 
+;
+VS_W_PLAYS (69//)
+ s. PLAYABLE
+;
+VS_W_CONV16 (70//)
+, converted to 16 bit
+;
+VS_W_FIRST2 (71//)
+, first 2 channels only
+;
+VS_W_REJECT (72//)
+ahi.device refused the sound
+;
+VS_W_NOMEMS (73//)
+not enough memory for streaming
+;
+VS_W_NOAHI (74//)
+ahi.device not available
+;
+VS_W_NOMEM2 (75//)
+not enough memory
+;
+VS_W_NOSAMPLES (76//)
+WAV without samples
+;
+VS_NOT_APOLLO (77//)
+(not Apollo)
+;
+VS_NO_PUBSCREEN (78//)
+no public screen
+;
+VS_SCREEN_RTG (79//)
+%ldx%ld, %ld bits per pixel (Picasso96)
+;
+VS_SCREEN_PLANES (80//)
+%ldx%ld, %ld planes
+;
+VS_CARD_68080 (81//)
+%s, 68080 processor
+;
+VS_NO_VAMPIRE (82//)
+no Vampire (%s)
+;
+VS_CORE_REV (83//)
+revision 0x%04lx
+;
+VS_CLOCK (84//)
+x%lu, about %lu MHz  ($DFF3FC = 0x%04lx)
+;
+VS_CLOCK_UNKNOWN (85//)
+not readable ($DFF3FC = 0x%04lx)
+;
+VS_MEM_FREE (86//)
+%lu / %lu KB free, max %lu KB
+;
+VS_NOT_OPEN (87//)
+not open
+;
+VS_BUSY_DRAWER (88//)
+Vampire Center: choose a drawer
+;
+VS_L_BOARD (89//)
+Board:
+;
+VS_L_CORE (90//)
+Core:
+;
+VS_L_CLOCK (91//)
+Clock:
+;
+VS_L_CHIPID (92//)
+Chip ID:
+;
+VS_L_CHIPRAM (93//)
+Chip RAM:
+;
+VS_L_FASTRAM (94//)
+Fast RAM:
+;
+VS_L_SYSTEM (95//)
+System:
+;
+VS_L_SCREEN (96//)
+Screen:
+;
+VS_L_LIBRARY (97//)
+Library:
+;
+VS_P_MACHINE (98//)
+Values read from the Apollo registers ($DFF3xx) and from exec, not typed in by hand. Press Update to read them again (memory changes).
+;
+VS_L_DRAWER (99//)
+Drawer:
+;
+VS_L_TRACE (100//)
+Trace:
+;
+VS_L_FILE (101//)
+File:
+;
+VS_TRACE_OFF (102//)
+OFF (no file written)
+;
+VS_TRACE_ON (103//)
+ON
+;
+VS_TRACE_DETAIL (104//)
+DETAILED (level 2)
+;
+VS_T_DEFAULT (105//)
+T:  (default)
+;
+VS_P_TRACE1 (106//)
+If something goes wrong: set the trace to On (or Detailed), reproduce the problem, then send the .trace files together with the Machine page.
+;
+VS_P_TRACE2 (107//)
+The setting applies to every module opened from now on; DirectoryOpus reads it at its next start. It survives a reboot (ENVARC:).
+;
+VS_BUSY_MEASURE (108//)
+Vampire Center: measuring...
+;
+VS_P_OPT (109//)
+The optimizations inside DOpus (ExAll, name compare, sorting), measured here and now with the E-clock.
+;
+VS_P_OPT2 (110//)
+Press Measure: the drawer is read twice and the two versions of each optimization are compared (same result, different speed).
+;
+VS_AUDIO_NONE (111//)
+No test yet. The tests play through the same engine as DOpus (AHI).
+;
+VS_ASL_WAV (112//)
+Choose a WAV to examine
+;
+VS_FILE_NOT_OPEN (113//)
+the file cannot be opened
+;
+VS_NO_MEMORY (114//)
+not enough memory
+;
+VS_L_OUTPUT (115//)
+Output:
+;
+VS_L_RESULT (116//)
+Result:
+;
+VS_ASL_IFF (117//)
+Choose an IFF picture to decode
+;
+VS_BUSY_DECODE (118//)
+Vampire Center: decoding...
+;
+VS_L_PICTURES (119//)
+Pictures:
+;
+VS_PIC_SCREEN (120//)
+own SCREEN (as in 1992)
+;
+VS_PIC_WINDOW (121//)
+WINDOW on the Workbench (default)
+;
+VS_P_PIC (122//)
+Applies to still pictures, HAM and 24-bit included. DOpus reads it every time it opens a picture: no restart needed.
+;
+VS_L_IFFTEST (123//)
+IFF test:
+;
+VS_P_IFF (124//)
+Decodes an ILBM to RGB565 (the SAGA screen format) and measures the time with the E-clock. It does not display the picture.
+;
+VS_BUSY_MACHINE (125//)
+Vampire Center: reading the machine...
+;
+VS_BUSY_8BIT (126//)
+Vampire Center: 8-bit test...
+;
+VS_BUSY_TONE (127//)
+Vampire Center: 1 kHz tone...
+;
+VS_BUSY_NOTES (128//)
+Vampire Center: three notes...
+;
+VS_BUSY_STOP (129//)
+Vampire Center: stopping audio...
+;
+VS_ASL_MEASURE (130//)
+Drawer to measure
+;
+VS_ASL_TRACE (131//)
+Trace drawer
+;
+VS_G_MACHINE (132//)
+_Machine
+;
+VS_G_DIAG (133//)
+_Diagnostics
+;
+VS_G_OPT (134//)
+_Optimizations
+;
+VS_G_AUDIO (135//)
+_Audio
+;
+VS_G_PICTURE (136//)
+_Picture
+;
+VS_G_UPDATE (137//)
+_Update
+;
+VS_G_CLOSE (138//)
+_Close
+;
+VS_G_TOFF (139//)
+O_ff
+;
+VS_G_TON (140//)
+O_n
+;
+VS_G_TDET (141//)
+D_etailed
+;
+VS_G_DRAWER (142//)
+D_rawer...
+;
+VS_G_8BIT (143//)
+_8-bit test
+;
+VS_G_TONE (144//)
+_Tone 1 kHz
+;
+VS_G_NOTES (145//)
+Th_ree notes
+;
+VS_G_STOP (146//)
+_Stop
+;
+VS_G_WAVINFO (147//)
+_WAV info...
+;
+VS_G_MEASURE (148//)
+M_easure
+;
+VS_G_WINDOW (149//)
+_Window
+;
+VS_G_SCREEN (150//)
+_Screen
+;
+VS_G_IFFTEST (151//)
+_IFF test...
+;
+VS_T_MACHINE (152//)
+Machine
+;
+VS_T_DIAG (153//)
+Diagnostics
+;
+VS_T_OPT (154//)
+Optimizations
+;
+VS_T_AUDIO (155//)
+Audio
+;
+VS_T_PICTURE (156//)
+Picture
+;
+VS_AG_BADPATH (157//)
+wrong path
+;
+VS_AG_NOTFOUND (158//)
+not found
+;
+VS_AG_L_MODULE (159//)
+Module:
+;
+VS_AG_MODULE (160//)
+DOpus_AgenteIA 0.9   (port DOPUS.1, bus v2: queue)
+;
+VS_AG_L_USERS (161//)
+Used by:
+;
+VS_AG_USERS (162//)
+Amigent (AI agent) + client C:DOpusCmd
+;
+VS_AG_L_TOOL (163//)
+AI tool:
+;
+VS_AG_WINDOW (164//)
+  window=
+;
+VS_AG_ENTRIES (165//)
+ entries, 
+;
+VS_AG_NOBUS (166//)
+bus not reachable: start DOpus and press Update
+;
+VS_AG_C_AGENT (167//)
+Agent
+;
+VS_AG_C_AGENT_N (168//)
+the bus accepts commands from the agent
+;
+VS_AG_C_ASYNC (169//)
+Async
+;
+VS_AG_C_ASYNC_N (170//)
+external commands do not stop DOpus
+;
+VS_AG_C_TRACE (171//)
+Trace
+;
+VS_AG_C_TRACE_N (172//)
+trace on disk (ENV:DOpusTracePath)
+;
+VS_AG_NOLOG (173//)
+(no activity logged)
+;
+VS_AG_NOREPLY (174//)
+DOpus does not answer (start it and press Update)
+;
+VS_AG_READ (175//)
+state read from the bus
+;
+VS_AG_NOCLOSE (176//)
+DOpus does not answer: viewers not closed
+;
+VS_AG_CLOSED (177//)
+viewers closed: 
+;
+VS_AG_PATHSAVED (178//)
+AI tool path saved
+;
+VS_AG_PATHCANCEL (179//)
+AI tool choice cancelled
+;
+VS_AG_PRCANCEL (180//)
+prompt save cancelled
+;
+VS_AG_NOWRITE (181//)
+cannot write the chosen file
+;
+VS_AG_PRSAVED (182//)
+prompt saved to:
+;
+VS_AG_S_INSTALL (183//)
+Installation
+;
+VS_AG_S_PREFS (184//)
+Preferences
+;
+VS_AG_STARTED (185//)
+module started (DOpus style requester) 0.9
+;
+VS_AG_BUSON (186//)
+bus: commands accepted
+;
+VS_AG_BUSRO (187//)
+bus: read only
+;
+VS_AG_ASYNCON (188//)
+external commands asynchronous
+;
+VS_AG_ASYNCOFF (189//)
+external commands synchronous (1992)
+;
+VS_AG_TRON (190//)
+trace on (ENV:DOpusTracePath)
+;
+VS_AG_TROFF (191//)
+trace off
+;
+VS_AG_CLEARED (192//)
+log cleared
+;
+VS_PR_00 (193//)
+AI PROMPT - how to use the AgenteIA bus of Directory Opus 4
+;
+VS_PR_02 (194//)
+You are driving Directory Opus 4 on AmigaOS 3.2 through a command bus.
+;
+VS_PR_03 (195//)
+No clicks needed: use the shell command C:DOpusCmd.
+;
+VS_PR_05 (196//)
+1) COMMANDS
+;
+VS_PR_06 (197//)
+   DOpusCmd status                      busy, requester, active window, drawers, entries
+;
+VS_PR_07 (198//)
+   DOpusCmd list [0|1] [sel]            lister entries: 'T|size|sel|name' per line (T = D drawer, F file)
+;
+VS_PR_08 (199//)
+   DOpusCmd select <0|1> <name|*> [off] select or deselect by name
+;
+VS_PR_09 (200//)
+   DOpusCmd func "<function>"           runs an internal function: "*Read", "*Show",
+;
+VS_PR_10 (201//)
+                                        "*HexRead", "*ChiudiVisori", "*OtherWindow"
+;
+VS_PR_11 (202//)
+   DOpusCmd closeviewers                closes all viewer windows
+;
+VS_PR_12 (203//)
+   DOpusCmd -p PORT ...                 alternative port (default DOPUS.1)
+;
+VS_PR_14 (204//)
+2) RULES THAT MAKE THE DIFFERENCE
+;
+VS_PR_15 (205//)
+   - Read 'status' before and after: busy=1 means a function is running.
+;
+VS_PR_16 (206//)
+   - 'func' answers AT ONCE (the function is queued in the DOpus loop):
+;
+VS_PR_17 (207//)
+     the effect comes later, so read 'status' again instead of guessing.
+;
+VS_PR_18 (208//)
+   - Do not use timeouts and do not kill the command: if the process dies,
+;
+VS_PR_19 (209//)
+     DOpus would reply to a freed port and crash.
+;
+VS_PR_20 (210//)
+   - Functions act on the ACTIVE WINDOW: for the other panel use
+;
+VS_PR_21 (211//)
+     func "*OtherWindow" first.
+;
+VS_PR_23 (212//)
+3) SWITCHES (the module writes them to ENV: and ENVARC:)
+;
+VS_PR_24 (213//)
+   DOpusAgent 1 = the bus accepts commands, 0 = read only
+;
+VS_PR_25 (214//)
+   DOpusAsync 1 = external commands do not block DOpus (default)
+;
+VS_PR_26 (215//)
+   DOpusTrace 0/1 = trace on disk (ENV:DOpusTracePath, default RAM:)
+;
+VS_PR_28 (216//)
+4) WHAT NOT TO DO
+;
+VS_PR_29 (217//)
+   - Do not edit the .CFG files by hand.
+;
+VS_PR_30 (218//)
+   - Do not close DOpus with the window close gadget: quit from Project > Quit.
+;
+VS_PR_31 (219//)
+   - Do not start a second DOpus (the DOPUS.1 port is already in use).
+;
+VS_PR_33 (220//)
+5) BEFORE ACTING, ALWAYS
+;
+VS_PR_34 (221//)
+   DOpusCmd status          -> does DOpus answer? which drawer? is there a requester?
+;
+VS_PR_35 (222//)
+   DOpusCmd list 0 sel      -> what is selected right now
+;
+VS_PR_36 (223//)
+   then the action, then status again to confirm the effect.
+;
+VS_AG_B_PATH (224//)
+AI tool path
+;
+VS_AG_B_PROMPT (225//)
+Prompt for the AI
+;
+VS_AG_B_VIEWERS (226//)
+Close viewers
+;
+VS_AG_B_CLEAR (227//)
+Clear log
+;
+VS_AG_B_UPDATE (228//)
+Update
+;
+VS_AG_B_CLOSE (229//)
+Close
+;
+VS_GUI_ON (230//)
+ON
+;
+VS_GUI_OFF (231//)
+off
+;
+VS_WP_USAGE (232//)
+usage: WavPlay <file.wav>\n
+;
+VS_WP_NOOPEN (233//)
+cannot open: 
+;
+VS_WP_SHORT (234//)
+file too short\n
+;
+VS_WP_NOAHI (235//)
+AHI not available (or ENV:DOpusAudio=0)\n
+;
+VS_WP_PLAYED (236//)
+played 
+;
+VS_WP_EXPECT (237//)
+ ms (expected 
+;
+VS_WP_ERROR (238//)
+), error 
+;
+VS_WP_UNIT (239//)
+, unit 
+;
+VS_WP_END (240//)
+done\n
+;
+VS_PB_00 (241//)
+AI PROMPT - how to drive Directory Opus 4 through the AgenteIA bus (v2)
+;
+VS_PB_01 (242//)
+You drive Directory Opus 4 on AmigaOS 3.2 with the shell command C:DOpusCmd.
+;
+VS_PB_02 (243//)
+Its output is always in English: one line per fact, easy to read back.
+;
+VS_PB_03 (244//)
+1) TALKING TO DOPUS (these go through the DOPUS.1 port)
+;
+VS_PB_04 (245//)
+   status                         busy, requester, active panel, drawers, queued, seq_done
+;
+VS_PB_05 (246//)
+   list [0|1] [sel]               one line per entry: T|size|sel|name (T: D drawer, F file)
+;
+VS_PB_06 (247//)
+   select <0|1> <name|*> [off]    select or deselect by name
+;
+VS_PB_07 (248//)
+   cd <0|1> <path> [-w]           read a drawer into a panel
+;
+VS_PB_08 (249//)
+   active <0|1> [-w]              make a panel active (no toggling)
+;
+VS_PB_09 (250//)
+   func "*Read" [-w]              run an internal function on the active panel
+;
+VS_PB_10 (251//)
+   waitidle [ms]                  wait until DOpus is idle and the queue is empty
+;
+VS_PB_11 (252//)
+   closeviewers                   close all text/hex viewers
+;
+VS_PB_12 (253//)
+2) SEEING AND PRESSING WINDOWS (Intuition only, they work even when DOpus is busy)
+;
+VS_PB_13 (254//)
+   windows                        open windows: "title" x,y wxh (* = active)
+;
+VS_PB_14 (255//)
+   gadgets "<title>"              buttons of a window: index, id, center x,y, [x] for ticks
+;
+VS_PB_15 (256//)
+   click "<title>" <index>        press that button
+;
+VS_PB_16 (257//)
+   key "<title>" <key>            a key in that window: a letter, esc, return, tab, space, del
+;
+VS_PB_17 (258//)
+   waitwin "<title>" [ms] [gone]  wait until a window appears (or is gone)
+;
+VS_PB_18 (259//)
+3) RULES THAT MAKE THE DIFFERENCE
+;
+VS_PB_19 (260//)
+   - Commands to DOpus go into an ORDERED QUEUE and get a number (seq). Send
+;
+VS_PB_20 (261//)
+     them in a row: they run in that order. Add -w to wait until it is done.
+;
+VS_PB_21 (262//)
+   - busy=1 while something runs OR is still queued: waitidle is reliable.
+;
+VS_PB_22 (263//)
+   - While DOpus shows one of its own requesters it does NOT answer the port:
+;
+VS_PB_23 (264//)
+     status, list and func wait. So after a function that may ask something
+;
+VS_PB_24 (265//)
+     (Delete, Quit, Format...) use waitwin / gadgets / click instead.
+;
+VS_PB_25 (266//)
+   - Requester buttons often have no text: the rightmost one has id 0 and
+;
+VS_PB_26 (267//)
+     means Cancel. Read gadgets first, then click by index.
+;
+VS_PB_27 (268//)
+   - Never kill DOpusCmd while it waits: DOpus would reply to a freed port.
+;
+VS_PB_28 (269//)
+   - Functions act on the ACTIVE panel: use active 0/1 first.
+;
+VS_PB_29 (270//)
+4) SWITCHES (the module writes them to ENV: and ENVARC:)
+;
+VS_PB_30 (271//)
+   DOpusAgent 1 = the bus accepts commands, 0 = read only
+;
+VS_PB_31 (272//)
+   DOpusTrace 0/1/2 = trace files (ENV:DOpusTracePath, default RAM:)
+;
+VS_PB_32 (273//)
+5) A SAFE SEQUENCE
+;
+VS_PB_33 (274//)
+   DOpusCmd status                 -> is DOpus alive and idle?
+;
+VS_PB_34 (275//)
+   DOpusCmd cd 0 RAM:              -> then active 0, select 0 <name>
+;
+VS_PB_35 (276//)
+   DOpusCmd func "*Read" -w        -> the function, waited for
+;
+VS_PB_36 (277//)
+   DOpusCmd windows                -> did a window or requester open?
+;
+VS_PB_37 (278//)
+   DOpusCmd status                 -> confirm the effect
+;
+VS_AG_ASL_SAVE (279//)
+Save the prompt to:
+;
+VS_AG_ASL_TOOL (280//)
+Choose the AI tool program:
+;
+VS_AG_ASL_OKSAVE (281//)
+Save
+;
+VS_AG_ASL_OKTOOL (282//)
+Use
+;
+VS_SORT_CLASSIC (283//)
+Names: classic (4.16)
+;
+VS_SORT_NATURAL (284//)
+Names: natural (file2 < file10)
+;
+VS_SORT_HEX (285//)
+Names: hexadecimal
+;
+VS_SORT_ALPHA (286//)
+Names: alphabetical
+;
+VS_NAME_CUT (287//)
+This disk accepts names of at most %ld characters\n(it happens with RAM: and FFS on AmigaOS 3.9).\nThe name was shortened to:
+;
+VS_AG_AM_ON (288//)
+amigentd %s, agent connected from %s
+;
+VS_AG_AM_OFF (289//)
+amigentd %s, no agent connected
+;
+VS_AG_AM_NO (290//)
+amigentd not running
+;
+VS_PB_AM1 (291//)
+amigentd %s is running. Its ARexx port AMIGENT answers STATUS, CLIENTS, VERSION, BUSY, PAUSE <seconds>, RESUME.
+;
+VS_PB_AM2 (292//)
+DOpusCmd click/key wait (up to 2 s) while BUSY says a menu or popup holds Intuition. 'DOpusCmd amigent' prints amigent=, version=, agents=, busy=.
+;
+VS_PB_AM0 (293//)
+amigentd is not running on this Amiga.
+;
+VS_CLOCK2 (294//)
+x%lu, about %lu MHz
+;
+VS_L_REGS (295//)
+Registers:
+;
+VS_L_CHIPSET (296//)
+Chipset:
+;
+VS_L_AHI0 (297//)
+AHI unit 0:
+;
+VS_AHI_MODE (298//)
+%s, %lu Hz
+;
+VS_AHI_LOW (299//)
+Low quality for this card: in Prefs/AHI set unit 0 to ARNE 16 bit, 44100 Hz.
+;
+VS_AHI_NOPREFS (300//)
+no ENV:Sys/ahi.prefs (AHI uses its defaults)
+;
+VS_AG_L_LISTER (301//)
+Listers:
+;
+VS_AG_LISTERS (302//)
+left %ld entries (%ld selected)     right %ld entries (%ld selected)
+;
+VS_AG_DOPUSST (303//)
+busy %ld     requester %ld     window %ld
+;
+VS_L_OUTPUT2 (304//)
+Output:
+;
+VS_FB_NAME (305//)
+Name
+;
+VS_FB_SIZE (306//)
+Size
+;
+VS_FB_DATE (307//)
+Date
+;
+VS_FB_PROT (308//)
+Protection
+;
+VS_FB_COMMENT (309//)
+Comment
+;
+VS_FB_TYPE (310//)
+Type
+;
+VS_FB_BYTES (311//)
+%s bytes
+;
+VS_FB_DIR (312//)
+drawer
+;
+VS_FB_DIRSIZE (313//)
+drawer, %s bytes
+;
+VS_COL_NAME (314//)
+Name
+;
+VS_COL_COMMENT (315//)
+Comment
+;
+VS_COL_TYPE (316//)
+File type
+;
+VS_COL_OWNER (317//)
+Owner
+;
+VS_COL_GROUP (318//)
+Group
+;
+VS_COL_WIDTH (319//)
+Column %s: %ld characters (right button or Esc = cancel)
+;
+VS_COL_FIXED (320//)
+This column has a fixed width (shorten the date in ConfigOpus, Date format)
+;
+VS_G_AMMX (321//)
+AMM_X
+;
+VS_T_AMMX (322//)
+AMMX (68080 SIMD)
+;
+VS_G_AMMXTEST (323//)
+_Test all
+;
+VS_L_AMMX (324//)
+AMMX:
+;
+VS_AMMX_YES (325//)
+present (68080, core %lu)
+;
+VS_AMMX_NO (326//)
+not present (no 68080): the tests cannot run here
+;
+VS_L_AMMXUSE (327//)
+Used by DOpus:
+;
+VS_AMMX_USE0 (328//)
+not yet - first each job must prove here it is identical and faster
+;
+VS_P_AMMX (329//)
+Each job runs twice on the same data: with the 68k code DOpus uses today and with AMMX. The results are compared byte by byte and both are timed (under Forbid, a few seconds in all).
+;
+VS_P_AMMX2 (330//)
+Press Test all.
+;
+VS_AX_JOB (331//)
+Job
+;
+VS_AX_68K (332//)
+68k ms
+;
+VS_AX_AMMX (333//)
+AMMX ms
+;
+VS_AX_GAIN (334//)
+Gain
+;
+VS_AX_RES (335//)
+Result
+;
+VS_AX_COPY (336//)
+Copy 1 MB
+;
+VS_AX_FILL (337//)
+Fill 1 MB
+;
+VS_AX_A16 (338//)
+WAV 16->8 bit
+;
+VS_AX_VOL (339//)
+Volume 16 bit
+;
+VS_AX_HALF (340//)
+Halve RGBA photo
+;
+VS_AX_565 (341//)
+ARGB->RGB565
+;
+VS_AX_P2C (342//)
+Planes->chunky
+;
+VS_AX_SAME (343//)
+identical
+;
+VS_AX_DIFF (344//)
+DIFFERENT
+;
+VS_AX_NOMEM (345//)
+no memory
+;
+VS_BUSY_AMMX (346//)
+Testing AMMX...
+;
+VS_P_AMMX3 (347//)
+68k = CopyMem for the copy, DOpus C routines for the rest. Gain = 68k time / AMMX time. A DIFFERENT job stays in 68k.
+;
+VS_AX_AMINET (348//)
+Not available in the Aminet edition.
+;
+VS_AX_SWAP (349//)
+WAV 16 bit swap
+;
+VS_AX_SIGN8 (350//)
+WAV 8 bit sign
+;
+VS_L_AX_AUDIO (351//)
+WAV audio:
+;
+VS_L_AX_PIC (352//)
+IFF viewer:
+;
+VS_AX_ON (353//)
+ON: DOpus uses AMMX
+;
+VS_AX_OFF (354//)
+OFF: DOpus uses the 68k
+;
+VS_AX_NO080 (355//)
+68k (no 68080)
+;
+VS_G_AX_AUDIO (356//)
+_Audio on/off
+;
+VS_G_AX_PIC (357//)
+_Viewer on/off
+;
+VS_P_AMMX4 (358//)
+The switches only choose what DOpus uses for Play and Show.
+;
+VS_P_AMMX5 (359//)
+"identical" = same bytes as the 68k. Gain = 68k / AMMX.
+;
+VS_UNDO_NIENTE (360//)
+Undo: nothing to undo
+;
+VS_UNDO_DOMANDA (361//)
+Undo the last operation (%ld changes)?
+;
+VS_UNDO_PIENO (362//)
+ Only the first 64 are recorded.
+;
+VS_UNDO_SI (363//)
+Undo
+;
+VS_UNDO_NO (364//)
+Keep
+;
+VS_UNDO_FATTO (365//)
+Undo: %ld done, %ld failed
+;
+VS_ARC_SOLALETTURA (366//)
+This archive is read-only: you can open its files and copy them out, but not change it.\n(xadmaster.library can only extract)
+;
+VS_AX_SEZ_USO (367//)
+What DOpus uses
+;
+VS_AX_SEZ_PROVA (368//)
+Speed test: always 68k against AMMX
+;
+VS_VIEW_NOSEL (369//)
+Nothing selected: drag over the text (Shift+drag = whole lines), then Amiga+C
+;
+VS_VIEW_COPIATE (370//)
+%ld lines copied to the clipboard
+;
+VS_VIEW_COPIATIB (371//)
+%ld bytes copied to the clipboard
+;
+VS_VIEW_NOCOPIA (372//)
+Clipboard: copy failed
+;
+VS_G_USEAHI (373//)
+Use A_HI
+;
+VS_G_USEARNE (374//)
+Use Ar_ne
+;
+VS_L_PLAYDOPUS (375//)
+DOpus Play:
+;
+VS_AU_AHI (376//)
+AHI (ahi.device)
+;
+VS_AU_ARNE (377//)
+ARNE direct (channel 15)
+;
+VS_P_AUDIOSEL (378//)
+AHI mixes with other sounds; Arne plays directly.
+;
+VS_G_CHDOWN (379//)
+<
+;
+VS_G_CHUP (380//)
+>
+;
+VS_AU_ARNECH (381//)
+ARNE direct (channel %ld)
+;
+VS_P_AUDIOCH (382//)
+< >: channel 4-15. Keep 15 unless something uses it.
+;
+VS_G_BIP (383//)
+Beep chan.
+;
+VS_AU_VOL (384//)
+Volume %ld%%
+;
+VS_L_CANALI (385//)
+Channels
+;
+VS_AU_NOSAGA (386//)
+No SAGA: Arne exists only on a Vampire.
+;
+VS_AU_NOMEM (387//)
+Not enough memory for the beep.
+;
+VS_AU_BIPOK (388//)
+Beep on Arne channel %ld, volume %ld%%.
+;
+VS_AU_OCCUPATO (389//)
+Arne channel %ld is taken by %s: no beep.
+;
+VS_AU_PRENOTATI (390//)
+Reserved Arne channels: %s.
+;
+VS_AU_NESSUNO (391//)
+none
+;
+VS_W_MP3OFF (392//)
+MP3 is switched off (Vampire Center, Audio page)
+;
+VS_W_MP3NOLIB (393//)
+mpega.library not available: MP3 cannot be played
+;
+VS_W_MP3BAD (394//)
+not a valid MP3 file
+;
+VS_W_ARNEBUSY (395//)
+no free Arne channel
+;
+VS_G_MP3 (396//)
+MP3 on/off
+;
+VS_L_MP3 (397//)
+MP3:
+;
+VS_AU_MP3ON (398//)
+%s - on
+;
+VS_AU_MP3OFF (399//)
+%s - off
+;
+VS_AU_MP3NONE (400//)
+mpega.library missing: no MP3
+;
+VS_MP3_CMD_ON (401//)
+MP3 on: %s
+;
+VS_MP3_CMD_OFF (402//)
+MP3 off: DOpus does not play MP3 files
+;

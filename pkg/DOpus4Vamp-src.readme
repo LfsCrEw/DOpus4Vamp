@@ -1,0 +1,205 @@
+Short:        DOpus 4 Vampire Ed. 1.1.1 (Sources)
+Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
+Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
+Type:         util/dopus
+Version:      1.1.1
+Replaces:     util/dopus/DOpus4Vamp-src.lha
+Architecture: generic
+Requires:     GCC 6.5 m68k-amigaos cross compiler, vasm, AmigaOS 3.x NDK
+Distribution: Aminet
+Kurz:         DOpus 4 Vampire Ed. 1.1.1 (Quelltext)
+
+[ENGLISH]
+
+Directory Opus 4 Vampire Edition 1.1.1 - Complete Source Code
+===========================================================
+
+This archive contains the complete C and assembly source code, build
+scripts and localisation files of Directory Opus 4 Vampire Edition 1.1.1:
+the 4.16 GPL sources, the fixes and features taken from Directory Opus
+4.17 (dopus4-os3, SourceForge - thank you!), ideas from Directory Opus
+4.20 rewritten in our own way, and the work of this edition.
+Every change is marked in the code with a "PORT" comment (in Italian)
+that says what was changed and why.
+
+The official home of the project is the Apollo Vampire Lair,
+https://apollo-vampire-lair.com/ (Full Edition). On Aminet you find the
+Aminet Edition, DOpus4VampAminet.lha (util/dopus).
+
+
+ARCHIVE CONTENTS
+----------------
+
+  * DOpus/src/Program/      Directory Opus 4 main program.
+  * DOpus/src/Library/      dopus4vamp.library (coexists with dopus.library).
+  * DOpus/src/Config/       ConfigOpus preferences editor (no MUI).
+  * DOpus/src/DOpus_Vamp/   Vampire Center module.
+  * DOpus/src/DOpus_Agent/  AgenteIA module (DOPUS.1 command bus).
+  * DOpus/src/DOpus_Disk/,  DOpus_Icon/, DOpus_Print/ classic modules.
+  * DOpus/src/DOpusRT/      DOpusRT command.
+  * DOpus/src/port/         code shared by the port: 1992 style requester
+                            (gui1992), trace, localisation, Vampire
+                            detection (vampid.h), sorting, string tables.
+  * DOpus/src/include/      headers, including the XAD 12.1 developer
+                            headers (from Aminet util/arc/xadmasterdev.lha).
+  * DOpus/src/catalogs/     .cd/.ct files: Italian, German, Polish, Finnish,
+                            and from 4.17 Catalan, Spanish, French, Turkish,
+                            Czech; align_cd.py, make_vamp_cd.py, filtra_ct.py,
+                            applica_tr.py and vamp_tr/ (German and French
+                            texts up to 1.1.1, ID<TAB>text).
+  * tools/                  DOpusCmd and test tools, MakeDefCfg (writes the
+                            default configuration with standard drives only),
+                            pkg/ (package script, GlowIcon maker, icons).
+  * build-gcc.sh, build-catalogs.sh
+
+
+HOW TO BUILD
+------------
+
+Cross compilation on macOS or Linux:
+
+  * GCC 6.5 for m68k-amigaos (we used the ApolloCrossDev "GCC-6.50-Stable"
+    toolchain) with libnix, and vasm (Motorola syntax, hunk output).
+  * FlexCat (github.com/adtools/flexcat) for the catalogs.
+  * Python 3 (catalog scripts; Pillow only for the GlowIcon maker).
+
+  ./build-gcc.sh          builds everything into build/
+  ./build-catalogs.sh     builds every catalog into build/catalogs/<language>
+  tools/pkg/make-package.sh   builds the Aminet package into dist/
+
+Edit the TC= line at the top of build-gcc.sh to point to your toolchain.
+There are no makefiles: the two scripts are the whole build.
+
+Two editions from the same sources:
+  ./build-gcc.sh                     Full Edition
+  EDIZIONE=AMINET ./build-gcc.sh     Aminet Edition: only the program is
+                                     rebuilt (-DDOPUS_AMINET) into
+                                     build/aminet/DirectoryOpus
+The Aminet Edition shows a requester pointing to the Apollo Vampire Lair
+at start-up and then every 10 minutes, only while DOpus is idle and its
+window is active; a button opens the site through openurl.library. Text,
+address and interval are in DOpus/src/Program/aminet.c. Nothing else
+changes: library, ConfigOpus and modules are the same.
+
+Notes for whoever takes code from here:
+  * GCC without -mregparm passes arguments on the stack: the assembly
+    routines read them from the stack (see DOpus_Vamp/vampaudio.asm).
+  * With GCC/libnix the __stack variable of SAS/C is ignored and there is
+    no Detach: the program would run with the stack of whoever started
+    it. port/pila.c and port/pila_asm.asm give it its own 64 KB stack
+    with StackSwap (the cause of the freeze fixed in 1.0.1).
+    tools/stackmark.c measures the real stack use of the DOpus tasks.
+  * EDIZIONE=DIAG ./build-gcc.sh builds a diagnostic program
+    (-DDOpus_DIAG) into build/diag: the window title shows what the main
+    program, the clock task and the hotkey task are doing, and the trace
+    is on by default in PROGDIR:.
+  * catalogs/filtra_ct.py drops translations whose printf placeholders do
+    not match the English text. Translations of 4.17 use %7s where this
+    code passes numbers: without the filter they crash.
+
+LICENSE
+-------
+
+Directory Opus 4 is free software released under the GNU General Public
+License version 2. Directory Opus, DOpus and Opus are trademarks of
+GPSoftware. The XAD headers are by Dirk Stoecker (xadmaster.library).
+
+========================================================================
+
+[ITALIANO]
+
+Directory Opus 4 Vampire Edition 1.1.1 - Sorgenti completi
+========================================================
+
+Questo archivio contiene tutti i sorgenti C e assembly, gli script di
+compilazione e i file di localizzazione di Directory Opus 4 Vampire Edition
+1.1.1: i sorgenti GPL della 4.16, le correzioni e funzioni prese da Directory
+Opus 4.17 (dopus4-os3, SourceForge - grazie!) e il lavoro di questa
+edizione. Ogni modifica e' segnata nel codice con un commento "PORT" che
+dice cosa e' stato cambiato e perche'.
+
+La casa ufficiale del progetto e' l'Apollo Vampire Lair,
+https://apollo-vampire-lair.com/ (Full Edition). Su Aminet c'e' l'Aminet
+Edition, DOpus4VampAminet.lha (util/dopus).
+
+
+CONTENUTO
+---------
+
+  * DOpus/src/Program/      programma principale di Directory Opus 4.
+  * DOpus/src/Library/      dopus4vamp.library (convive con dopus.library).
+  * DOpus/src/Config/       ConfigOpus (senza MUI).
+  * DOpus/src/DOpus_Vamp/   modulo Vampire Center.
+  * DOpus/src/DOpus_Agent/  modulo AgenteIA (bus comandi DOPUS.1).
+  * DOpus/src/DOpus_Disk/, DOpus_Icon/, DOpus_Print/   moduli classici.
+  * DOpus/src/DOpusRT/      comando DOpusRT.
+  * DOpus/src/port/         codice comune del port: requester stile 1992
+                            (gui1992), traccia, localizzazione,
+                            riconoscimento del Vampire (vampid.h),
+                            ordinamento, tabelle testi.
+  * DOpus/src/include/      header, compresi quelli per sviluppatori di XAD
+                            12.1 (da Aminet util/arc/xadmasterdev.lha).
+  * DOpus/src/catalogs/     file .cd/.ct: italiano, tedesco, polacco,
+                            finlandese e, dalla 4.17, catalano, spagnolo,
+                            francese, turco, ceco; align_cd.py,
+                            make_vamp_cd.py, filtra_ct.py, applica_tr.py e
+                            vamp_tr/ (testi tedeschi e francesi fino
+                            alla 1.1.1, ID<TAB>testo).
+  * tools/                  DOpusCmd e strumenti di prova, MakeDefCfg (scrive
+                            la configurazione predefinita con soli drive
+                            standard), pkg/ (script del pacchetto, generatore
+                            di GlowIcons, icone).
+  * build-gcc.sh, build-catalogs.sh
+
+
+COMPILAZIONE
+------------
+
+Compilazione incrociata da macOS o Linux:
+
+  * GCC 6.5 per m68k-amigaos (noi abbiamo usato la toolchain ApolloCrossDev
+    "GCC-6.50-Stable") con libnix, e vasm (sintassi Motorola, uscita hunk).
+  * FlexCat (github.com/adtools/flexcat) per i cataloghi.
+  * Python 3 (script dei cataloghi; Pillow solo per il generatore di icone).
+
+  ./build-gcc.sh          compila tutto in build/
+  ./build-catalogs.sh     crea tutti i cataloghi in build/catalogs/<lingua>
+  tools/pkg/make-package.sh   crea il pacchetto Aminet in dist/
+
+Modificare la riga TC= in cima a build-gcc.sh per indicare la propria
+toolchain. Non ci sono makefile: i due script sono tutta la compilazione.
+
+Due edizioni dagli stessi sorgenti:
+  ./build-gcc.sh                     Full Edition
+  EDIZIONE=AMINET ./build-gcc.sh     Aminet Edition: ricompila solo il
+                                     programma (-DDOPUS_AMINET) in
+                                     build/aminet/DirectoryOpus
+L'Aminet Edition mostra un requester che rimanda all'Apollo Vampire Lair
+all'avvio e poi ogni 10 minuti, solo con DOpus fermo e la sua finestra
+attiva; un pulsante apre il sito tramite openurl.library. Testo, indirizzo
+e intervallo sono in DOpus/src/Program/aminet.c. Nient'altro cambia:
+libreria, ConfigOpus e moduli sono gli stessi.
+
+Note per chi prende codice da qui:
+  * GCC senza -mregparm passa gli argomenti sullo stack: le routine assembly
+    li leggono dallo stack (vedi DOpus_Vamp/vampaudio.asm).
+  * Con GCC/libnix la variabile __stack di SAS/C e' ignorata e non c'e'
+    Detach: il programma girerebbe con lo stack di chi lo lancia.
+    port/pila.c e port/pila_asm.asm gli danno uno stack suo di 64 KB con
+    StackSwap (la causa del blocco corretto nella 1.0.1).
+    tools/stackmark.c misura l'uso reale dello stack dei task di DOpus.
+  * EDIZIONE=DIAG ./build-gcc.sh compila un programma diagnostico
+    (-DDOpus_DIAG) in build/diag: il titolo della finestra mostra cosa
+    fanno il programma, il task orologio e il task dei tasti rapidi, e la
+    traccia e' accesa di default in PROGDIR:.
+  * catalogs/filtra_ct.py scarta le traduzioni con segnaposto printf diversi
+    dal testo inglese. Le traduzioni della 4.17 usano %7s dove questo codice
+    passa numeri: senza il filtro fanno crash.
+
+
+LICENZA
+-------
+
+Directory Opus 4 e' software libero sotto licenza GNU General Public
+License versione 2. Directory Opus, DOpus e Opus sono marchi di GPSoftware.
+Gli header XAD sono di Dirk Stoecker (xadmaster.library).

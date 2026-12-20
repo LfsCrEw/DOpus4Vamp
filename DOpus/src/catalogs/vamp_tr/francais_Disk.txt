@@ -1,0 +1,1 @@
+STR_DISK_NOT_BLANK	Le disque dans %s n'est pas vierge !\n\nLe volume "%s" contient %s.\n\nToutes les données seront effacées.\nChoisissez Continuer pour poursuivre %s.

@@ -1,0 +1,23 @@
+# tutto fuori, si aggiunge solo quello che serve (niente appunti, copie vecchie, binari)
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/DOpus/
+!/pkg/
+!/tools/
+!/docs/
+!/build-gcc.sh
+!/build-catalogs.sh
+/DOpus/attic/
+/DOpus/src/build/
+/pkg/_vecchio/
+/pkg/backup-*/
+/tools/ApolloPlay*
+/tools/arne.audio
+/tools/*.dis
+/tools/patch111/NoCornice
+.DS_Store
+*.o
+*.bak*
+__pycache__/

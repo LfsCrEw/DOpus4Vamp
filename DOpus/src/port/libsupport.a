@@ -1,0 +1,16 @@
+; -----------------------------------------------------------------------
+; Directory Opus 4 "Vampire Edition" - PORT ADDITION (not original code)
+;
+; A shared library is not a CLI program: there is no crt0.o, so libnix'
+; internal exit (__exit) and the ISO _exit are not linked in.  Some C
+; library members (open(), exit()) reference them.  Inside a library we
+; must never kill the process, so they just return.
+; -----------------------------------------------------------------------
+    SECTION .text
+
+    XDEF _exit
+_exit:
+    XDEF ___exit            ; C name __exit
+___exit:
+    moveq   #0,d0
+    rts

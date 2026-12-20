@@ -1,0 +1,211 @@
+; Directory Opus 4 Vampire Edition - English help
+; format: **key / text / ^    (keys identical to the original help file)
+
+**about
+Shows some information about the program, its author and the
+copyright.^
+**iconify
+Closes the Directory Opus screen and shows a clock on the Workbench.
+It saves memory while keeping DOpus always at hand. To bring the
+program back, click the window with the right mouse button.^
+**quit
+Quits Directory Opus. If the configuration was changed during the
+session, you are asked whether to save it.^
+**configure
+Loads the Directory Opus configuration program: DOpus is fully
+configurable and can be changed in depth from there.^
+**archive
+Packs files and drawers into an archive. The packer is not detected
+automatically: the first one in the configuration is used. The archive
+is created in the destination drawer.^
+**all
+Selects ALL files and drawers in the active window.^
+**none
+The opposite of ALL: all files and drawers are deselected.^
+**toggle
+Toggles the selection: selected entries become unselected and
+vice versa.^
+**parent
+Reads the parent of the current drawer.^
+**root
+Reads the root of the current drawer.^
+**saveconfig
+Saves the current configuration under the name of the loaded one
+(overwriting it). DOpus looks for "DirectoryOpus.CFG" first in the
+program drawer (S/) and then in S:.^
+**lastsaved
+Restores the last loaded configuration. If it was changed in the
+meantime, DOpus asks for confirmation.^
+**defaults
+Restores the default settings of the program. Useful when the
+configuration has been damaged.^
+**date
+Sets the time and date, for example when there is no hardware clock.^
+**cd
+Sets the current working drawer of DOpus.^
+**errorhelp
+Shows information about AmigaDOS error messages, more detailed than the
+manual.^
+**format
+Formats an empty floppy disk.
+
+A requester with several buttons appears: choose the drive and the name
+of the new disk.
+
+With Verify the disk is also verified.
+
+With Quick the disk is formatted quickly, writing only the DOS header.^
+**diskcopy
+Copies floppy disks.^
+**install
+Installs a bootblock on a floppy disk, making it bootable.
+Check tests whether the disk has a standard bootblock: if not, it is
+worth checking it with a virus killer.^
+**relabel
+Renames the disk shown in the active window.^
+**search
+Searches all files of the current window for a string. When a file is
+found it can be shown at once; then you decide whether to go on or to
+cancel the search.^
+**protect
+Changes the protection bits of a file or drawer:
+H (Hidden) the file becomes invisible.
+S (Script) a script can be started without Execute.
+P (Pure) the program can be made resident.
+A (Archived) the file has been backed up.
+R (Readable) the file can be read.
+W (Writeable) the file can be written.
+E (Executable) the file is a program.
+D (Deletable) the file is not protected against deletion.
+Click a letter to set or clear that bit.^
+**printdir
+Prints the contents of the current drawer on the printer set in the
+Preferences.^
+**print
+Prints all selected files. Many parameters can be set; they match the
+Workbench Preferences. A title can be printed at the top of every page,
+together with the file name, the time and the page number.^
+**hunt
+Searches all selected drawers for a file. When found, the drawer is
+shown and the file selected. Wildcards are allowed.^
+**encrypt
+Encrypts files with a password; the encrypted file is copied to the
+destination drawer. Put a "-" in front of the password to decrypt.^
+**datestamp
+Changes the creation date of a file.^
+**comment
+Edits or creates a file comment. Note: at most 79 characters.^
+**assign
+Assigns a logical device to the current drawer, so that a long path
+can be shortened; for example
+Dh0:Programs/text/important/business becomes txt:.^
+**addicon
+Creates an icon for a drawer or a file, so that it can be seen on the
+Workbench; DOpus picks the icon type by itself. Default icons can be set
+in the configuration program.^
+**addbuffers
+Adds cache buffers to the given drive: some operations get much faster
+(especially on floppies), but the buffers use memory.^
+**makedir
+Creates a new drawer.^
+**delete
+Deletes ALL selected files and drawers of the active window.
+Confirmation requesters can be enabled in the configuration program.^
+**copy
+Copies the selected files and drawers to the other window: copying
+always goes from the active window to the inactive one.^
+**clone
+Makes copies of the selected files and drawers in the same drawer,
+under another name.^
+**rename
+Renames files and drawers. Many files can get an extension in one go:
+enter *. in the lower part of the requester.^
+**move
+Moves a file or drawer to the other window; the original is deleted.^
+**nnmove
+Moves all selected files and drawers to the destination drawer, giving
+each one a new name.^
+**run
+Starts an executable program; arguments can be entered in the
+requester that appears.^
+**execute
+Starts a script file.^
+**play
+Plays sounds: IFF 8SVX (mono, stereo, compressed) and WAV files (PCM 8,
+16, 24 and 32 bit, float, A-law, mu-law, more than two channels). WAV
+files start at once: they are read while they play. If a music library
+is in Libs:, Soundtracker modules are played too. A double click on the
+file does the same. ESC or a mouse click stops the sound.^
+**playst
+Plays a Soundtracker module without checking that the name contains
+"mod.".^
+**stopst
+Stops a Soundtracker module.^
+**contst
+Continues a module stopped with stopst.^
+**show
+Shows icons, fonts and IFF pictures; a double click on the file is
+enough, DOpus recognises it. On an RTG truecolor Workbench still
+pictures (HAM and 24 bit included) open in a window; the Vampire Center
+can switch back to a screen of their own. While a picture is shown on
+its own screen, P prints it and Tab starts or stops colour cycling.^
+**read
+Shows text files. The mouse scrolls, the speed depends on its position;
+the cursor keys and the space bar work too. The current line and the
+percentage are shown; click them to enter a value. Bottom right are the
+gadgets T=top, B=bottom, U=page up, D=page down, P=print, S=search.^
+**hexread
+Shows files that are not pure text as well; the functions are the same
+as in the text viewer.^
+**smartread
+The function used when double clicking a text file: DOpus checks for
+binary characters and uses the hex viewer if it finds any, the text
+viewer otherwise.^
+**getdevices
+Shows all devices in the current window, telling logical from physical
+ones. A double click opens the device; copying works here too.^
+**select
+Selects files by pattern; wildcards are allowed (for example *.info
+selects all icons of the drawer).^
+**arexx
+Starts an external ARexx program.^
+**dirtree
+Shows the whole drawer structure as a tree, to jump quickly into a deep
+subdrawer.^
+**nncopy
+Copies the selected files and drawers to the inactive window, giving
+each file a new name.^
+**lplay
+Plays 8SVX or WAV sounds and Soundtracker modules in a loop; ESC or a
+mouse click stops it.^
+**byte
+Calculates the total size of the selected drawers.^
+**unbyte
+Removes the sizes calculated by Byte.^
+**reselect
+Selects again all entries that were selected before the last operation.^
+**rescan
+Reads the drawer again: useful, for example, when a text editor has just
+created a new file.^
+**bufferlist
+Shows the list of all drawers read so far (very useful with floppies).
+A double click shows that drawer again.^
+**clearbuffers
+Clears all buffers: useful when memory is low, because buffers use it.^
+**diskinfo
+Gives information about the floppy or hard disk: file system, free and
+used space and any errors.^
+**version
+Shows the versions of Directory Opus, Kickstart and Workbench.^
+**drivegadgets
+The drive gadgets: click one to show the contents of that disk in the
+active window. The right mouse button switches between four pages of
+drives; the drives are set in the configuration program.^
+**vampire
+Opens the Vampire Center: machine information read from the Apollo
+registers, trace switch, live measurements of the DOpus optimizations,
+audio tests, WAV info, and where still pictures are shown.^
+**agenteia
+Opens the AgenteIA module: the command bus that lets an external agent
+(for example an AI through Amigent) read the listers and run DOpus
+functions with C:DOpusCmd.^

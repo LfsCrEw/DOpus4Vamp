@@ -1,0 +1,1616 @@
+## version $VER: dopus4_vamp.catalog 1.1 (25.11.2026)
+## language italiano
+## codeset 0
+;
+VS_M_NOTIMER
+timer.device non disponibile: misura impossibile
+;timer.device not available: cannot measure
+;
+VS_M_NEEDTIMER
+serve timer.device (UNIT_MICROHZ) per i tempi
+;timer.device (UNIT_MICROHZ) is needed for timing
+;
+VS_M_NODIR
+cartella [%s] non accessibile
+;drawer [%s] not accessible
+;
+VS_M_NOMEM
+memoria insufficiente per la misura
+;not enough memory for the measurement
+;
+VS_M_EXALL
+ExAll %ld voci: buffer 1 KB %s ms   8 KB %s ms   (%lu.%lux)
+;ExAll %ld entries: 1 KB buffer %s ms   8 KB %s ms   (%lu.%lux)
+;
+VS_M_EXALL2
+ExAll %ld voci: buffer 1 KB %s ms   8 KB %s ms
+;ExAll %ld entries: 1 KB buffer %s ms   8 KB %s ms
+;
+VS_M_FEW
+confronto nomi: cartella con meno di 2 voci
+;name compare: drawer has fewer than 2 entries
+;
+VS_M_NOSORT
+ordinamento: non misurabile
+;sorting: not measurable
+;
+VS_M_DIRN
+cartella [%s]: %d voci
+;drawer [%s]: %d entries
+;
+VS_M_CMP
+%ld confronti: Stricmp %s ms   tabella %s ms   (%lu.%lux)   %s
+;%ld compares: Stricmp %s ms   table %s ms   (%lu.%lux)   %s
+;
+VS_M_SAME
+risultati identici
+;identical results
+;
+VS_M_DIFF
+RISULTATI DIVERSI!
+;DIFFERENT RESULTS!
+;
+VS_M_SORT
+ordina %ld nomi: insertion %s ms   merge %s ms   (%lu.%lux)   ordine %s
+;sort %ld names: insertion %s ms   merge %s ms   (%lu.%lux)   order %s
+;
+VS_M_SAMEORD
+identico
+;identical
+;
+VS_M_DIFFORD
+DIVERSO!
+;DIFFERENT!
+;
+VS_M_SORT2
+ordina %ld nomi: insertion %s ms   merge %s ms
+;sort %ld names: insertion %s ms   merge %s ms
+;
+VS_M_NOTE
+misura su [%s], %ld voci, EClock %lu Hz
+;measured on [%s], %ld entries, EClock %lu Hz
+;
+VS_A_NOMEM
+memoria insufficiente per le prove audio
+;not enough memory for the audio tests
+;
+VS_A_BUF
+buffer in CHIP RAM a %08lx: %ld KB (8 bit) + %ld KB (16 bit), %ld campioni a %ld Hz
+;buffers in CHIP RAM at %08lx: %ld KB (8 bit) + %ld KB (16 bit), %ld samples at %ld Hz
+;
+VS_A_8NOTYET
+8 bit: prova non ancora eseguita
+;8 bit: test not run yet
+;
+VS_A_16NOTYET
+16 bit: prova non ancora eseguita
+;16 bit: test not run yet
+;
+VS_A_PAULA
+Paula (16 bit non disponibile)
+;Paula (16 bit not available)
+;
+VS_A_8NOBUF
+8 bit: nessun buffer
+;8 bit: no buffer
+;
+VS_A_8NOAHI
+8 bit: ahi.device non disponibile
+;8 bit: ahi.device not available
+;
+VS_A_8RES
+8 bit AHI (mono, %ld Hz): %ld campioni - %lu.%lu ms
+;8 bit AHI (mono, %ld Hz): %ld samples - %lu.%lu ms
+;
+VS_A_NOAHI
+%s: ahi.device non disponibile
+;%s: ahi.device not available
+;
+VS_A_16RES
+%s: AHI mono 16 bit, %ld Hz, %ld campioni (%lu.%02lu s) - %lu.%lu ms
+;%s: AHI mono 16 bit, %ld Hz, %ld samples (%lu.%02lu s) - %lu.%lu ms
+;
+VS_A_16NOBUF
+16 bit: nessun buffer
+;16 bit: no buffer
+;
+VS_A_16NA
+16 bit: non disponibile su questa macchina
+;16 bit: not available on this machine
+;
+VS_A_ARP
+arpeggio La-Do#-Mi
+;arpeggio A-C#-E
+;
+VS_A_TNOBUF
+tono: nessun buffer
+;tone: no buffer
+;
+VS_A_TNA
+tono: non disponibile su questa macchina
+;tone: not available on this machine
+;
+VS_A_TONE
+tono 1000 Hz
+;1000 Hz tone
+;
+VS_A_SNOBUF
+SAGA: nessun buffer
+;SAGA: no buffer
+;
+VS_A_SOFF
+SAGA diretto: disattivato (ENV:DOpusAudioSAGA=1 per provarlo)
+;direct SAGA: disabled (ENV:DOpusAudioSAGA=1 to try it)
+;
+VS_A_SNA
+SAGA: non disponibile su questa macchina
+;SAGA: not available on this machine
+;
+VS_A_SRES
+SAGA diretto: tono 1 kHz, %ld campioni 16 bit stereo, modo 5, vol $7F7F - %lu.%lu ms
+;direct SAGA: 1 kHz tone, %ld 16-bit stereo samples, mode 5, vol $7F7F - %lu.%lu ms
+;
+VS_A_NOSTOP
+Fermo: niente da fermare (il SAGA diretto e' spento)
+;Stop: nothing to stop (direct SAGA is off)
+;
+VS_A_STOPPED
+Audio fermato
+;Audio stopped
+;
+VS_I_NOFILE
+nessun file indicato
+;no file given
+;
+VS_I_NOREAD
+non riesco a leggere %s
+;cannot read %s
+;
+VS_I_NOTILBM
+non e' un ILBM (FORM...ILBM; il PBM non e' supportato)
+;not an ILBM (FORM...ILBM; PBM is not supported)
+;
+VS_I_NOBODY
+manca BMHD o BODY
+;BMHD or BODY missing
+;
+VS_I_BADSIZE
+dimensioni non plausibili: %ldx%ld
+;implausible size: %ldx%ld
+;
+VS_I_NOMEM
+memoria insufficiente per %ldx%ld
+;not enough memory for %ldx%ld
+;
+VS_I_NOMEMPL
+memoria insufficiente per i piani
+;not enough memory for the planes
+;
+VS_I_COMP
+compressione %ld non supportata
+;compression %ld not supported
+;
+VS_I_CONV
+conversione piani: 1 pixel/volta %lu us, 8 pixel/volta %lu us (%s)
+;planar conversion: 1 pixel at a time %lu us, 8 pixels at a time %lu us (%s)
+;
+VS_I_SAME
+risultati IDENTICI
+;IDENTICAL results
+;
+VS_I_CONVNOMEM
+conversione piani: misura non eseguita (memoria)
+;planar conversion: not measured (memory)
+;
+VS_I_RES
+%ldx%ld, %ld piani, %s%s: %lu.%03lu ms (%lu.%lu Mpixel/s)
+;%ldx%ld, %ld planes, %s%s: %lu.%03lu ms (%lu.%lu Mpixel/s)
+;
+VS_I_UNCOMP
+non compresso
+;uncompressed
+;
+VS_W_NOFMT
+WAV senza intestazione 'fmt '
+;WAV without a 'fmt ' header
+;
+VS_W_NODATA
+WAV senza dati ('data' mancante)
+;WAV without data ('data' missing)
+;
+VS_W_EXTBAD
+WAV EXTENSIBLE incompleto
+;incomplete WAV EXTENSIBLE header
+;
+VS_W_ADPCM1
+WAV compresso ADPCM (formato 
+;ADPCM compressed WAV (format 
+;
+VS_W_ADPCM2
+): non supportato
+;): not supported
+;
+VS_W_MP3
+WAV con dentro MP3: non supportato
+;WAV containing MP3: not supported
+;
+VS_W_FMT1
+WAV formato 
+;WAV format 
+;
+VS_W_FMT2
+: non supportato
+;: not supported
+;
+VS_W_NOCH
+WAV con 0 canali
+;WAV with 0 channels
+;
+VS_W_RATE1
+WAV frequenza 
+;WAV rate 
+;
+VS_W_RATE2
+ Hz non valida
+; Hz is not valid
+;
+VS_W_BITS1
+WAV a 
+;WAV with 
+;
+VS_W_BITS2
+ bit in questo formato: non supportato
+; bits in this format: not supported
+;
+VS_W_NOMEM
+memoria insufficiente per il WAV (
+;not enough memory for the WAV (
+;
+VS_W_NOTWAV
+non e' un file WAV (manca RIFF/WAVE)
+;not a WAV file (no RIFF/WAVE)
+;
+VS_W_CH1
+ canale, 
+; channel, 
+;
+VS_W_CHN
+ canali, 
+; channels, 
+;
+VS_W_PLAYS
+ s. SI SUONA
+; s. PLAYABLE
+;
+VS_W_CONV16
+, convertito a 16 bit
+;, converted to 16 bit
+;
+VS_W_FIRST2
+, solo i primi 2 canali
+;, first 2 channels only
+;
+VS_W_REJECT
+ahi.device non accetta il suono
+;ahi.device refused the sound
+;
+VS_W_NOMEMS
+memoria insufficiente per lo streaming
+;not enough memory for streaming
+;
+VS_W_NOAHI
+ahi.device non disponibile
+;ahi.device not available
+;
+VS_W_NOMEM2
+memoria insufficiente
+;not enough memory
+;
+VS_W_NOSAMPLES
+WAV senza campioni
+;WAV without samples
+;
+VS_NOT_APOLLO
+(non Apollo)
+;(not Apollo)
+;
+VS_NO_PUBSCREEN
+nessuno schermo pubblico
+;no public screen
+;
+VS_SCREEN_RTG
+%ldx%ld, %ld bit per pixel (Picasso96)
+;%ldx%ld, %ld bits per pixel (Picasso96)
+;
+VS_SCREEN_PLANES
+%ldx%ld, %ld piani
+;%ldx%ld, %ld planes
+;
+VS_CARD_68080
+%s, processore 68080
+;%s, 68080 processor
+;
+VS_NO_VAMPIRE
+nessuna Vampire (%s)
+;no Vampire (%s)
+;
+VS_CORE_REV
+revisione 0x%04lx
+;revision 0x%04lx
+;
+VS_CLOCK
+x%lu, circa %lu MHz  ($DFF3FC = 0x%04lx)
+;x%lu, about %lu MHz  ($DFF3FC = 0x%04lx)
+;
+VS_CLOCK_UNKNOWN
+non leggibile ($DFF3FC = 0x%04lx)
+;not readable ($DFF3FC = 0x%04lx)
+;
+VS_MEM_FREE
+%lu / %lu KB liberi, max %lu KB
+;%lu / %lu KB free, max %lu KB
+;
+VS_NOT_OPEN
+non aperta
+;not open
+;
+VS_BUSY_DRAWER
+Vampire Center: scegli una cartella
+;Vampire Center: choose a drawer
+;
+VS_L_BOARD
+Scheda:
+;Board:
+;
+VS_L_CORE
+Core:
+;Core:
+;
+VS_L_CLOCK
+Clock:
+;Clock:
+;
+VS_L_CHIPID
+Chip ID:
+;Chip ID:
+;
+VS_L_CHIPRAM
+Chip RAM:
+;Chip RAM:
+;
+VS_L_FASTRAM
+Fast RAM:
+;Fast RAM:
+;
+VS_L_SYSTEM
+Sistema:
+;System:
+;
+VS_L_SCREEN
+Schermo:
+;Screen:
+;
+VS_L_LIBRARY
+Libreria:
+;Library:
+;
+VS_P_MACHINE
+Numeri letti dai registri Apollo ($DFF3xx) e da exec, non scritti a mano. Premi Aggiorna per rileggerli (la memoria cambia).
+;Values read from the Apollo registers ($DFF3xx) and from exec, not typed in by hand. Press Update to read them again (memory changes).
+;
+VS_L_DRAWER
+Cartella:
+;Drawer:
+;
+VS_L_TRACE
+Traccia:
+;Trace:
+;
+VS_L_FILE
+File:
+;File:
+;
+VS_TRACE_OFF
+SPENTA (nessun file scritto)
+;OFF (no file written)
+;
+VS_TRACE_ON
+ATTIVA
+;ON
+;
+VS_TRACE_DETAIL
+DETTAGLIATA (livello 2)
+;DETAILED (level 2)
+;
+VS_T_DEFAULT
+T:  (predefinita)
+;T:  (default)
+;
+VS_P_TRACE1
+Se hai un problema: metti la traccia su Attiva (o Dettagliata), riproduci il difetto, poi manda i file .trace insieme alla pagina Macchina.
+;If something goes wrong: set the trace to On (or Detailed), reproduce the problem, then send the .trace files together with the Machine page.
+;
+VS_P_TRACE2
+La scelta vale per ogni modulo aperto da ora in poi; DirectoryOpus la legge al prossimo avvio. Resta valida anche dopo il riavvio (ENVARC:).
+;The setting applies to every module opened from now on; DirectoryOpus reads it at its next start. It survives a reboot (ENVARC:).
+;
+VS_BUSY_MEASURE
+Vampire Center: misuro...
+;Vampire Center: measuring...
+;
+VS_P_OPT
+Le ottimizzazioni dentro DOpus (ExAll, confronto nomi, ordinamento), misurate qui e ora con l'E-clock.
+;The optimizations inside DOpus (ExAll, name compare, sorting), measured here and now with the E-clock.
+;
+VS_P_OPT2
+Premi Misura: legge la cartella due volte e confronta le due versioni di ogni ottimizzazione (stesso risultato, velocita' diversa).
+;Press Measure: the drawer is read twice and the two versions of each optimization are compared (same result, different speed).
+;
+VS_AUDIO_NONE
+Nessuna prova ancora. Le prove suonano con lo stesso motore di DOpus (AHI).
+;No test yet. The tests play through the same engine as DOpus (AHI).
+;
+VS_ASL_WAV
+Scegli un WAV da esaminare
+;Choose a WAV to examine
+;
+VS_FILE_NOT_OPEN
+il file non si apre
+;the file cannot be opened
+;
+VS_NO_MEMORY
+memoria insufficiente
+;not enough memory
+;
+VS_L_OUTPUT
+Uscita:
+;Output:
+;
+VS_L_RESULT
+Esito:
+;Result:
+;
+VS_ASL_IFF
+Scegli un'immagine IFF da decodificare
+;Choose an IFF picture to decode
+;
+VS_BUSY_DECODE
+Vampire Center: decodifico...
+;Vampire Center: decoding...
+;
+VS_L_PICTURES
+Immagini:
+;Pictures:
+;
+VS_PIC_SCREEN
+SCHERMO dedicato (come nel 1992)
+;own SCREEN (as in 1992)
+;
+VS_PIC_WINDOW
+FINESTRA sul Workbench (predefinito)
+;WINDOW on the Workbench (default)
+;
+VS_P_PIC
+Vale per le immagini ferme, HAM e 24 bit compresi. DOpus la legge ogni volta che apre un'immagine: niente riavvio.
+;Applies to still pictures, HAM and 24-bit included. DOpus reads it every time it opens a picture: no restart needed.
+;
+VS_L_IFFTEST
+Prova IFF:
+;IFF test:
+;
+VS_P_IFF
+Decodifica un ILBM in RGB565 (il formato dello schermo SAGA) e misura il tempo con l'E-clock. Non mostra l'immagine.
+;Decodes an ILBM to RGB565 (the SAGA screen format) and measures the time with the E-clock. It does not display the picture.
+;
+VS_BUSY_MACHINE
+Vampire Center: rileggo la macchina...
+;Vampire Center: reading the machine...
+;
+VS_BUSY_8BIT
+Vampire Center: prova 8 bit...
+;Vampire Center: 8-bit test...
+;
+VS_BUSY_TONE
+Vampire Center: tono 1 kHz...
+;Vampire Center: 1 kHz tone...
+;
+VS_BUSY_NOTES
+Vampire Center: tre note...
+;Vampire Center: three notes...
+;
+VS_BUSY_STOP
+Vampire Center: fermo l'audio...
+;Vampire Center: stopping audio...
+;
+VS_ASL_MEASURE
+Cartella da misurare
+;Drawer to measure
+;
+VS_ASL_TRACE
+Cartella delle tracce
+;Trace drawer
+;
+VS_G_MACHINE
+_Macchina
+;_Machine
+;
+VS_G_DIAG
+_Diagnostica
+;_Diagnostics
+;
+VS_G_OPT
+_Ottimizzazioni
+;_Optimizations
+;
+VS_G_AUDIO
+_Audio
+;_Audio
+;
+VS_G_PICTURE
+_Immagine
+;_Picture
+;
+VS_G_UPDATE
+A_ggiorna
+;_Update
+;
+VS_G_CLOSE
+_Chiudi
+;_Close
+;
+VS_G_TOFF
+_Spenta
+;O_ff
+;
+VS_G_TON
+A_ttiva
+;O_n
+;
+VS_G_TDET
+D_ettagliata
+;D_etailed
+;
+VS_G_DRAWER
+Ca_rtella...
+;D_rawer...
+;
+VS_G_8BIT
+Prova _8 bit
+;_8-bit test
+;
+VS_G_TONE
+_Tono 1 kHz
+;_Tone 1 kHz
+;
+VS_G_NOTES
+T_re note
+;Th_ree notes
+;
+VS_G_STOP
+_Ferma
+;_Stop
+;
+VS_G_WAVINFO
+_WAV info...
+;_WAV info...
+;
+VS_G_MEASURE
+Mi_sura
+;M_easure
+;
+VS_G_WINDOW
+_Finestra
+;_Window
+;
+VS_G_SCREEN
+_Schermo
+;_Screen
+;
+VS_G_IFFTEST
+_Prova IFF...
+;_IFF test...
+;
+VS_T_MACHINE
+Macchina
+;Machine
+;
+VS_T_DIAG
+Diagnostica
+;Diagnostics
+;
+VS_T_OPT
+Ottimizzazioni
+;Optimizations
+;
+VS_T_AUDIO
+Audio
+;Audio
+;
+VS_T_PICTURE
+Immagine
+;Picture
+;
+VS_AG_BADPATH
+percorso errato
+;wrong path
+;
+VS_AG_NOTFOUND
+non trovato
+;not found
+;
+VS_AG_L_MODULE
+Modulo:
+;Module:
+;
+VS_AG_MODULE
+DOpus_AgenteIA 0.9   (porta DOPUS.1, bus v2: coda)
+;DOpus_AgenteIA 0.9   (port DOPUS.1, bus v2: queue)
+;
+VS_AG_L_USERS
+Chi lo usa:
+;Used by:
+;
+VS_AG_USERS
+Amigent (agente AI) + client C:DOpusCmd
+;Amigent (AI agent) + client C:DOpusCmd
+;
+VS_AG_L_TOOL
+Tool AI:
+;AI tool:
+;
+VS_AG_WINDOW
+  finestra=
+;  window=
+;
+VS_AG_ENTRIES
+ voci, 
+; entries, 
+;
+VS_AG_NOBUS
+bus non raggiungibile: avvia DOpus e premi Aggiorna
+;bus not reachable: start DOpus and press Update
+;
+VS_AG_C_AGENT
+Agente
+;Agent
+;
+VS_AG_C_AGENT_N
+il bus accetta comandi dall'agente
+;the bus accepts commands from the agent
+;
+VS_AG_C_ASYNC
+Asincrono
+;Async
+;
+VS_AG_C_ASYNC_N
+i comandi esterni non fermano DOpus
+;external commands do not stop DOpus
+;
+VS_AG_C_TRACE
+Traccia
+;Trace
+;
+VS_AG_C_TRACE_N
+traccia su disco (ENV:DOpusTracePath)
+;trace on disk (ENV:DOpusTracePath)
+;
+VS_AG_NOLOG
+(nessuna attivita' registrata)
+;(no activity logged)
+;
+VS_AG_NOREPLY
+DOpus non risponde (avvialo e premi Aggiorna)
+;DOpus does not answer (start it and press Update)
+;
+VS_AG_READ
+stato letto dal bus
+;state read from the bus
+;
+VS_AG_NOCLOSE
+DOpus non risponde: visori non chiusi
+;DOpus does not answer: viewers not closed
+;
+VS_AG_CLOSED
+visori chiusi: 
+;viewers closed: 
+;
+VS_AG_PATHSAVED
+percorso del tool AI salvato
+;AI tool path saved
+;
+VS_AG_PATHCANCEL
+scelta del tool AI annullata
+;AI tool choice cancelled
+;
+VS_AG_PRCANCEL
+salvataggio del prompt annullato
+;prompt save cancelled
+;
+VS_AG_NOWRITE
+non riesco a scrivere il file scelto
+;cannot write the chosen file
+;
+VS_AG_PRSAVED
+prompt salvato in:
+;prompt saved to:
+;
+VS_AG_S_INSTALL
+Installazione
+;Installation
+;
+VS_AG_S_PREFS
+Preferenze
+;Preferences
+;
+VS_AG_STARTED
+modulo avviato (requester in stile DOpus) 0.9
+;module started (DOpus style requester) 0.9
+;
+VS_AG_BUSON
+bus: comandi accettati
+;bus: commands accepted
+;
+VS_AG_BUSRO
+bus: sola lettura
+;bus: read only
+;
+VS_AG_ASYNCON
+comandi esterni asincroni
+;external commands asynchronous
+;
+VS_AG_ASYNCOFF
+comandi esterni sincroni (1992)
+;external commands synchronous (1992)
+;
+VS_AG_TRON
+traccia attiva (ENV:DOpusTracePath)
+;trace on (ENV:DOpusTracePath)
+;
+VS_AG_TROFF
+traccia spenta
+;trace off
+;
+VS_AG_CLEARED
+log pulito
+;log cleared
+;
+VS_PR_00
+PROMPT PER L'IA - come usare il bus AgenteIA di Directory Opus 4
+;AI PROMPT - how to use the AgenteIA bus of Directory Opus 4
+;
+VS_PR_02
+Stai pilotando Directory Opus 4 su AmigaOS 3.2 tramite un bus di comandi.
+;You are driving Directory Opus 4 on AmigaOS 3.2 through a command bus.
+;
+VS_PR_03
+Non servono clic: si usa il comando di shell C:DOpusCmd.
+;No clicks needed: use the shell command C:DOpusCmd.
+;
+VS_PR_05
+1) COMANDI
+;1) COMMANDS
+;
+VS_PR_06
+   DOpusCmd status                      busy, requester, finestra attiva, cartelle, voci
+;   DOpusCmd status                      busy, requester, active window, drawers, entries
+;
+VS_PR_07
+   DOpusCmd list [0|1] [sel]            voci del lister: 'D|dim|sel|nome' per riga
+;   DOpusCmd list [0|1] [sel]            lister entries: 'T|size|sel|name' per line (T = D drawer, F file)
+;
+VS_PR_08
+   DOpusCmd select <0|1> <nome|*> [off] seleziona o deseleziona per nome
+;   DOpusCmd select <0|1> <name|*> [off] select or deselect by name
+;
+VS_PR_09
+   DOpusCmd func "<funzione>"           esegue una funzione interna: "*Read", "*Show",
+;   DOpusCmd func "<function>"           runs an internal function: "*Read", "*Show",
+;
+VS_PR_10
+                                        "*HexRead", "*ChiudiVisori", "*OtherWindow"
+;                                        "*HexRead", "*ChiudiVisori", "*OtherWindow"
+;
+VS_PR_11
+   DOpusCmd closeviewers                chiude tutte le finestre del visore
+;   DOpusCmd closeviewers                closes all viewer windows
+;
+VS_PR_12
+   DOpusCmd -p PORTA ...                porta alternativa (default DOPUS.1)
+;   DOpusCmd -p PORT ...                 alternative port (default DOPUS.1)
+;
+VS_PR_14
+2) REGOLE CHE FANNO LA DIFFERENZA
+;2) RULES THAT MAKE THE DIFFERENCE
+;
+VS_PR_15
+   - Leggi 'status' prima e dopo: busy=1 significa che una funzione e' in corso.
+;   - Read 'status' before and after: busy=1 means a function is running.
+;
+VS_PR_16
+   - 'func' risponde SUBITO (la funzione viene accodata nel ciclo di DOpus):
+;   - 'func' answers AT ONCE (the function is queued in the DOpus loop):
+;
+VS_PR_17
+     l'effetto arriva dopo, quindi rileggi 'status' invece di aspettare a naso.
+;     the effect comes later, so read 'status' again instead of guessing.
+;
+VS_PR_18
+   - Non mettere timeout e non uccidere il comando: se il processo muore,
+;   - Do not use timeouts and do not kill the command: if the process dies,
+;
+VS_PR_19
+     DOpus risponderebbe a una porta liberata e si pianta.
+;     DOpus would reply to a freed port and crash.
+;
+VS_PR_20
+   - Le funzioni agiscono sulla FINESTRA ATTIVA: per l'altro pannello usare
+;   - Functions act on the ACTIVE WINDOW: for the other panel use
+;
+VS_PR_21
+     prima func "*OtherWindow".
+;     func "*OtherWindow" first.
+;
+VS_PR_23
+3) INTERRUTTORI (il modulo li scrive in ENV: e ENVARC:)
+;3) SWITCHES (the module writes them to ENV: and ENVARC:)
+;
+VS_PR_24
+   DOpusAgent 1 = il bus accetta comandi, 0 = sola lettura
+;   DOpusAgent 1 = the bus accepts commands, 0 = read only
+;
+VS_PR_25
+   DOpusAsync 1 = i comandi esterni non bloccano DOpus (default)
+;   DOpusAsync 1 = external commands do not block DOpus (default)
+;
+VS_PR_26
+   DOpusTrace 0/1 = traccia su disco (ENV:DOpusTracePath, default RAM:)
+;   DOpusTrace 0/1 = trace on disk (ENV:DOpusTracePath, default RAM:)
+;
+VS_PR_28
+4) COSA NON FARE
+;4) WHAT NOT TO DO
+;
+VS_PR_29
+   - Non modificare a mano i file .CFG.
+;   - Do not edit the .CFG files by hand.
+;
+VS_PR_30
+   - Non chiudere DOpus col gadget della finestra: si esce da Project > Quit.
+;   - Do not close DOpus with the window close gadget: quit from Project > Quit.
+;
+VS_PR_31
+   - Non lanciare una seconda istanza di DOpus (la porta DOPUS.1 e' gia' in uso).
+;   - Do not start a second DOpus (the DOPUS.1 port is already in use).
+;
+VS_PR_33
+5) PRIMA DI AGIRE, SEMPRE
+;5) BEFORE ACTING, ALWAYS
+;
+VS_PR_34
+   DOpusCmd status          -> DOpus risponde? quale cartella? c'e' un requester?
+;   DOpusCmd status          -> does DOpus answer? which drawer? is there a requester?
+;
+VS_PR_35
+   DOpusCmd list 0 sel      -> che cosa e' selezionato adesso
+;   DOpusCmd list 0 sel      -> what is selected right now
+;
+VS_PR_36
+   poi l'azione, poi di nuovo status per confermare l'effetto.
+;   then the action, then status again to confirm the effect.
+;
+VS_AG_B_PATH
+Percorso tool AI
+;AI tool path
+;
+VS_AG_B_PROMPT
+Prompt per l'IA
+;Prompt for the AI
+;
+VS_AG_B_VIEWERS
+Chiudi visori
+;Close viewers
+;
+VS_AG_B_CLEAR
+Pulisci log
+;Clear log
+;
+VS_AG_B_UPDATE
+Aggiorna
+;Update
+;
+VS_AG_B_CLOSE
+Chiudi
+;Close
+;
+VS_GUI_ON
+ATTIVO
+;ON
+;
+VS_GUI_OFF
+spento
+;off
+;
+VS_WP_USAGE
+uso: WavPlay <file.wav>\n
+;usage: WavPlay <file.wav>\n
+;
+VS_WP_NOOPEN
+non riesco ad aprire: 
+;cannot open: 
+;
+VS_WP_SHORT
+file troppo corto\n
+;file too short\n
+;
+VS_WP_NOAHI
+AHI non disponibile (o ENV:DOpusAudio=0)\n
+;AHI not available (or ENV:DOpusAudio=0)\n
+;
+VS_WP_PLAYED
+suonati 
+;played 
+;
+VS_WP_EXPECT
+ ms (attesi 
+; ms (expected 
+;
+VS_WP_ERROR
+), errore 
+;), error 
+;
+VS_WP_UNIT
+, unita' 
+;, unit 
+;
+VS_WP_END
+fine\n
+;done\n
+;
+VS_PB_00
+PROMPT PER L'IA - come pilotare Directory Opus 4 con il bus AgenteIA (v2)
+;AI PROMPT - how to drive Directory Opus 4 through the AgenteIA bus (v2)
+;
+VS_PB_01
+Piloti Directory Opus 4 su AmigaOS 3.2 con il comando di shell C:DOpusCmd.
+;You drive Directory Opus 4 on AmigaOS 3.2 with the shell command C:DOpusCmd.
+;
+VS_PB_02
+Le sue risposte sono sempre in inglese: una riga per dato, facili da rileggere.
+;Its output is always in English: one line per fact, easy to read back.
+;
+VS_PB_03
+1) PARLARE CON DOPUS (passano dalla porta DOPUS.1)
+;1) TALKING TO DOPUS (these go through the DOPUS.1 port)
+;
+VS_PB_04
+   status                         busy, requester, pannello attivo, cartelle, queued, seq_done
+;   status                         busy, requester, active panel, drawers, queued, seq_done
+;
+VS_PB_05
+   list [0|1] [sel]               una riga per voce: T|dim|sel|nome (T: D cartella, F file)
+;   list [0|1] [sel]               one line per entry: T|size|sel|name (T: D drawer, F file)
+;
+VS_PB_06
+   select <0|1> <nome|*> [off]    seleziona o deseleziona per nome
+;   select <0|1> <name|*> [off]    select or deselect by name
+;
+VS_PB_07
+   cd <0|1> <percorso> [-w]       legge una cartella in un pannello
+;   cd <0|1> <path> [-w]           read a drawer into a panel
+;
+VS_PB_08
+   active <0|1> [-w]              rende attivo un pannello (senza alternare)
+;   active <0|1> [-w]              make a panel active (no toggling)
+;
+VS_PB_09
+   func "*Read" [-w]              esegue una funzione interna sul pannello attivo
+;   func "*Read" [-w]              run an internal function on the active panel
+;
+VS_PB_10
+   waitidle [ms]                  aspetta che DOpus sia libero e la coda vuota
+;   waitidle [ms]                  wait until DOpus is idle and the queue is empty
+;
+VS_PB_11
+   closeviewers                   chiude tutti i visori di testo/esadecimali
+;   closeviewers                   close all text/hex viewers
+;
+VS_PB_12
+2) VEDERE E PREMERE LE FINESTRE (solo Intuition, funzionano anche con DOpus occupato)
+;2) SEEING AND PRESSING WINDOWS (Intuition only, they work even when DOpus is busy)
+;
+VS_PB_13
+   windows                        finestre aperte: "titolo" x,y lxa (* = attiva)
+;   windows                        open windows: "title" x,y wxh (* = active)
+;
+VS_PB_14
+   gadgets "<titolo>"             pulsanti di una finestra: indice, id, centro x,y, [x] per le spunte
+;   gadgets "<title>"              buttons of a window: index, id, center x,y, [x] for ticks
+;
+VS_PB_15
+   click "<titolo>" <indice>      preme quel pulsante
+;   click "<title>" <index>        press that button
+;
+VS_PB_16
+   key "<titolo>" <tasto>         un tasto in quella finestra: lettera, esc, return, tab, space, del
+;   key "<title>" <key>            a key in that window: a letter, esc, return, tab, space, del
+;
+VS_PB_17
+   waitwin "<titolo>" [ms] [gone] aspetta che una finestra compaia (o sparisca)
+;   waitwin "<title>" [ms] [gone]  wait until a window appears (or is gone)
+;
+VS_PB_18
+3) REGOLE CHE FANNO LA DIFFERENZA
+;3) RULES THAT MAKE THE DIFFERENCE
+;
+VS_PB_19
+   - I comandi a DOpus entrano in una CODA ORDINATA e ricevono un numero (seq).
+;   - Commands to DOpus go into an ORDERED QUEUE and get a number (seq). Send
+;
+VS_PB_20
+     Si possono mandare di fila: girano in quell'ordine. -w aspetta la fine.
+;     them in a row: they run in that order. Add -w to wait until it is done.
+;
+VS_PB_21
+   - busy=1 mentre qualcosa gira O e' ancora in coda: waitidle e' affidabile.
+;   - busy=1 while something runs OR is still queued: waitidle is reliable.
+;
+VS_PB_22
+   - Mentre DOpus mostra un suo requester NON risponde alla porta: status,
+;   - While DOpus shows one of its own requesters it does NOT answer the port:
+;
+VS_PB_23
+     list e func aspettano. Dopo una funzione che puo' chiedere qualcosa
+;     status, list and func wait. So after a function that may ask something
+;
+VS_PB_24
+     (Delete, Quit, Format...) usare waitwin / gadgets / click.
+;     (Delete, Quit, Format...) use waitwin / gadgets / click instead.
+;
+VS_PB_25
+   - I pulsanti dei requester spesso non hanno testo: quello piu' a destra ha
+;   - Requester buttons often have no text: the rightmost one has id 0 and
+;
+VS_PB_26
+     id 0 e vuol dire Annulla. Prima gadgets, poi click per indice.
+;     means Cancel. Read gadgets first, then click by index.
+;
+VS_PB_27
+   - Non uccidere mai DOpusCmd mentre aspetta: DOpus risponderebbe a una porta liberata.
+;   - Never kill DOpusCmd while it waits: DOpus would reply to a freed port.
+;
+VS_PB_28
+   - Le funzioni agiscono sul pannello ATTIVO: prima active 0/1.
+;   - Functions act on the ACTIVE panel: use active 0/1 first.
+;
+VS_PB_29
+4) INTERRUTTORI (il modulo li scrive in ENV: e ENVARC:)
+;4) SWITCHES (the module writes them to ENV: and ENVARC:)
+;
+VS_PB_30
+   DOpusAgent 1 = il bus accetta comandi, 0 = sola lettura
+;   DOpusAgent 1 = the bus accepts commands, 0 = read only
+;
+VS_PB_31
+   DOpusTrace 0/1/2 = file di traccia (ENV:DOpusTracePath, default RAM:)
+;   DOpusTrace 0/1/2 = trace files (ENV:DOpusTracePath, default RAM:)
+;
+VS_PB_32
+5) UNA SEQUENZA SICURA
+;5) A SAFE SEQUENCE
+;
+VS_PB_33
+   DOpusCmd status                 -> DOpus e' vivo e libero?
+;   DOpusCmd status                 -> is DOpus alive and idle?
+;
+VS_PB_34
+   DOpusCmd cd 0 RAM:              -> poi active 0, select 0 <nome>
+;   DOpusCmd cd 0 RAM:              -> then active 0, select 0 <name>
+;
+VS_PB_35
+   DOpusCmd func "*Read" -w        -> la funzione, aspettando la fine
+;   DOpusCmd func "*Read" -w        -> the function, waited for
+;
+VS_PB_36
+   DOpusCmd windows                -> si e' aperta una finestra o un requester?
+;   DOpusCmd windows                -> did a window or requester open?
+;
+VS_PB_37
+   DOpusCmd status                 -> conferma l'effetto
+;   DOpusCmd status                 -> confirm the effect
+;
+VS_AG_ASL_SAVE
+Salva il prompt in:
+;Save the prompt to:
+;
+VS_AG_ASL_TOOL
+Scegli il programma del tool AI:
+;Choose the AI tool program:
+;
+VS_AG_ASL_OKSAVE
+Salva
+;Save
+;
+VS_AG_ASL_OKTOOL
+Usa
+;Use
+;
+VS_SORT_CLASSIC
+Nomi: classico (4.16)
+;Names: classic (4.16)
+;
+VS_SORT_NATURAL
+Nomi: naturale (file2 < file10)
+;Names: natural (file2 < file10)
+;
+VS_SORT_HEX
+Nomi: esadecimale
+;Names: hexadecimal
+;
+VS_SORT_ALPHA
+Nomi: alfabetico
+;Names: alphabetical
+;
+VS_NAME_CUT
+Questo disco accetta nomi di al massimo %ld caratteri\n(succede con la RAM: e l'FFS di AmigaOS 3.9).\nIl nome e' stato accorciato in:
+;This disk accepts names of at most %ld characters\n(it happens with RAM: and FFS on AmigaOS 3.9).\nThe name was shortened to:
+;
+VS_AG_AM_ON
+amigentd %s, agente collegato da %s
+;amigentd %s, agent connected from %s
+;
+VS_AG_AM_OFF
+amigentd %s, nessun agente collegato
+;amigentd %s, no agent connected
+;
+VS_AG_AM_NO
+amigentd non attivo
+;amigentd not running
+;
+VS_PB_AM1
+amigentd %s e' attivo. La sua porta ARexx AMIGENT risponde a STATUS, CLIENTS, VERSION, BUSY, PAUSE <secondi>, RESUME.
+;amigentd %s is running. Its ARexx port AMIGENT answers STATUS, CLIENTS, VERSION, BUSY, PAUSE <seconds>, RESUME.
+;
+VS_PB_AM2
+DOpusCmd click/key aspettano (fino a 2 s) finche' BUSY dice che un menu o un popup tiene Intuition. 'DOpusCmd amigent' stampa amigent=, version=, agents=, busy=.
+;DOpusCmd click/key wait (up to 2 s) while BUSY says a menu or popup holds Intuition. 'DOpusCmd amigent' prints amigent=, version=, agents=, busy=.
+;
+VS_PB_AM0
+amigentd non e' attivo su questo Amiga.
+;amigentd is not running on this Amiga.
+;
+VS_CLOCK2
+x%lu, circa %lu MHz
+;x%lu, about %lu MHz
+;
+VS_L_REGS
+Registri:
+;Registers:
+;
+VS_L_CHIPSET
+Chipset:
+;Chipset:
+;
+VS_L_AHI0
+AHI unita' 0:
+;AHI unit 0:
+;
+VS_AHI_MODE
+%s, %lu Hz
+;%s, %lu Hz
+;
+VS_AHI_LOW
+Qualita' bassa per questa scheda: in Prefs/AHI metti l'unita' 0 su ARNE 16 bit, 44100 Hz.
+;Low quality for this card: in Prefs/AHI set unit 0 to ARNE 16 bit, 44100 Hz.
+;
+VS_AHI_NOPREFS
+manca ENV:Sys/ahi.prefs (AHI usa i suoi valori)
+;no ENV:Sys/ahi.prefs (AHI uses its defaults)
+;
+VS_AG_L_LISTER
+Lister:
+;Listers:
+;
+VS_AG_LISTERS
+sinistra %ld voci (%ld scelte)     destra %ld voci (%ld scelte)
+;left %ld entries (%ld selected)     right %ld entries (%ld selected)
+;
+VS_AG_DOPUSST
+occupato %ld     requester %ld     finestra %ld
+;busy %ld     requester %ld     window %ld
+;
+VS_L_OUTPUT2
+Uscita:
+;Output:
+;
+VS_FB_NAME
+Nome
+;Name
+;
+VS_FB_SIZE
+Dimensione
+;Size
+;
+VS_FB_DATE
+Data
+;Date
+;
+VS_FB_PROT
+Protezioni
+;Protection
+;
+VS_FB_COMMENT
+Commento
+;Comment
+;
+VS_FB_TYPE
+Tipo
+;Type
+;
+VS_FB_BYTES
+%s byte
+;%s bytes
+;
+VS_FB_DIR
+cassetto
+;drawer
+;
+VS_FB_DIRSIZE
+cassetto, %s byte
+;drawer, %s bytes
+;
+VS_COL_NAME
+Nome
+;Name
+;
+VS_COL_COMMENT
+Commento
+;Comment
+;
+VS_COL_TYPE
+Tipo file
+;File type
+;
+VS_COL_OWNER
+Proprietario
+;Owner
+;
+VS_COL_GROUP
+Gruppo
+;Group
+;
+VS_COL_WIDTH
+Colonna %s: %ld caratteri (tasto destro o Esc = annulla)
+;Column %s: %ld characters (right button or Esc = cancel)
+;
+VS_COL_FIXED
+Questa colonna ha misura fissa (la data si accorcia in ConfigOpus, Formato data)
+;This column has a fixed width (shorten the date in ConfigOpus, Date format)
+;
+VS_G_AMMX
+AMM_X
+;AMM_X
+;
+VS_T_AMMX
+AMMX (SIMD del 68080)
+;AMMX (68080 SIMD)
+;
+VS_G_AMMXTEST
+Prova _tutto
+;_Test all
+;
+VS_L_AMMX
+AMMX:
+;AMMX:
+;
+VS_AMMX_YES
+presente (68080, core %lu)
+;present (68080, core %lu)
+;
+VS_AMMX_NO
+non presente (niente 68080): qui le prove non si possono fare
+;not present (no 68080): the tests cannot run here
+;
+VS_L_AMMXUSE
+Usato da DOpus:
+;Used by DOpus:
+;
+VS_AMMX_USE0
+non ancora - prima ogni lavoro deve provare qui di essere identico e piu' veloce
+;not yet - first each job must prove here it is identical and faster
+;
+VS_P_AMMX
+Ogni lavoro gira due volte sugli stessi dati: con il codice 68k che DOpus usa oggi e con l'AMMX. I risultati si confrontano byte per byte e si misurano i tempi (sotto Forbid, qualche secondo in tutto).
+;Each job runs twice on the same data: with the 68k code DOpus uses today and with AMMX. The results are compared byte by byte and both are timed (under Forbid, a few seconds in all).
+;
+VS_P_AMMX2
+Premi Prova tutto.
+;Press Test all.
+;
+VS_AX_JOB
+Lavoro
+;Job
+;
+VS_AX_68K
+68k ms
+;68k ms
+;
+VS_AX_AMMX
+AMMX ms
+;AMMX ms
+;
+VS_AX_GAIN
+Guadagno
+;Gain
+;
+VS_AX_RES
+Esito
+;Result
+;
+VS_AX_COPY
+Copia 1 MB
+;Copy 1 MB
+;
+VS_AX_FILL
+Riempi 1 MB
+;Fill 1 MB
+;
+VS_AX_A16
+WAV 16->8 bit
+;WAV 16->8 bit
+;
+VS_AX_VOL
+Volume 16 bit
+;Volume 16 bit
+;
+VS_AX_HALF
+Dimezza foto RGBA
+;Halve RGBA photo
+;
+VS_AX_565
+ARGB->RGB565
+;ARGB->RGB565
+;
+VS_AX_P2C
+Piani->chunky
+;Planes->chunky
+;
+VS_AX_SAME
+identici
+;identical
+;
+VS_AX_DIFF
+DIVERSI
+;DIFFERENT
+;
+VS_AX_NOMEM
+manca memoria
+;no memory
+;
+VS_BUSY_AMMX
+Prova AMMX in corso...
+;Testing AMMX...
+;
+VS_P_AMMX3
+68k = CopyMem per la copia, routine C di DOpus per il resto. Guadagno = tempo 68k / tempo AMMX. Un lavoro DIVERSO resta in 68k.
+;68k = CopyMem for the copy, DOpus C routines for the rest. Gain = 68k time / AMMX time. A DIFFERENT job stays in 68k.
+;
+VS_AX_AMINET
+Non disponibile nell'edizione Aminet.
+;Not available in the Aminet edition.
+;
+VS_AX_SWAP
+WAV 16 bit scambio
+;WAV 16 bit swap
+;
+VS_AX_SIGN8
+WAV 8 bit segno
+;WAV 8 bit sign
+;
+VS_L_AX_AUDIO
+Audio WAV:
+;WAV audio:
+;
+VS_L_AX_PIC
+Visore IFF:
+;IFF viewer:
+;
+VS_AX_ON
+ACCESO: DOpus usa l'AMMX
+;ON: DOpus uses AMMX
+;
+VS_AX_OFF
+SPENTO: DOpus usa il 68k
+;OFF: DOpus uses the 68k
+;
+VS_AX_NO080
+68k (niente 68080)
+;68k (no 68080)
+;
+VS_G_AX_AUDIO
+_Audio si/no
+;_Audio on/off
+;
+VS_G_AX_PIC
+_Visore si/no
+;_Viewer on/off
+;
+VS_P_AMMX4
+Gli interruttori scelgono solo cosa usa DOpus per Play e Show.
+;The switches only choose what DOpus uses for Play and Show.
+;
+VS_P_AMMX5
+"identici" = stessi byte del 68k. Guadagno = 68k / AMMX.
+;"identical" = same bytes as the 68k. Gain = 68k / AMMX.
+;
+VS_UNDO_NIENTE
+Annulla: niente da annullare
+;Undo: nothing to undo
+;
+VS_UNDO_DOMANDA
+Tornare a com'era prima dell'ultima operazione (%ld modifiche)?
+;Undo the last operation (%ld changes)?
+;
+VS_UNDO_PIENO
+ Sono registrate solo le prime 64.
+; Only the first 64 are recorded.
+;
+VS_UNDO_SI
+Ripristina
+;Undo
+;
+VS_UNDO_NO
+Lascia stare
+;Keep
+;
+VS_UNDO_FATTO
+Annulla: %ld fatte, %ld non riuscite
+;Undo: %ld done, %ld failed
+;
+VS_ARC_SOLALETTURA
+Questo archivio e' in sola lettura: si possono aprire i file e copiarli fuori, ma non cambiarlo.\n(xadmaster.library sa solo estrarre)
+;This archive is read-only: you can open its files and copy them out, but not change it.\n(xadmaster.library can only extract)
+;
+VS_AX_SEZ_USO
+Cosa usa DOpus
+;What DOpus uses
+;
+VS_AX_SEZ_PROVA
+Prova di velocita': sempre 68k contro AMMX
+;Speed test: always 68k against AMMX
+;
+VS_VIEW_NOSEL
+Niente selezionato: trascina sul testo (Shift+trascina = righe intere), poi Amiga+C
+;Nothing selected: drag over the text (Shift+drag = whole lines), then Amiga+C
+;
+VS_VIEW_COPIATE
+%ld righe copiate negli appunti
+;%ld lines copied to the clipboard
+;
+VS_VIEW_COPIATIB
+%ld byte copiati negli appunti
+;%ld bytes copied to the clipboard
+;
+VS_VIEW_NOCOPIA
+Appunti: copia non riuscita
+;Clipboard: copy failed
+;
+VS_G_USEAHI
+Usa A_HI
+;Use A_HI
+;
+VS_G_USEARNE
+Usa Ar_ne
+;Use Ar_ne
+;
+VS_L_PLAYDOPUS
+Play di DOpus:
+;DOpus Play:
+;
+VS_AU_AHI
+AHI (ahi.device)
+;AHI (ahi.device)
+;
+VS_AU_ARNE
+ARNE diretto (canale 15)
+;ARNE direct (channel 15)
+;
+VS_P_AUDIOSEL
+AHI si mescola con altri suoni; Arne suona diretto.
+;AHI mixes with other sounds; Arne plays directly.
+;
+VS_G_CHDOWN
+<
+;<
+;
+VS_G_CHUP
+>
+;>
+;
+VS_AU_ARNECH
+ARNE diretto (canale %ld)
+;ARNE direct (channel %ld)
+;
+VS_P_AUDIOCH
+< >: canale 4-15. Lascia il 15 se nessuno lo usa.
+;< >: channel 4-15. Keep 15 unless something uses it.
+;
+VS_G_BIP
+Bip canale
+;Beep chan.
+;
+VS_AU_VOL
+Volume %ld%%
+;Volume %ld%%
+;
+VS_L_CANALI
+Canali
+;Channels
+;
+VS_AU_NOSAGA
+Niente SAGA: Arne c'e' solo su un Vampire.
+;No SAGA: Arne exists only on a Vampire.
+;
+VS_AU_NOMEM
+Memoria insufficiente per il bip.
+;Not enough memory for the beep.
+;
+VS_AU_BIPOK
+Bip sul canale Arne %ld, volume %ld%%.
+;Beep on Arne channel %ld, volume %ld%%.
+;
+VS_AU_OCCUPATO
+Il canale Arne %ld e' preso da %s: niente bip.
+;Arne channel %ld is taken by %s: no beep.
+;
+VS_AU_PRENOTATI
+Canali Arne prenotati: %s.
+;Reserved Arne channels: %s.
+;
+VS_AU_NESSUNO
+nessuno
+;none
+;
+VS_W_MP3OFF
+MP3 spento (Vampire Center, pagina Audio)
+;MP3 is switched off (Vampire Center, Audio page)
+;
+VS_W_MP3NOLIB
+mpega.library non disponibile: MP3 non suonabile
+;mpega.library not available: MP3 cannot be played
+;
+VS_W_MP3BAD
+non e' un MP3 valido
+;not a valid MP3 file
+;
+VS_W_ARNEBUSY
+nessun canale Arne libero
+;no free Arne channel
+;
+VS_G_MP3
+MP3 on/off
+;MP3 on/off
+;
+VS_L_MP3
+MP3:
+;MP3:
+;
+VS_AU_MP3ON
+%s - acceso
+;%s - on
+;
+VS_AU_MP3OFF
+%s - spento
+;%s - off
+;
+VS_AU_MP3NONE
+manca mpega.library: niente MP3
+;mpega.library missing: no MP3
+;
+VS_MP3_CMD_ON
+MP3 acceso: %s
+;MP3 on: %s
+;
+VS_MP3_CMD_OFF
+MP3 spento: DOpus non suona gli MP3
+;MP3 off: DOpus does not play MP3 files
+;

@@ -1,0 +1,770 @@
+Short:        DOpus 4 Vampire Edition 1.1.1 (68020+)
+Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
+Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
+Type:         util/dopus
+Version:      1.1.1
+Architecture: m68k-amigaos >= 3.0.0
+Requires:     68020+, OS 3.0+ ; opt: AHI, P96, xadmaster, datatypes, mpega
+Distribution: Aminet
+Kurz:         DOpus 4 Vampire Edition 1.1.1 (68020+)
+
+[ENGLISH]
+
+Directory Opus 4 Vampire Edition 1.1.1
+======================================
+
+The classic two-panel file manager Directory Opus 4 (GPL sources by
+Jonathan Potter and Jacek Rzeuski), rebuilt with GCC 6.5, developed and
+tested on a Vampire V4 Standalone (Apollo 68080, AmigaOS 3.2, SAGA,
+Picasso96, AHI). It keeps the look and the behaviour of the 1992 program
+and adds what a modern Amiga needs.
+
+It is based on the 4.16 GPL sources and includes the fixes and features
+of Directory Opus 4.17 (dopus4-os3, SourceForge) together with many fixes
+and features of its own. It is its own line of development, hence the
+name "4 Vampire Edition" instead of a 4.1x number.
+
+It installs next to any other Opus: it uses its own library,
+dopus4vamp.library, and never touches dopus.library.
+
+This is version 1.1.1.
+
+
+NEW IN 1.1.1
+------------
+
+Sound
+  * Streaming on Arne for every format: WAV, AIFF/AIFC (8 bit too),
+    simple 8SVX and MP3 start at once, whatever their size, and play
+    straight on a SAGA channel without AHI.
+  * MP3 (and MP2) through mpega.library (the 68080 version is the best
+    on a Vampire): Play, LoopPlay and double click, like a WAV. Get
+    mpega.library from Aminet and copy it to LIBS:.
+  * New internal command MP3: switches MP3 playing on and off and says
+    so in the status bar.
+  * Above 60 kHz Arne skips samples, so 96 kHz WAVs play too.
+
+Vampire Center, Audio page
+  * MP3 row: version of mpega.library and a LED (green = on), with an
+    "MP3 on/off" button.
+  * "Beep channel" button, volume < > (0-100%, for AHI and Arne) and a
+    map of the 16 channels with a LED each: green = in use. DOpus never
+    plays on a channel another program (OctaMED, The Arniex) is using.
+  * The page reacts faster; Info WAV reads AIFF and MP3 too.
+
+Keyboard
+  * A cursor frame in the active lister. Up/down, Shift = page, Ctrl =
+    start/end, keypad 8/2/7/1/9/3. Space selects and goes down, Ctrl+Space
+    selects a range, Ctrl+Return = double click, Backspace = Parent,
+    letters jump to the next name. Tab changes lister.
+  * With nothing selected Read, Copy, Rename and Comment work on the
+    cursor line. Delete never does.
+  * Esc in a path field brings back the real drawer.
+  * DirectoryOpus.opts (see DirectoryOpus.opts.esempio): UTF-8 names and
+    colours by name pattern ([colours] *.lha = 6).
+
+Files
+  * Sizes and totals above 2 GB (GetSizes, status bar, Check space,
+    Print, Icon, Select by size, "Replace?").
+  * Faster copy of big files, files of 2 GB and more copy correctly.
+  * New command CommentRec: comment inside drawers too (Comment stays
+    on the entry only).
+  * Coming back from iconify the listers show what changed meanwhile.
+  * Read shows C, AmigaDOS scripts, ARexx and Markdown in colour.
+  * Tools in C/: Split, Combine, Checksum, Hilite.
+
+Pictures
+  * "Dedicated screen" (Vampire Center) shows PNG, JPEG and every
+    datatypes picture too, in true colour.
+  * Scroll bars of big pictures: the right one is drawn properly and
+    both appear when needed.
+
+Fixes
+  * Read counted the lines of ANSI files wrong (tabs, colour codes).
+  * Names with accented letters were sorted and compared wrong
+    (dopus4vamp.library 22.20).
+  * Delete, "Leave": the entry stays selected and its icon is kept.
+  * The iconified bar no longer flickers under Plumage.
+  * AgenteIA module: a LED next to each switch.
+  * ConfigOpus: the command list missed its last entry (Version).
+
+  Some ideas (keyboard cursor, the .opts file, the tools in C/) come
+  from Directory Opus 4.20: thank you! Only the ideas: the code is our
+  own.
+
+
+NEW IN 1.1
+----------
+
+Archives open like drawers (needs xadmaster.library)
+  * Double click an archive (LhA, LZX, ZIP and every format xadmaster
+    knows) and the lister goes inside it, sub-drawers too; Parent leaves
+    it. Read, Show, Play and Copy work on the files inside.
+  * EnterArchive command: the same on the selected file (button
+    "Archive" in the default configuration).
+  * Ctrl + double click = the old action of the file type ("lha v"
+    list). ConfigOpus, Operation, General, "Double-click archive: list
+    it" makes that the normal double click.
+  * Inside an archive nothing can be changed (Delete, Rename, Move,
+    Protect, Comment, Datestamp, Encrypt, Makedir): a requester says so.
+  * The idea comes from DOpus Ultimate by tommysammy: thank you! Only
+    the idea: the code is our own.
+
+Undo
+  * Undo command (button "Undo" in the default configuration): takes
+    back the last Rename, Move on the same disk, Comment, Protect or
+    Makedir, up to 64 changes. It asks first: "Undo" or "Keep". Copy and
+    Delete cannot be undone.
+
+Copy and paste
+  * Path fields, requesters, Search, Hunt and ConfigOpus: Amiga+C copies
+    the whole field, Amiga+X cuts it, Amiga+V pastes and REPLACES the
+    whole field (first line of the clipboard only). Both Amiga keys.
+  * To copy from a Shell window use RIGHT Amiga+C (that is the Shell).
+    Coming from the Shell, the first click on DOpus only activates the
+    window: click the field once more.
+  * Read and HexRead: drag with the left button to select characters
+    (bytes), Shift + drag for whole lines, then Amiga+C. In HexRead,
+    starting on the hex digits copies hex digits, starting on the text
+    column copies the text.
+  * ConfigOpus hex viewer (file type editor): Amiga+C copies the bytes
+    from the start mark to the cursor, in hex.
+
+Sound
+  * AIFF and AIFC (uncompressed) play like WAV: Play, LoopPlay, WavPlay.
+  * Progress in the status bar while playing: [####----] 0:12 / 1:30.
+
+Lister columns
+  * Resize a column with the mouse: hold Ctrl, click with the left button
+    on a file name in that column and keep it pressed, move sideways,
+    release. Right button or Esc = cancel. Name, Comment, File type
+    (Owner/Group with networking).
+  * Short date: ConfigOpus, Operation, Date format, "No seconds in lists"
+    and "No time in lists".
+  * Info balloon: ConfigOpus, Operation, General, "Info balloon on
+    files": keep the pointer still on an entry to see name, size, date,
+    protection, comment and type.
+  * Triple click on the empty area of a lister = Rescan.
+
+Vampire Center
+  * New AMMX page. "What DOpus uses": two switches with LEDs choose
+    whether Play (WAV) and Show (IFF) use the 68080 AMMX code. "Speed
+    test": Test all always measures 68k against AMMX on the same data
+    and checks the results are identical. Without a 68080 AMMX is never
+    used.
+  * Audio page: AHI mode and frequency of unit 0, warning when the
+    quality is low for a Vampire.
+  * Audio page, "DOpus Play": Use AHI or Use Arne (green LED = Arne).
+    Arne plays Play, LoopPlay, WAV, AIFF and 8SVX straight on SAGA
+    channel 15, without AHI; AHI mixes with other programs. The < and >
+    buttons pick another Arne channel (4-15) if a program already uses 15.
+
+Other changes
+  * Start-up drawers: the configuration (or the command line) first,
+    then the last ones used.
+  * Workbench icons dropped on a path field open that disk or drawer.
+  * Double click on a .info file shows the colour icon in a window.
+  * When a disk cuts a long name (RAM: and FFS on OS 3.9: 30 chars),
+    Makedir and Rename tell you the real name.
+  * File requesters open centred and remember position and size.
+  * Show: Esc, right button or closing the window stop the whole series.
+  * DOpusCmd: new commands inuse, copy, move, help, amigent.
+  * New S:DirectoryOpus.CLA with 64 file classes (PNG, WebP, MP3, FLAC,
+    AIFF, LZX, 7z, PDF, AmigaGuide, C...); the Installer asks before
+    replacing yours.
+  * French catalogs rebuilt: in the 4.17 files about half of the texts
+    were shifted (Cancel showed "Enter the date..."). Italian, German
+    and French cover every new text. Catalog sources (.cd/.ct) are in
+    Catalogs/Translations: corrections and new languages are welcome.
+  * ConfigOpus hex viewer: the selection was drawn shifted and clicks
+    were ignored (reported by a beta tester).
+  * About shows "SkIzZoLFs".
+  * Bonus drawer: 64x64 icons for the program, modules and drawers, to
+    copy by hand if you like big icons (the Installer does not use them).
+
+
+NEW IN 1.0.1 (bug fix release)
+------------------------------
+
+  * Total freeze (not even Ctrl-Amiga-Amiga) on some systems, opening
+    Configure or soon after start-up. The program ran with the stack of
+    whoever started it (often 4 KB from a Shell): now it always gets its
+    own 64 KB stack; the clock, hotkey and helper tasks got bigger stacks
+    too.
+  * ConfigOpus on a Workbench with few colours (or when it cannot get its
+    own colours) took the Workbench pens and rewrote the Workbench
+    palette, or opened a huge separate screen. Now it opens as a normal
+    window on the Workbench and never changes the Workbench colours (the
+    Palette page is disabled in that case).
+
+  Thanks to the French beta tester who reported the freeze and patiently
+  sent us traces.
+
+
+NOT ONLY FOR THE VAMPIRE
+------------------------
+
+The Vampire is our target, but nothing in the program needs it. Every
+Vampire specific part (68080 identification, Apollo registers, direct
+SAGA audio) is switched on only when a Vampire is detected; elsewhere it
+says "Vampire not detected" and stays quiet. It should run on any 68020+
+with AmigaOS 3.x: PiStorm, classic accelerators, emulators. Pictures in a
+window need RTG with Picasso96. We tested it on the Vampire only: reports
+from other machines are welcome.
+
+
+WHAT IS NEW
+-----------
+
+Files and drawers
+  * Archives can be entered like drawers again (needs xadmaster.library,
+    loaded from LIBS: when needed). Read, Show and Play work on the files
+    inside an archive.
+  * Show opens PNG, JPEG, GIF... through datatypes, in the same window as
+    IFF pictures.
+  * Rename with several asterisks:  *_*.txt  ->  *-*.TXT
+  * New MakeLink command (soft or hard link).
+  * Natural name sorting from the lister sort menu (file2 before file10),
+    plus hexadecimal and alphabetical modes. The default stays the 4.16
+    order.
+  * Full name balloon: keep the pointer still on a name that is too long
+    for the column and a small balloon shows the whole name. (An idea of
+    SkIzZoLFs, new in this edition.)
+  * Both listers reopen on the drawers they showed when DOpus was closed.
+  * Play and Show skip (and deselect) .info files.
+
+Sound
+  * WAV playback: PCM 8/16/24/32 bit, IEEE float 32/64, A-law, mu-law,
+    WAVE_FORMAT_EXTENSIBLE and files with more than two channels.
+    Compressed WAVs (ADPCM, MP3) are refused with a clear message.
+  * WAVs are STREAMED: playback starts at once and needs about 400 KB of
+    memory whatever the size of the file.
+  * ESC or a mouse click stops a WAV, as it always did for 8SVX.
+  * 8SVX through AHI: stereo samples, multi-octave samples, real looping,
+    and the stereo position of the PAN chunk.
+
+Pictures
+  * On an RTG truecolor Workbench still pictures open in a WINDOW: true
+    colours, no screen switch, scroll bars, keyboard scrolling.
+  * HAM6/HAM8 and 24/32 bit ILBMs are supported; pictures whose width is
+    not a multiple of 64 are no longer skewed.
+  * HexRead/Read: interrupting the loading (ESC or right button) shows
+    only what was really loaded.
+
+New options (ConfigOpus, all off by default)
+  * Don't ask before quit.
+  * FileMaster-like Parent (right click on a lister = parent drawer).
+  * Single middle button click selects the lister.
+  * Copy the archive bit too.
+  * BEHINDWB tooltype (or -B): on its own screen DOpus starts behind the
+    Workbench, ready from WBStartup.
+  * With the AppIcon iconify mode, a "Directory Opus" item is added to the
+    Workbench Tools menu.
+
+Vampire Center (new module)
+  * Machine, Diagnostics, Optimizations, Audio and Picture pages; on a
+    machine without a Vampire the Apollo/SAGA parts are switched off.
+
+AgenteIA (new module) and DOpusCmd
+  * A command bus on the DOPUS.1 port: C:DOpusCmd status | list | select |
+    cd | active | func [-w] | waitidle | windows | gadgets | click | key |
+    waitwin. It lets a script or an AI agent drive DOpus without clicking.
+  * The agent is OFF after installation: switch it on in the AgenteIA
+    module.
+
+Default configuration
+  * A third menu, "Vampire Mods", with Vampire and AgenteIA, and two
+    buttons for them. Remove them in ConfigOpus if you do not want them:
+    they will not come back.
+  * Only standard drives (DF0:, RAM:, SYS:, the DOpus drawer, C:, S:...),
+    never anybody's private volumes.
+  * Trace (diagnostics) is OFF after installation.
+
+Localisation
+  * English built in; Italian, German, Polish, Finnish, and from 4.17
+    Catalan, Spanish, French, Turkish and Czech. New texts not yet
+    translated stay in English. Translations whose printf placeholders do
+    not match our code are left out automatically (they would crash).
+  * Italian, German and French are complete for 1.1; the other languages
+    have the texts of 1.0. The catalog sources (.cd and .ct) are in
+    Catalogs/Translations: build them with FlexCat.
+
+
+FROM DIRECTORY OPUS 4.17 - THANK YOU
+-----------------------------------
+
+Many fixes and features come from Directory Opus 4.17 "dopus4-os3"
+(svn.code.sf.net/p/diropus4), by Jacek Rzeuski and the contributors of
+that project, and the translators of its catalogs. Thank you: your work
+made this edition better. Where we took an idea we adapted it to this
+code and tested it on the Amiga; in some places we went further (MakeLink,
+BEHINDWB, multi-asterisk Rename, HexRead abort).
+
+
+FIXES USEFUL FOR THE CLASSIC VERSIONS TOO
+-----------------------------------------
+
+These defects are still present in Directory Opus 4.17; the fixes are in
+the source archive for anybody who maintains a classic version:
+
+  * Rename to the name of an EXISTING DRAWER deleted that drawer with all
+    its contents. Now: "object already exists".
+  * Copy/Move: read errors, short writes (disk full) and a failing Close
+    were ignored; the copy was reported as done and Move then DELETED the
+    original. Moving a drawer, "Skip" on a file that could not be copied
+    deleted the source file. Now nothing is deleted unless it was copied.
+  * Comment on a drawer overwrote the comments of every file inside it.
+  * The archive support opened xadmaster.library only if another program
+    had already loaded it.
+
+
+BUG FIXES (selection)
+---------
+
+  * ConfigOpus asked for a volume that existed only on the developer's
+    machine (debug trace left in the 1.0 beta). Fixed; the trace can
+    never show a volume requester any more.
+  * Guru 80000005 (division by zero) when closing the iconified bar with
+    "Cancel", and with an 8SVX sample with a rate of 0.
+  * AHI: a sound that had finished stayed in the reply port and corrupted
+    the next one; several out of bounds reads in WAV, 8SVX and IFF parsing.
+  * The last drawers were saved as a local variable: ENV: never changed.
+  * The "AgenteIA" menu item came back after being removed.
+  * Show of several pictures drew a blue stripe on the next pictures.
+  * Version window, About and $VER showed old version numbers.
+  * Out of bounds write in the default configuration (morepadding),
+    uninitialised bitmap pointer in the picture loader, memory freed with
+    the wrong size, Ctrl-C lost while a WAV was playing.
+
+
+INSTALLATION
+------------
+
+Double click "Install". The Installer copies the program drawer where you
+choose, dopus4vamp.library to LIBS:, the catalogs of the languages you
+pick to LOCALE:Catalogs/, the file classes to S: (it asks before
+replacing yours) and optionally DOpusCmd and DOpusRT to C:. An existing
+configuration is never touched; on a first installation the default
+configuration is installed. Version 1.1.1 needs dopus4vamp.library 22.20.
+
+Manual installation: copy the drawer anywhere, copy
+Libs/dopus4vamp.library to LIBS:, start DirectoryOpus.
+
+
+REQUIREMENTS
+------------
+
+  * 68020 or better, AmigaOS 3.0 or newer (3.2 recommended).
+  * Optional: ahi.device (WAV/8SVX), Picasso96 and a 15/16/24/32 bit
+    Workbench (pictures in a window, otherwise the 1992 screen viewer),
+    xadmaster.library (archives), datatypes (PNG/JPEG/GIF in Show),
+    mpega.library (MP3).
+
+Tested on: Vampire V4 Standalone, core 0x310C, AmigaOS 3.2.3 (Kickstart
+47.115) and AmigaOS 3.9, Picasso96, AHI with the Arne driver.
+
+
+BUG REPORTS
+-----------
+
+Please report bugs on the Apollo Vampire Lair (apollo-vampire-lair.com).
+Vampire Center, Diagnostics: switch the trace on, repeat the problem and
+attach the dopus*.trace files.
+
+
+SOURCE AND LICENSE
+------------------
+
+Directory Opus 4 is free software under the GNU General Public License
+version 2 (see Docs/COPYING). The complete source of this version is
+available as DOpus4Vamp-src.lha next to this archive.
+
+Directory Opus, DOpus and Opus are trademarks of GPSoftware. This is an
+unofficial, free, GPL derived version, as allowed by the license.
+
+========================================================================
+
+
+[ITALIANO]
+
+Directory Opus 4 Vampire Edition 1.1.1
+======================================
+
+Il classico file manager a due pannelli Directory Opus 4 (sorgenti GPL di
+Jonathan Potter e Jacek Rzeuski), ricompilato con GCC 6.5, sviluppato e
+provato su Vampire V4 Standalone (Apollo 68080, AmigaOS 3.2, SAGA,
+Picasso96, AHI). Mantiene l'aspetto e il comportamento del programma del
+1992 e aggiunge tutto cio' che serve a un Amiga moderno.
+
+E' basato sui sorgenti GPL della 4.16 e contiene le correzioni e le
+funzioni di Directory Opus 4.17 (dopus4-os3, SourceForge), insieme a molte
+correzioni e funzioni proprie. E' una linea di sviluppo a se', per questo
+si chiama "4 Vampire Edition" invece di un numero 4.1x.
+
+Si installa accanto a qualsiasi altro Opus: usa una sua libreria,
+dopus4vamp.library, e non tocca mai dopus.library.
+
+Questa e' la versione 1.1.1.
+
+
+NOVITA' DELLA 1.1.1
+-------------------
+
+Suono
+  * Streaming su Arne per tutti i formati: WAV, AIFF/AIFC (anche a 8
+    bit), 8SVX semplici e MP3 partono subito, di qualunque misura, e
+    suonano direttamente su un canale SAGA senza AHI.
+  * MP3 (e MP2) con mpega.library (la versione 68080 e' la migliore su
+    un Vampire): Play, LoopPlay e doppio clic, come un WAV. Prendi
+    mpega.library da Aminet e copiala in LIBS:.
+  * Nuovo comando interno MP3: accende e spegne gli MP3 e lo dice nella
+    barra di stato.
+  * Sopra i 60 kHz Arne salta dei campioni: suonano anche i WAV a 96 kHz.
+
+Vampire Center, pagina Audio
+  * Riga MP3: versione di mpega.library e LED (verde = acceso), con il
+    pulsante "MP3 on/off".
+  * Pulsante "Bip canale", volume < > (0-100%, per AHI e Arne) e mappa
+    dei 16 canali con un LED ciascuno: verde = in uso. DOpus non suona
+    mai su un canale usato da un altro programma (OctaMED, The Arniex).
+  * La pagina risponde piu' in fretta; Info WAV legge anche AIFF e MP3.
+
+Tastiera
+  * Una cornice-cursore nella lista attiva. Su/giu', Shift = pagina,
+    Ctrl = inizio/fine, tastierino 8/2/7/1/9/3. Spazio seleziona e
+    scende, Ctrl+Spazio seleziona un gruppo, Ctrl+Invio = doppio clic,
+    Backspace = Parent, le lettere saltano al nome. Tab cambia lista.
+  * Senza nulla selezionato Read, Copy, Rename e Comment agiscono sulla
+    riga del cursore. Delete mai.
+  * Esc nel campo del percorso riporta la cartella vera.
+  * DirectoryOpus.opts (vedi DirectoryOpus.opts.esempio): nomi UTF-8 e
+    colori per nome ([colours] *.lha = 6).
+
+File
+  * Misure e totali sopra i 2 GB (GetSizes, barra di stato, Controlla
+    spazio, Print, Icon, Select per misura, "Sostituire?").
+  * Copia piu' veloce dei file grandi; i file da 2 GB e oltre si copiano
+    giusti.
+  * Nuovo comando CommentRec: commento anche dentro le cartelle (Comment
+    resta solo sulla voce).
+  * Tornando dall'iconifica le liste mostrano cio' che e' cambiato.
+  * Read mostra a colori C, script AmigaDOS, ARexx e Markdown.
+  * Strumenti in C/: Split, Combine, Checksum, Hilite.
+
+Immagini
+  * "Schermo dedicato" (Vampire Center) mostra anche PNG, JPEG e ogni
+    immagine dei datatypes, a colori veri.
+  * Barre di scorrimento delle immagini grandi: quella di destra si
+    disegna bene e compaiono tutte e due quando servono.
+
+Correzioni
+  * Read contava male le righe dei file ANSI (tabulazioni, codici colore).
+  * I nomi con lettere accentate venivano ordinati e confrontati male
+    (dopus4vamp.library 22.20).
+  * Delete, "Lascia": la voce resta selezionata e la sua icona non si
+    cancella.
+  * La barra iconificata non lampeggia piu' sotto Plumage.
+  * Modulo AgenteIA: un LED accanto a ogni interruttore.
+  * ConfigOpus: all'elenco dei comandi mancava l'ultima voce (Version).
+
+  Alcune idee (cursore da tastiera, il file .opts, gli strumenti in C/)
+  vengono da Directory Opus 4.20: grazie! Solo le idee: il codice e'
+  nostro.
+
+
+NOVITA' DELLA 1.1
+-----------------
+
+Gli archivi si aprono come cassetti (serve xadmaster.library)
+  * Doppio clic su un archivio (LhA, LZX, ZIP e ogni formato che
+    xadmaster conosce): la lista ci entra, anche nelle sottocartelle;
+    Parent ne esce. Read, Show, Play e Copy funzionano sui file dentro.
+  * Comando EnterArchive: lo stesso sul file selezionato (pulsante
+    "Archive" nella configurazione di base).
+  * Ctrl + doppio clic = la vecchia azione del tipo di file (lista "lha
+    v"). ConfigOpus, Operazioni, Generale, "Doppio clic archivio: solo
+    lista" la rende il doppio clic normale.
+  * Dentro un archivio non si cambia niente (Delete, Rename, Move,
+    Protect, Comment, Datestamp, Encrypt, Makedir): lo dice una richiesta.
+  * L'idea viene da DOpus Ultimate di tommysammy: grazie! Solo l'idea: il
+    codice e' nostro.
+
+Annulla (Undo)
+  * Comando Undo (pulsante "Undo" nella configurazione di base): riporta
+    indietro l'ultimo Rename, Move sullo stesso disco, Comment, Protect o
+    Makedir, fino a 64 modifiche. Prima chiede: "Ripristina" o "Lascia
+    stare". Copy e Delete non si annullano.
+
+Copia e incolla
+  * Barre dei percorsi, richieste, Search, Hunt e ConfigOpus: Amiga+C
+    copia tutto il campo, Amiga+X lo taglia, Amiga+V incolla e
+    SOSTITUISCE tutto il campo (solo la prima riga degli appunti). Tutti
+    e due i tasti Amiga.
+  * Per copiare da una finestra Shell usa Amiga DESTRO+C (e' la Shell).
+    Venendo dalla Shell, il primo clic su DOpus attiva solo la finestra:
+    fai clic ancora una volta sul campo.
+  * Read e HexRead: trascina col tasto sinistro per scegliere caratteri
+    (byte), Shift + trascina per righe intere, poi Amiga+C. In HexRead,
+    partendo dalle cifre copi le cifre esadecimali, partendo dalla
+    colonna di testo copi il testo.
+  * Visore esadecimale di ConfigOpus (editor dei tipi di file): Amiga+C
+    copia i byte dal segno d'inizio al cursore, in esadecimale.
+
+Suono
+  * AIFF e AIFC (non compressi) suonano come i WAV: Play, LoopPlay, WavPlay.
+  * Avanzamento nella barra di stato mentre suona: [####----] 0:12 / 1:30.
+
+Colonne delle liste
+  * Allargare o stringere una colonna col mouse: tieni premuto Ctrl, clic
+    col tasto sinistro sul nome di un file in quella colonna e tieni
+    premuto, sposta di lato, lascia. Tasto destro o Esc = annulla. Nome,
+    Commento, Tipo file (Proprietario/Gruppo con la rete).
+  * Data corta: ConfigOpus, Operazioni, Formato data, "Niente secondi
+    nelle liste" e "Niente ora nelle liste".
+  * Fumetto informazioni: ConfigOpus, Operazioni, Generale, "Fumetto
+    informazioni sui file": puntatore fermo su una voce per vedere nome,
+    dimensione, data, protezioni, commento e tipo.
+  * Triplo clic sullo spazio vuoto di una lista = rileggi (Rescan).
+
+Vampire Center
+  * Nuova pagina AMMX. "Cosa usa DOpus": due interruttori con LED
+    scelgono se Play (WAV) e Show (IFF) usano il codice AMMX del 68080.
+    "Prova di velocita'": Prova tutto misura sempre 68k contro AMMX sugli
+    stessi dati e controlla che i risultati siano identici. Senza 68080
+    l'AMMX non si usa mai.
+  * Pagina Audio: modo AHI e frequenza dell'unita' 0, avviso se la
+    qualita' e' bassa per un Vampire.
+  * Pagina Audio, "Play di DOpus": Usa AHI o Usa Arne (LED verde = Arne).
+    Arne suona Play, LoopPlay, WAV, AIFF e 8SVX direttamente sul canale 15
+    del SAGA, senza AHI; AHI si mescola con gli altri programmi. I tasti
+    < e > scelgono un altro canale (4-15) se un programma usa gia' il 15.
+
+Altre cose
+  * Cartelle d'avvio: prima quelle della configurazione (o della riga di
+    comando), poi le ultime usate.
+  * Icone del Workbench lasciate su una barra del percorso: si apre quel
+    disco o cassetto.
+  * Doppio clic su un file .info: l'icona a colori in una finestra.
+  * Quando un disco accorcia un nome lungo (RAM: e FFS sul 3.9: 30
+    caratteri), Makedir e Rename dicono il nome vero.
+  * Le finestre di scelta file si aprono al centro e ricordano posizione
+    e misura.
+  * Show: Esc, tasto destro o chiusura della finestra fermano tutta la
+    serie.
+  * DOpusCmd: nuovi comandi inuse, copy, move, help, amigent.
+  * Nuovo S:DirectoryOpus.CLA con 64 classi di file (PNG, WebP, MP3, FLAC,
+    AIFF, LZX, 7z, PDF, AmigaGuide, C...); l'Installer chiede prima di
+    sostituire il tuo.
+  * Cataloghi francesi rifatti: nei file della 4.17 meta' dei testi era
+    spostata (Annulla mostrava "Inserisci la data..."). Italiano, tedesco e
+    francese coprono tutti i testi nuovi. I sorgenti dei cataloghi
+    (.cd/.ct) sono in Catalogs/Translations: correzioni e lingue nuove
+    sono benvenute.
+  * Visore esadecimale di ConfigOpus: la selezione si disegnava spostata
+    e i clic venivano ignorati (segnalato da un beta tester).
+  * Informazioni mostra "SkIzZoLFs".
+  * Cassetto Bonus: icone 64x64 per programma, moduli e cassetti, da
+    copiare a mano se ti piacciono le icone grandi (l'Installer non le usa).
+
+
+NOVITA' DELLA 1.0.1 (solo correzioni)
+-------------------------------------
+
+  * Blocco totale (nemmeno Ctrl-Amiga-Amiga) su alcuni sistemi, aprendo
+    Configura o subito dopo l'avvio. Il programma girava con lo stack di
+    chi lo lanciava (spesso 4 KB da Shell): ora ha sempre un suo stack di
+    64 KB; anche i task di orologio, tasti rapidi e di servizio hanno
+    stack piu' grandi.
+  * ConfigOpus su un Workbench con pochi colori (o quando non riesce ad
+    avere colori suoi) prendeva le pen del Workbench e ne riscriveva la
+    palette, oppure apriva uno schermo separato enorme. Ora si apre come
+    normale finestra sul Workbench e non cambia mai i colori del
+    Workbench (in quel caso la pagina Palette e' disattivata).
+
+  Grazie al beta tester francese che ha segnalato il blocco e ci ha
+  mandato le tracce con pazienza.
+
+
+NON SOLO PER IL VAMPIRE
+-----------------------
+
+Il Vampire e' il nostro bersaglio, ma il programma non ne ha bisogno. Ogni
+parte specifica (riconoscimento del 68080, registri Apollo, audio SAGA
+diretto) si accende solo se c'e' un Vampire; altrove dice "Vampire non
+rilevato" e resta in silenzio. Dovrebbe funzionare su qualsiasi 68020+ con
+AmigaOS 3.x: PiStorm, acceleratrici classiche, emulatori. Le immagini in
+finestra richiedono RTG con Picasso96. L'abbiamo provato solo sul Vampire:
+le segnalazioni da altre macchine sono benvenute.
+
+
+NOVITA'
+-------
+
+File e cartelle
+  * Si entra di nuovo negli archivi come nelle cartelle (serve
+    xadmaster.library, aperta da LIBS: quando serve). Read, Show e Play
+    funzionano sui file dentro un archivio.
+  * Show apre PNG, JPEG, GIF... tramite i datatypes, nella stessa finestra
+    delle immagini IFF.
+  * Rename con piu' asterischi:  *_*.txt  ->  *-*.TXT
+  * Nuovo comando MakeLink (collegamento soft o hard).
+  * Ordinamento naturale dei nomi dal menu ordinamento della lista (file2
+    prima di file10), piu' esadecimale e alfabetico. Il predefinito resta
+    l'ordine della 4.16.
+  * Fumetto con il nome completo: tenendo il puntatore fermo su un nome
+    troppo lungo per la colonna compare un fumetto con il nome intero.
+    (Idea di SkIzZoLFs, nuova in questa edizione.)
+  * Le due liste si riaprono sulle cartelle che mostravano alla chiusura.
+  * Play e Show saltano (e deselezionano) i file .info.
+
+Audio
+  * WAV: PCM 8/16/24/32 bit, float 32/64, A-law, mu-law, EXTENSIBLE e piu'
+    di due canali. I WAV compressi (ADPCM, MP3) vengono rifiutati con un
+    messaggio chiaro.
+  * I WAV vanno in STREAMING: partono subito e usano circa 400 KB di
+    memoria qualunque sia la dimensione del file.
+  * ESC o un clic fermano un WAV, come per gli 8SVX.
+  * 8SVX tramite AHI: stereo, piu' ottave, loop vero e posizione stereo
+    del chunk PAN.
+
+Immagini
+  * Su un Workbench RTG truecolor le immagini si aprono in FINESTRA:
+    colori veri, nessun cambio di schermo, barre e tastiera.
+  * HAM6/HAM8 e ILBM a 24/32 bit; le immagini con larghezza non multipla di
+    64 non escono piu' inclinate.
+  * HexRead/Read: interrompendo il caricamento (ESC o tasto destro) si vede
+    solo quello che e' stato caricato davvero.
+
+Nuove opzioni (ConfigOpus, tutte spente di default)
+  * Non chiedere prima di uscire.
+  * Parent alla FileMaster (tasto destro sulla lista = cartella superiore).
+  * Clic centrale sceglie la lista.
+  * Copia anche il bit archivio.
+  * Tooltype BEHINDWB (o -B): su uno schermo proprio DOpus parte dietro al
+    Workbench, pronto da WBStartup.
+  * Iconificando come AppIcon, nel menu Strumenti del Workbench compare
+    anche la voce "Directory Opus".
+
+Vampire Center (nuovo modulo)
+  * Pagine Macchina, Diagnostica, Ottimizzazioni, Audio e Immagine; su una
+    macchina senza Vampire le parti Apollo/SAGA si spengono.
+
+AgenteIA (nuovo modulo) e DOpusCmd
+  * Bus comandi sulla porta DOPUS.1: C:DOpusCmd status | list | select |
+    cd | active | func [-w] | waitidle | windows | gadgets | click | key |
+    waitwin. Permette a uno script o a un agente AI di guidare DOpus senza
+    cliccare.
+  * Dopo l'installazione l'agente e' SPENTO: si accende dal modulo
+    AgenteIA.
+
+Configurazione predefinita
+  * Un terzo menu, "Vampire Mods", con Vampire e AgenteIA, e due pulsanti
+    per loro. Chi non li vuole li toglie da ConfigOpus: non tornano piu'.
+  * Solo drive standard (DF0:, RAM:, SYS:, la cartella di DOpus, C:,
+    S:...), mai i volumi privati di qualcuno.
+  * La traccia (diagnostica) e' SPENTA dopo l'installazione.
+
+Lingue
+  * Inglese integrato; italiano, tedesco, polacco, finlandese e, dalla 4.17,
+    catalano, spagnolo, francese, turco e ceco. I testi nuovi non ancora
+    tradotti restano in inglese. Le traduzioni con segnaposto printf diversi
+    dal nostro codice vengono scartate automaticamente (farebbero crash).
+  * Italiano, tedesco e francese sono completi per la 1.1; le altre lingue
+    hanno i testi della 1.0. I sorgenti dei cataloghi (.cd e .ct) sono in
+    Catalogs/Translations: si compilano con FlexCat.
+
+
+DA DIRECTORY OPUS 4.17 - GRAZIE
+-------------------------------
+
+Molte correzioni e funzioni vengono da Directory Opus 4.17 "dopus4-os3"
+(svn.code.sf.net/p/diropus4), di Jacek Rzeuski e dei collaboratori di quel
+progetto, e dai traduttori dei suoi cataloghi. Grazie: il vostro lavoro ha
+reso migliore questa edizione. Dove abbiamo preso un'idea l'abbiamo
+adattata a questo codice e provata sull'Amiga; in alcuni punti siamo
+andati oltre (MakeLink, BEHINDWB, Rename con piu' asterischi, interruzione
+di HexRead).
+
+
+CORREZIONI UTILI ANCHE PER LE VERSIONI CLASSIC
+----------------------------------------------
+
+Questi difetti sono ancora presenti in Directory Opus 4.17; le correzioni
+sono nell'archivio dei sorgenti per chi mantiene una versione classic:
+
+  * Rename verso il nome di una CARTELLA ESISTENTE cancellava quella
+    cartella con tutto il contenuto. Ora: "l'oggetto esiste gia'".
+  * Copy/Move: errori di lettura, scritture parziali (disco pieno) e Close
+    fallita venivano ignorati; la copia risultava riuscita e Move poi
+    CANCELLAVA l'originale. Nel Move di una cartella, "Salta" su un file non
+    copiato ne cancellava il sorgente. Ora si cancella solo cio' che e'
+    stato copiato.
+  * Comment su una cartella sovrascriveva i commenti di tutti i file dentro.
+  * Il supporto archivi apriva xadmaster.library solo se un altro programma
+    l'aveva gia' caricata.
+
+
+CORREZIONI (selezione)
+----------
+
+  * ConfigOpus chiedeva un volume esistente solo sulla macchina dello
+    sviluppatore (traccia di debug rimasta nella 1.0 beta). Corretto; la
+    traccia non puo' piu' far comparire richieste di volume.
+  * Guru 80000005 (divisione per zero) chiudendo la barra iconificata con
+    "Annulla", e con un campione 8SVX a frequenza 0.
+  * AHI: un suono finito restava nella porta e rovinava il successivo;
+    diverse letture fuori dai limiti nei WAV, negli 8SVX e negli IFF.
+  * Le ultime cartelle venivano salvate come variabile locale: ENV: non
+    cambiava mai.
+  * La voce di menu "AgenteIA" tornava dopo essere stata tolta.
+  * Lo Show di piu' immagini disegnava una striscia blu sulle successive.
+  * La finestra Versione, About e $VER mostravano numeri di versione vecchi.
+  * Scrittura fuori dai limiti nella configurazione predefinita
+    (morepadding), puntatore non inizializzato nel caricatore di immagini,
+    memoria liberata con la misura sbagliata, Ctrl-C perso durante un WAV.
+
+
+INSTALLAZIONE
+-------------
+
+Doppio clic su "Install". L'Installer copia la cartella del programma dove
+scegli, dopus4vamp.library in LIBS:, i cataloghi delle lingue scelte in
+LOCALE:Catalogs/, le classi di file in S: (chiede prima di sostituire le
+tue) e, a scelta, DOpusCmd e DOpusRT in C:. Una configurazione esistente
+non viene mai toccata; alla prima installazione si installa quella
+predefinita. La 1.1.1 ha bisogno di dopus4vamp.library 22.20.
+
+Installazione manuale: copia la cartella dove vuoi, copia
+Libs/dopus4vamp.library in LIBS:, avvia DirectoryOpus.
+
+
+REQUISITI
+---------
+
+  * 68020 o superiore, AmigaOS 3.0 o successivo (consigliato 3.2).
+  * Facoltativi: ahi.device (WAV/8SVX), Picasso96 e Workbench a 15/16/24/32
+    bit (immagini in finestra, altrimenti il visore a schermo del 1992),
+    xadmaster.library (archivi), datatypes (PNG/JPEG/GIF in Show),
+    mpega.library (MP3).
+
+Provato su: Vampire V4 Standalone, core 0x310C, AmigaOS 3.2.3 (Kickstart
+47.115) e AmigaOS 3.9, Picasso96, AHI con driver Arne.
+
+
+SEGNALAZIONI
+------------
+
+I difetti si segnalano sull'Apollo Vampire Lair (apollo-vampire-lair.com).
+Vampire Center, Diagnostica: accendi la traccia, ripeti il problema e
+allega i file dopus*.trace.
+
+
+SORGENTI E LICENZA
+------------------
+
+Directory Opus 4 e' software libero sotto licenza GNU General Public
+License versione 2 (vedi Docs/COPYING). I sorgenti completi di questa
+versione sono in DOpus4Vamp-src.lha accanto a questo archivio.
+
+Directory Opus, DOpus e Opus sono marchi di GPSoftware. Questa e' una
+versione derivata, non ufficiale e libera, come consentito dalla licenza.

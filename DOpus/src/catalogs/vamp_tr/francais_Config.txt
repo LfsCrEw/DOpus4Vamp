@@ -1,0 +1,204 @@
+STR_FUNCTIONLIST_AGENTEIA	AgenteIA      -       Ouvrir bus AgenteIA
+STR_FUNCTIONLIST_VAMPIRE	Vampire       -     Ouvrir Vampire Center
+STR_MODULE_AGENTE	AgenteIA (bus)
+STR_MODULE_VAMPIRE	Vampire Center
+STR_OP_DATE_NOSECS	Pas de secondes dans les listes
+STR_OP_DATE_NOTIME	Pas d'heure (date seule)
+STR_OP_GENERAL_INFOBALLOON	Bulle d'info sur les fichiers
+STR_OP_GENERAL_ARCLIST	Double-clic archive : lister
+STR_SCREEN_GENERAL_TINYGADS	Petits boutons en bas à droite
+STR_SCREEN_GENERAL_GADGETSLIDERS	Ascenseurs des groupes de boutons
+STR_SCREEN_GENERAL_INDICATERMB	Indiquer les fonctions bouton droit
+STR_SCREEN_GENERAL_NEWLOOKSLIDERS	Ascenseurs nouveau style
+STR_EDITLIST_TITLE1	Options...
+STR_EDITLIST_TITLE2	Événements...
+STR_FILETYPEACTIONLIST_TITLE	Actions des types de fichiers...
+STR_HOTKEYSLIST_TITLE	Raccourcis globaux définis...
+STR_SCREENMODELIST_TITLE	Mode d'affichage...
+STR_LEFT_WINDOW	Fenêtre gauche
+STR_RIGHT_WINDOW	Fenêtre droite
+STR_SEP_MIX_FILES	Fichiers/répertoires mêlés
+STR_SEP_DIRS_FIRST	Répertoires d'abord
+STR_SEP_FILES_FIRST	Fichiers d'abord
+STR_FUNCTIONLIST_ABOUT	About         -    Infos sur le programme
+STR_FUNCTIONLIST_ADDICON	AddIcon       -        Ajouter des icônes
+STR_FUNCTIONLIST_ALARM	Alarm         -         Sonner une alarme
+STR_FUNCTIONLIST_ALL	All           -         Tout sélectionner
+STR_FUNCTIONLIST_ANSIREAD	AnsiRead      -    Visualiseur texte ANSI
+STR_FUNCTIONLIST_AREXX	ARexx         - Lancer une commande ARexx
+STR_FUNCTIONLIST_ASSIGN	Assign        -      Assigner des périph.
+STR_FUNCTIONLIST_BEEP	Beep          -            Émettre un bip
+STR_FUNCTIONLIST_BUFFERLIST	BufferList    -     Liste des répertoires
+STR_FUNCTIONLIST_BUTTONICONIFY	ButtonIconify -        Iconifier en barre
+STR_FUNCTIONLIST_CD	CD            -     Changer de répertoire
+STR_FUNCTIONLIST_CHECKFIT	CheckFit      -      Vérifier si ça tient
+STR_FUNCTIONLIST_CLEARBUFFERS	ClearBuffers  -         Vider les tampons
+STR_FUNCTIONLIST_CLEARSIZES	ClearSizes    -       Effacer les tailles
+STR_FUNCTIONLIST_CLEARWIN	ClearWin      -          Vider la fenêtre
+STR_FUNCTIONLIST_CLONE	Clone         -       Cloner la sélection
+STR_FUNCTIONLIST_COMMENT	Comment       -     Commenter les entrées
+STR_FUNCTIONLIST_CONFIGURE	Configure     -         Éditeur de config
+STR_FUNCTIONLIST_CONTST	ContST        -       Reprendre module ST
+STR_FUNCTIONLIST_COPY	Copy          -       Copier la sélection
+STR_FUNCTIONLIST_COPYAS	CopyAs        -        Copier et renommer
+STR_FUNCTIONLIST_COPYWINDOW	CopyWindow    -        Copier une fenêtre
+STR_FUNCTIONLIST_DATESTAMP	DateStamp     -        Modifier les dates
+STR_FUNCTIONLIST_DEFAULTS	Defaults      -         Config par défaut
+STR_FUNCTIONLIST_DELETE	Delete        -    Supprimer la sélection
+STR_FUNCTIONLIST_DIRTREE	DirTree       -              Arborescence
+STR_FUNCTIONLIST_DISKCOPY	Diskcopy      -     Copier des disquettes
+STR_FUNCTIONLIST_DISKCOPYBG	DiskcopyBG    -      Copie disque en fond
+STR_FUNCTIONLIST_DISKINFO	DiskInfo      -       Infos sur un disque
+STR_FUNCTIONLIST_DISPLAYDIR	DisplayDir    -     Réafficher le répert.
+STR_FUNCTIONLIST_DOPUSTOBACK	DopusToBack   -     Écran en arrière-plan
+STR_FUNCTIONLIST_DOPUSTOFRONT	DopusToFront  -     Écran au premier plan
+STR_FUNCTIONLIST_ENCRYPT	Encrypt       -      Crypter des fichiers
+STR_FUNCTIONLIST_ENDFUNCTION	FinishSection -       Finir les commandes
+STR_FUNCTIONLIST_ERRORHELP	ErrorHelp     -          Aide erreurs DOS
+STR_FUNCTIONLIST_EXECUTE	Execute       -        Exécuter un script
+STR_FUNCTIONLIST_FORMAT	Format        -       Formater disquettes
+STR_FUNCTIONLIST_FORMATBG	FormatBG      -          Formater en fond
+STR_FUNCTIONLIST_GETDEVICES	GetDevices    -         Liste des périph.
+STR_FUNCTIONLIST_GETSIZES	GetSizes      -      Calculer les tailles
+STR_FUNCTIONLIST_HELP	Help          -         Mode aide oui/non
+STR_FUNCTIONLIST_HEXREAD	HexRead       -          Visualiseur hexa
+STR_FUNCTIONLIST_HUNT	Hunt          -     Chercher des fichiers
+STR_FUNCTIONLIST_ICONIFY	Iconify       -    Iconifier le programme
+STR_FUNCTIONLIST_ICONINFO	IconInfo      -      Infos sur les icônes
+STR_FUNCTIONLIST_INSTALL	Install       -           Rendre bootable
+STR_FUNCTIONLIST_INSTALLBG	InstallBG     -         Installer en fond
+STR_FUNCTIONLIST_LASTSAVED	LastSaved     -    Dernière config sauvée
+STR_FUNCTIONLIST_LOADCONFIG	LoadConfig    -        Charger une config
+STR_FUNCTIONLIST_LOADSTRINGS	LoadStrings   -        Charger des textes
+STR_FUNCTIONLIST_LOOPPLAY	LoopPlay      -           Jouer en boucle
+STR_FUNCTIONLIST_MAKEDIR	Makedir       -       Créer un répertoire
+STR_FUNCTIONLIST_MODIFY	Modify        -        Modifier la config
+STR_FUNCTIONLIST_MOVE	Move          -     Déplacer la sélection
+STR_FUNCTIONLIST_MOVEAS	MoveAs        -      Déplacer et renommer
+STR_FUNCTIONLIST_NEWCLI	NewCLI        -      Nouvelle fenêtre CLI
+STR_FUNCTIONLIST_NONE	None          -       Tout désélectionner
+STR_FUNCTIONLIST_OTHERWINDOW	OtherWindow   -     Activer autre fenêtre
+STR_FUNCTIONLIST_PARENT	Parent        -         Répertoire parent
+STR_FUNCTIONLIST_PLAY	Play          -            Jouer les sons
+STR_FUNCTIONLIST_PLAYST	PlayST        -          Jouer modules ST
+STR_FUNCTIONLIST_PRINT	Print         -     Imprimer des fichiers
+STR_FUNCTIONLIST_PRINTDIR	PrintDir      -       Imprimer le répert.
+STR_FUNCTIONLIST_PROTECT	Protect       -    Modifier les attributs
+STR_FUNCTIONLIST_QUIT	Quit          -    Quitter Directory Opus
+STR_FUNCTIONLIST_READ	Read          -      Visualiseur de texte
+STR_FUNCTIONLIST_REDRAW	Redraw        -        Redessiner l'écran
+STR_FUNCTIONLIST_RELABEL	Relabel       -        Renommer un disque
+STR_FUNCTIONLIST_REMEMBER	Remember      -       Mémoriser la config
+STR_FUNCTIONLIST_RENAME	Rename        -     Renommer la sélection
+STR_FUNCTIONLIST_RESCAN	Rescan        -      Relire le répertoire
+STR_FUNCTIONLIST_RESELECT	Reselect      -            Resélectionner
+STR_FUNCTIONLIST_RESTORE	Restore       -        Rétablir la config
+STR_FUNCTIONLIST_ROOT	Root          -         Répertoire racine
+STR_FUNCTIONLIST_RUN	Run           -       Lancer un programme
+STR_FUNCTIONLIST_SAVECONFIG	SaveConfig    -          Sauver la config
+STR_FUNCTIONLIST_SCANDIR	ScanDir       -        Lire un répertoire
+STR_FUNCTIONLIST_SEARCH	Search        -         Chercher un texte
+STR_FUNCTIONLIST_SELECT	Select        -       Sélection par motif
+STR_FUNCTIONLIST_SHOW	Show          -       Afficher des images
+STR_FUNCTIONLIST_SMARTREAD	SmartRead     -          Visualiseur auto
+STR_FUNCTIONLIST_STOPST	StopST        -         Arrêter module ST
+STR_FUNCTIONLIST_SWAPWINDOW	SwapWindow    -     Échanger les fenêtres
+STR_FUNCTIONLIST_TOGGLE	Toggle        -     Inverser la sélection
+STR_FUNCTIONLIST_UNICONIFY	UnIconify     -              Désiconifier
+STR_FUNCTIONLIST_USER_FTYPE1	User1         -            Action perso 1
+STR_FUNCTIONLIST_USER_FTYPE2	User2         -            Action perso 2
+STR_FUNCTIONLIST_USER_FTYPE3	User3         -            Action perso 3
+STR_FUNCTIONLIST_USER_FTYPE4	User4         -            Action perso 4
+STR_FUNCTIONLIST_VERIFY	Verify        -        Fonction de vérif.
+STR_FUNCTIONLIST_VERSION	Version       -        Numéros de version
+STR_COMMANDSEQ_DESTINATION	{d}  -            Nom du répertoire dest.
+STR_COMMANDSEQ_FIRSTFILE	{f}  -           1re entrée (avec chemin)
+STR_COMMANDSEQ_ALLFILES	{F}  -              Toutes (avec chemins)
+STR_COMMANDSEQ_FIRSTFILEUNSEL	{fu} -          1re (chemin ; garde sél.)
+STR_COMMANDSEQ_ALLFILESUNSEL	{Fu} -            Toutes (chemin ; garde)
+STR_COMMANDSEQ_FIRSTFILENOPATH	{o}  -              1re entrée (nom seul)
+STR_COMMANDSEQ_ALLFILESNOPATH	{O}  -                Toutes (noms seuls)
+STR_COMMANDSEQ_FIRSTFILENOPATHUNSEL	{ou} -             1re (nom ; garde sél.)
+STR_COMMANDSEQ_ALLFILESNOPATHUNSEL	{Ou} -               Toutes (nom ; garde)
+STR_COMMANDSEQ_PORTNAME	{Q}  -                Demander une valeur
+STR_COMMANDSEQ_DIRREQ	{Rd} -                Choix de répertoire
+STR_COMMANDSEQ_FILEREQ	{Rf} -                   Choix de fichier
+STR_COMMANDSEQ_MULTIFILEREQ	{RF} -            Choix multiple fichiers
+STR_COMMANDSEQ_FONTREQ	{Ro} -                    Choix de police
+STR_COMMANDSEQ_ARGUMENTS	{Rs} -                    Saisie de texte
+STR_COMMANDSEQ_SOURCE	{s}  -           Nom du répertoire source
+STR_CLASSOPS_AND	And          - début d'un autre groupe
+STR_CLASSOPS_MATCH	Match        - texte ou $hexa
+STR_CLASSOPS_MATCHBITS	MatchBits    - HSPARWED avec + et -
+STR_CLASSOPS_MATCHCOMMENT	MatchComment - texte
+STR_CLASSOPS_MATCHDATE	MatchDate    - date ou intervalle
+STR_CLASSOPS_MATCHNAME	MatchName    - nom de fichier
+STR_CLASSOPS_MATCHSIZE	MatchSize    - valeur avec >, < et =
+STR_CLASSOPS_MOVE	Move         - décalage depuis ici
+STR_CLASSOPS_MOVETO	MoveTo       - position absolue
+STR_CLASSOPS_OR	Or           - début d'un autre groupe
+STR_CLASSOPS_SEARCHFOR	SearchFor    - texte ou $hexa
+STR_BY	par
+STR_SELECT_HOTKEY_TO_SWAP	Choisissez le raccourci à échanger.
+STR_SELECT_SECOND_HOTKEY_TO_SWAP	Choisissez le second raccourci à échanger avec le premier.
+STR_MODULE_LIST_TITLE	Modules externes...
+STR_MODULE_LIST_CHECK_STRING	(  Coché = module préchargé)
+STR_SYS_CLOCK_KILOBYTES_FREE	Kilo-octets libres
+STR_SYS_STARTUP_CONFIG	Retour config
+STR_MENU_DUPLICATE	Dupliquer...
+STR_FILECLASS_DUPLICATE	Classe à dupliquer...
+STR_MENU_CLEARCLIPS	Vider les copies
+STR_REALLY_CLEAR_CLIPS	Vider vraiment toutes les fonctions copiées ?
+STR_SCREEN_GENERAL_DRAGREQUESTERS	Requêtes déplaçables
+STR_FORMAT_OWNER	Propriétaire
+STR_FORMAT_GROUP	Groupe
+STR_PALETTE_TINT	Teinte
+STR_PALETTE_PHARAOH	Pharaon
+STR_PALETTE_SUNSET	Coucher de soleil
+STR_PALETTE_OCEAN	Océan
+STR_PALETTE_STEEL	Acier
+STR_PALETTE_CHOCOLATE	Chocolat
+STR_PALETTE_PEWTER	Étain
+STR_PALETTE_WINE	Vin
+STR_PALETTE_A2024	A2024
+STR_FTYPE_CLICKMCLICK	Clic-M-clic
+STR_FTYPE_DOUBLECLICK	Double-clic
+STR_FUNCTION_COMMAND	Commande
+STR_FUNCTION_AMIGADOS	AmigaDOS
+STR_FUNCTION_WORKBENCH	Workbench
+STR_FUNCTION_BATCH	Script
+STR_FUNCTION_AREXX	ARexx
+STR_MODE_WORKBENCH_CLONE	Workbench:Cloner
+STR_MODE_WORKBENCH_USE	Workbench:Utiliser
+STR_COLOURS_TINY_GADS	-
+STR_FORMAT_GROUPBITS	Attributs réseau
+STR_MENUNAME_NEATSTUFF	Outils
+STR_NEAT_PAINT_MODE	Mode peinture
+STR_PAINT_SELECT_COLOURS	Choisir les couleurs
+STR_PAINT_STATE	  (Mode peinture actif)
+STR_SCREEN_GENERAL_TITLEBARSTATUS	État dans la barre de titre
+STR_OP_UPDATE_PROGRESSIND_COPY	Progression du fichier en cours (Copie)
+STR_SCREEN_MODE_USE	Utiliser
+STR_SCREEN_GENERAL_WINDOWBORDERS	Bordures des fenêtres sur écran perso
+STR_SCREEN_MODE_CLONE	Cloner
+STR_SCREEN_SLIDERS	Ascenseurs
+STR_OP_UPDATE_PROGRESS	Indicateur de progression...
+STR_FONTPLACE_SCREEN	Police de l'écran
+STR_FUNCTIONLIST_SETVAR	SetVar        -        Fixer une variable
+STR_COMMANDSEQ_VARIABLE	{v}  -                Variable prédéfinie
+STR_SYS_VIEWPLAY_BESTMODEID	Meilleur mode d'écran
+STR_FUNCTIONLIST_NOTIFY	Notify        -   Requête de notification
+STR_FUNCTIONLIST_PARENTLIST	ParentList    -         Liste des parents
+STR_SIZE_KMGMODE	Tailles en K/M/G
+STR_SYS_VIEWPLAY_INWINDOW	Afficher en fenêtre
+STR_SYS_TOP_Y	Haut Y
+STR_SYS_LEFT_X	Gauche X
+STR_SYS_WIDTH	Largeur
+STR_SYS_HEIGHT	Hauteur
+STR_CLASSOPS_MATCHI	MatchI       - texte (sans casse)
+STR_MENU_MAX_REACHED	Attention ! Certains menus n'ont pas été importés faute de place.
+STR_OP_GENERAL_FMPARENTMODE	Parent façon FileMaster
+STR_OP_COPY_COPYARCHIVE	Copier aussi l'attribut archive
+STR_OP_GENERAL_FORCEQUIT	Ne pas demander avant de quitter
+STR_FUNCTIONLIST_MAKELINK	MakeLink      -             Créer un lien
+STR_OP_GENERAL_MMBSELECTS	Clic milieu sélectionne la liste

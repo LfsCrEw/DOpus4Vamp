@@ -1,0 +1,994 @@
+## version $VER: dopus4_vamp.catalog 1.1 (26.11.2026)
+## language deutsch
+## codeset 0
+;
+VS_M_NOTIMER
+timer.device nicht verfügbar: Messung unmöglich
+;
+VS_M_NEEDTIMER
+für die Zeitmessung wird timer.device (UNIT_MICROHZ) benötigt
+;
+VS_M_NODIR
+Verzeichnis [%s] nicht erreichbar
+;
+VS_M_NOMEM
+nicht genug Speicher für die Messung
+;
+VS_M_EXALL
+ExAll %ld Einträge: Puffer 1 KB %s ms   8 KB %s ms   (%lu.%lux)
+;
+VS_M_EXALL2
+ExAll %ld Einträge: Puffer 1 KB %s ms   8 KB %s ms
+;
+VS_M_FEW
+Namensvergleich: Verzeichnis hat weniger als 2 Einträge
+;
+VS_M_NOSORT
+Sortierung: nicht messbar
+;
+VS_M_DIRN
+Verzeichnis [%s]: %d Einträge
+;
+VS_M_CMP
+%ld Vergleiche: Stricmp %s ms   Tabelle %s ms   (%lu.%lux)   %s
+;
+VS_M_SAME
+gleiche Ergebnisse
+;
+VS_M_DIFF
+ANDERE ERGEBNISSE!
+;
+VS_M_SORT
+%ld Namen sortieren: Einfügen %s ms   Merge %s ms   (%lu.%lux)   Reihenfolge %s
+;
+VS_M_SAMEORD
+gleich
+;
+VS_M_DIFFORD
+ANDERS!
+;
+VS_M_SORT2
+%ld Namen sortieren: Einfügen %s ms   Merge %s ms
+;
+VS_M_NOTE
+gemessen auf [%s], %ld Einträge, EClock %lu Hz
+;
+VS_A_NOMEM
+nicht genug Speicher für die Audiotests
+;
+VS_A_BUF
+Puffer im CHIP-RAM bei %08lx: %ld KB (8 Bit) + %ld KB (16 Bit), %ld Samples bei %ld Hz
+;
+VS_A_8NOTYET
+8 Bit: Test noch nicht ausgeführt
+;
+VS_A_16NOTYET
+16 Bit: Test noch nicht ausgeführt
+;
+VS_A_PAULA
+Paula (16 Bit nicht verfügbar)
+;
+VS_A_8NOBUF
+8 Bit: kein Puffer
+;
+VS_A_8NOAHI
+8 Bit: ahi.device nicht verfügbar
+;
+VS_A_8RES
+8 Bit AHI (mono, %ld Hz): %ld Samples - %lu.%lu ms
+;
+VS_A_NOAHI
+%s: ahi.device nicht verfügbar
+;
+VS_A_16RES
+%s: AHI mono 16 Bit, %ld Hz, %ld Samples (%lu.%02lu s) - %lu.%lu ms
+;
+VS_A_16NOBUF
+16 Bit: kein Puffer
+;
+VS_A_16NA
+16 Bit: auf diesem Rechner nicht verfügbar
+;
+VS_A_ARP
+Arpeggio A-Cis-E
+;
+VS_A_TNOBUF
+Ton: kein Puffer
+;
+VS_A_TNA
+Ton: auf diesem Rechner nicht verfügbar
+;
+VS_A_TONE
+Ton 1000 Hz
+;
+VS_A_SNOBUF
+SAGA: kein Puffer
+;
+VS_A_SOFF
+SAGA direkt: abgeschaltet (ENV:DOpusAudioSAGA=1 zum Ausprobieren)
+;
+VS_A_SNA
+SAGA: auf diesem Rechner nicht verfügbar
+;
+VS_A_SRES
+SAGA direkt: Ton 1 kHz, %ld Samples 16 Bit Stereo, Modus 5, Lautst. $7F7F - %lu.%lu ms
+;
+VS_A_NOSTOP
+Stopp: nichts zu stoppen (SAGA direkt ist aus)
+;
+VS_A_STOPPED
+Audio gestoppt
+;
+VS_I_NOFILE
+keine Datei angegeben
+;
+VS_I_NOREAD
+%s kann nicht gelesen werden
+;
+VS_I_NOTILBM
+kein ILBM (FORM...ILBM; PBM wird nicht unterstützt)
+;
+VS_I_NOBODY
+BMHD oder BODY fehlt
+;
+VS_I_BADSIZE
+unglaubwürdige Größe: %ldx%ld
+;
+VS_I_NOMEM
+nicht genug Speicher für %ldx%ld
+;
+VS_I_NOMEMPL
+nicht genug Speicher für die Bitebenen
+;
+VS_I_COMP
+Kompression %ld nicht unterstützt
+;
+VS_I_CONV
+Planar-Umwandlung: 1 Pixel pro Schritt %lu us, 8 Pixel pro Schritt %lu us (%s)
+;
+VS_I_SAME
+GLEICHE Ergebnisse
+;
+VS_I_CONVNOMEM
+Planar-Umwandlung: nicht gemessen (Speicher)
+;
+VS_I_RES
+%ldx%ld, %ld Bitebenen, %s%s: %lu.%03lu ms (%lu.%lu Mpixel/s)
+;
+VS_I_UNCOMP
+unkomprimiert
+;
+VS_W_NOFMT
+WAV ohne 'fmt '-Kopf
+;
+VS_W_NODATA
+WAV ohne Daten ('data' fehlt)
+;
+VS_W_EXTBAD
+unvollständiger WAV-EXTENSIBLE-Kopf
+;
+VS_W_ADPCM1
+ADPCM-komprimiertes WAV (Format
+;
+VS_W_ADPCM2
+): nicht unterstützt
+;
+VS_W_MP3
+WAV mit MP3-Inhalt: nicht unterstützt
+;
+VS_W_FMT1
+WAV-Format
+;
+VS_W_FMT2
+: nicht unterstützt
+;
+VS_W_NOCH
+WAV mit 0 Kanälen
+;
+VS_W_RATE1
+WAV-Rate
+;
+VS_W_RATE2
+ Hz ist ungültig
+;
+VS_W_BITS1
+WAV mit
+;
+VS_W_BITS2
+ Bit in diesem Format: nicht unterstützt
+;
+VS_W_NOMEM
+nicht genug Speicher für das WAV (
+;
+VS_W_NOTWAV
+keine WAV-Datei (kein RIFF/WAVE)
+;
+VS_W_CH1
+ Kanal,
+;
+VS_W_CHN
+ Kanäle,
+;
+VS_W_PLAYS
+ s. ABSPIELBAR
+;
+VS_W_CONV16
+, auf 16 Bit umgewandelt
+;
+VS_W_FIRST2
+, nur die ersten 2 Kanäle
+;
+VS_W_REJECT
+ahi.device hat den Klang abgelehnt
+;
+VS_W_NOMEMS
+nicht genug Speicher für das Streaming
+;
+VS_W_NOAHI
+ahi.device nicht verfügbar
+;
+VS_W_NOMEM2
+nicht genug Speicher
+;
+VS_W_NOSAMPLES
+WAV ohne Samples
+;
+VS_NOT_APOLLO
+(kein Apollo)
+;
+VS_NO_PUBSCREEN
+kein öffentlicher Bildschirm
+;
+VS_SCREEN_RTG
+%ldx%ld, %ld Bit pro Pixel (Picasso96)
+;
+VS_SCREEN_PLANES
+%ldx%ld, %ld Bitebenen
+;
+VS_CARD_68080
+%s, Prozessor 68080
+;
+VS_NO_VAMPIRE
+keine Vampire (%s)
+;
+VS_CORE_REV
+Revision 0x%04lx
+;
+VS_CLOCK
+x%lu, etwa %lu MHz  ($DFF3FC = 0x%04lx)
+;
+VS_CLOCK_UNKNOWN
+nicht lesbar ($DFF3FC = 0x%04lx)
+;
+VS_MEM_FREE
+%lu / %lu KB frei, max. %lu KB
+;
+VS_NOT_OPEN
+nicht geöffnet
+;
+VS_BUSY_DRAWER
+Vampire Center: Verzeichnis wählen
+;
+VS_L_BOARD
+Karte:
+;
+VS_L_CORE
+Core:
+;
+VS_L_CLOCK
+Takt:
+;
+VS_L_CHIPID
+Chip-ID:
+;
+VS_L_CHIPRAM
+Chip-RAM:
+;
+VS_L_FASTRAM
+Fast-RAM:
+;
+VS_L_SYSTEM
+System:
+;
+VS_L_SCREEN
+Bildschirm:
+;
+VS_L_LIBRARY
+Library:
+;
+VS_P_MACHINE
+Werte aus den Apollo-Registern ($DFF3xx) und aus exec gelesen, nicht von Hand eingetragen. Aktualisieren liest sie neu (der Speicher ändert sich).
+;
+VS_L_DRAWER
+Verzeichnis:
+;
+VS_L_TRACE
+Protokoll:
+;
+VS_L_FILE
+Datei:
+;
+VS_TRACE_OFF
+AUS (keine Datei geschrieben)
+;
+VS_TRACE_ON
+EIN
+;
+VS_TRACE_DETAIL
+DETAILLIERT (Stufe 2)
+;
+VS_T_DEFAULT
+T:  (Vorgabe)
+;
+VS_P_TRACE1
+Wenn etwas schiefgeht: Protokoll auf Ein (oder Detailliert) stellen, den Fehler wiederholen und dann die .trace-Dateien zusammen mit der Seite Maschine schicken.
+;
+VS_P_TRACE2
+Die Einstellung gilt für jedes ab jetzt geöffnete Modul; DirectoryOpus liest sie beim nächsten Start. Sie bleibt nach einem Neustart erhalten (ENVARC:).
+;
+VS_BUSY_MEASURE
+Vampire Center: messe...
+;
+VS_P_OPT
+Die Optimierungen in DOpus (ExAll, Namensvergleich, Sortierung), hier und jetzt mit der E-Clock gemessen.
+;
+VS_P_OPT2
+Messen drücken: das Verzeichnis wird zweimal gelesen und die zwei Fassungen jeder Optimierung werden verglichen (gleiches Ergebnis, andere Geschwindigkeit).
+;
+VS_AUDIO_NONE
+Noch kein Test. Die Tests spielen über dieselbe Technik wie DOpus (AHI).
+;
+VS_ASL_WAV
+WAV zum Untersuchen wählen
+;
+VS_FILE_NOT_OPEN
+die Datei kann nicht geöffnet werden
+;
+VS_NO_MEMORY
+nicht genug Speicher
+;
+VS_L_OUTPUT
+Ausgabe:
+;
+VS_L_RESULT
+Ergebnis:
+;
+VS_ASL_IFF
+IFF-Bild zum Dekodieren wählen
+;
+VS_BUSY_DECODE
+Vampire Center: dekodiere...
+;
+VS_L_PICTURES
+Bilder:
+;
+VS_PIC_SCREEN
+eigener BILDSCHIRM (wie 1992)
+;
+VS_PIC_WINDOW
+FENSTER auf der Workbench (Vorgabe)
+;
+VS_P_PIC
+Gilt für Standbilder, auch HAM und 24 Bit. DOpus liest es bei jedem Bild neu: kein Neustart nötig.
+;
+VS_L_IFFTEST
+IFF-Test:
+;
+VS_P_IFF
+Dekodiert ein ILBM nach RGB565 (das Bildschirmformat von SAGA) und misst die Zeit mit der E-Clock. Das Bild wird nicht angezeigt.
+;
+VS_BUSY_MACHINE
+Vampire Center: lese die Maschine...
+;
+VS_BUSY_8BIT
+Vampire Center: 8-Bit-Test...
+;
+VS_BUSY_TONE
+Vampire Center: Ton 1 kHz...
+;
+VS_BUSY_NOTES
+Vampire Center: drei Noten...
+;
+VS_BUSY_STOP
+Vampire Center: stoppe Audio...
+;
+VS_ASL_MEASURE
+Zu messendes Verzeichnis
+;
+VS_ASL_TRACE
+Verzeichnis für das Protokoll
+;
+VS_G_MACHINE
+_Maschine
+;
+VS_G_DIAG
+_Diagnose
+;
+VS_G_OPT
+_Optimierung
+;
+VS_G_AUDIO
+_Audio
+;
+VS_G_PICTURE
+_Bild
+;
+VS_G_UPDATE
+A_ktualisieren
+;
+VS_G_CLOSE
+S_chließen
+;
+VS_G_TOFF
+Au_s
+;
+VS_G_TON
+E_in
+;
+VS_G_TDET
+De_tailliert
+;
+VS_G_DRAWER
+_Verzeichnis...
+;
+VS_G_8BIT
+_8-Bit-Test
+;
+VS_G_TONE
+_Ton 1 kHz
+;
+VS_G_NOTES
+Drei _Noten
+;
+VS_G_STOP
+_Stopp
+;
+VS_G_WAVINFO
+_WAV-Info...
+;
+VS_G_MEASURE
+M_essen
+;
+VS_G_WINDOW
+_Fenster
+;
+VS_G_SCREEN
+Bild_schirm
+;
+VS_G_IFFTEST
+_IFF-Test...
+;
+VS_T_MACHINE
+Maschine
+;
+VS_T_DIAG
+Diagnose
+;
+VS_T_OPT
+Optimierung
+;
+VS_T_AUDIO
+Audio
+;
+VS_T_PICTURE
+Bild
+;
+VS_AG_BADPATH
+falscher Pfad
+;
+VS_AG_NOTFOUND
+nicht gefunden
+;
+VS_AG_L_MODULE
+Modul:
+;
+VS_AG_L_USERS
+Benutzt von:
+;
+VS_AG_USERS
+Amigent (KI-Agent) + Client C:DOpusCmd
+;
+VS_AG_L_TOOL
+KI-Werkzeug:
+;
+VS_AG_WINDOW
+  Fenster=
+;
+VS_AG_ENTRIES
+ Einträge,
+;
+VS_AG_NOBUS
+Bus nicht erreichbar: DOpus starten und Aktualisieren drücken
+;
+VS_AG_C_AGENT
+Agent
+;
+VS_AG_C_AGENT_N
+der Bus nimmt Befehle vom Agenten an
+;
+VS_AG_C_ASYNC
+Asynchron
+;
+VS_AG_C_ASYNC_N
+externe Befehle halten DOpus nicht an
+;
+VS_AG_C_TRACE
+Protokoll
+;
+VS_AG_C_TRACE_N
+Protokoll auf Disk (ENV:DOpusTracePath)
+;
+VS_AG_NOLOG
+(keine Aktivität protokolliert)
+;
+VS_AG_NOREPLY
+DOpus antwortet nicht (starten und Aktualisieren drücken)
+;
+VS_AG_READ
+Zustand vom Bus gelesen
+;
+VS_AG_NOCLOSE
+DOpus antwortet nicht: Anzeigefenster nicht geschlossen
+;
+VS_AG_CLOSED
+Anzeigefenster geschlossen:
+;
+VS_AG_PATHSAVED
+Pfad des KI-Werkzeugs gespeichert
+;
+VS_AG_PATHCANCEL
+Wahl des KI-Werkzeugs abgebrochen
+;
+VS_AG_PRCANCEL
+Speichern des Prompts abgebrochen
+;
+VS_AG_NOWRITE
+die gewählte Datei kann nicht geschrieben werden
+;
+VS_AG_PRSAVED
+Prompt gespeichert in:
+;
+VS_AG_S_INSTALL
+Installation
+;
+VS_AG_S_PREFS
+Einstellungen
+;
+VS_AG_STARTED
+Modul gestartet (Requester im DOpus-Stil) 0.9
+;
+VS_AG_BUSON
+Bus: Befehle angenommen
+;
+VS_AG_BUSRO
+Bus: nur lesen
+;
+VS_AG_ASYNCON
+externe Befehle asynchron
+;
+VS_AG_ASYNCOFF
+externe Befehle synchron (1992)
+;
+VS_AG_TRON
+Protokoll ein (ENV:DOpusTracePath)
+;
+VS_AG_TROFF
+Protokoll aus
+;
+VS_AG_CLEARED
+Protokoll gelöscht
+;
+VS_AG_B_PATH
+Pfad KI-Werkzeug
+;
+VS_AG_B_PROMPT
+Prompt für die KI
+;
+VS_AG_B_VIEWERS
+Anzeigen schließen
+;
+VS_AG_B_CLEAR
+Protokoll löschen
+;
+VS_AG_B_UPDATE
+Aktualisieren
+;
+VS_AG_B_CLOSE
+Schließen
+;
+VS_GUI_ON
+EIN
+;
+VS_GUI_OFF
+aus
+;
+VS_WP_USAGE
+Aufruf: WavPlay <datei.wav>\n
+;
+VS_WP_NOOPEN
+kann nicht öffnen:
+;
+VS_WP_SHORT
+Datei zu kurz\n
+;
+VS_WP_NOAHI
+AHI nicht verfügbar (oder ENV:DOpusAudio=0)\n
+;
+VS_WP_PLAYED
+gespielt
+;
+VS_WP_EXPECT
+ ms (erwartet
+;
+VS_WP_ERROR
+), Fehler
+;
+VS_WP_UNIT
+, Einheit
+;
+VS_WP_END
+fertig\n
+;
+VS_AG_ASL_SAVE
+Prompt speichern in:
+;
+VS_AG_ASL_TOOL
+Programm des KI-Werkzeugs wählen:
+;
+VS_AG_ASL_OKSAVE
+Speichern
+;
+VS_AG_ASL_OKTOOL
+Benutzen
+;
+VS_SORT_CLASSIC
+Namen: klassisch (4.16)
+;
+VS_SORT_NATURAL
+Namen: natürlich (datei2 < datei10)
+;
+VS_SORT_HEX
+Namen: hexadezimal
+;
+VS_SORT_ALPHA
+Namen: alphabetisch
+;
+VS_NAME_CUT
+Dieser Datenträger erlaubt Namen mit höchstens %ld Zeichen\n(so bei RAM: und FFS unter AmigaOS 3.9).\nDer Name wurde gekürzt auf:
+;
+VS_AG_AM_ON
+amigentd %s, Agent verbunden von %s
+;
+VS_AG_AM_OFF
+amigentd %s, kein Agent verbunden
+;
+VS_AG_AM_NO
+amigentd läuft nicht
+;
+VS_CLOCK2
+x%lu, etwa %lu MHz
+;
+VS_L_REGS
+Register:
+;
+VS_L_CHIPSET
+Chipsatz:
+;
+VS_L_AHI0
+AHI-Einheit 0:
+;
+VS_AHI_MODE
+%s, %lu Hz
+;
+VS_AHI_LOW
+Niedrige Qualität für diese Karte: in Prefs/AHI Einheit 0 auf ARNE 16 Bit, 44100 Hz stellen.
+;
+VS_AHI_NOPREFS
+kein ENV:Sys/ahi.prefs (AHI nimmt seine Vorgaben)
+;
+VS_AG_L_LISTER
+Listen:
+;
+VS_AG_LISTERS
+links %ld Einträge (%ld gewählt)     rechts %ld Einträge (%ld gewählt)
+;
+VS_AG_DOPUSST
+beschäftigt %ld     Requester %ld     Fenster %ld
+;
+VS_L_OUTPUT2
+Ausgabe:
+;
+VS_FB_NAME
+Name
+;
+VS_FB_SIZE
+Größe
+;
+VS_FB_DATE
+Datum
+;
+VS_FB_PROT
+Schutzbits
+;
+VS_FB_COMMENT
+Kommentar
+;
+VS_FB_TYPE
+Typ
+;
+VS_FB_BYTES
+%s Bytes
+;
+VS_FB_DIR
+Verzeichnis
+;
+VS_FB_DIRSIZE
+Verzeichnis, %s Bytes
+;
+VS_COL_NAME
+Name
+;
+VS_COL_COMMENT
+Kommentar
+;
+VS_COL_TYPE
+Dateityp
+;
+VS_COL_OWNER
+Besitzer
+;
+VS_COL_GROUP
+Gruppe
+;
+VS_COL_WIDTH
+Spalte %s: %ld Zeichen (rechte Taste oder Esc = Abbruch)
+;
+VS_COL_FIXED
+Diese Spalte hat eine feste Breite (Datum in ConfigOpus, Datumsformat, kürzen)
+;
+VS_G_AMMX
+AMM_X
+;
+VS_T_AMMX
+AMMX (68080-SIMD)
+;
+VS_G_AMMXTEST
+Alles _testen
+;
+VS_L_AMMX
+AMMX:
+;
+VS_AMMX_YES
+vorhanden (68080, Core %lu)
+;
+VS_AMMX_NO
+nicht vorhanden (kein 68080): die Tests laufen hier nicht
+;
+VS_L_AMMXUSE
+Von DOpus benutzt:
+;
+VS_AMMX_USE0
+noch nicht - erst muss jede Aufgabe hier zeigen, dass sie gleich und schneller ist
+;
+VS_P_AMMX
+Jede Aufgabe läuft zweimal mit denselben Daten: mit dem heutigen 68k-Code von DOpus und mit AMMX. Die Ergebnisse werden Byte für Byte verglichen und beide gemessen (unter Forbid, insgesamt einige Sekunden).
+;
+VS_P_AMMX2
+Alles testen drücken.
+;
+VS_AX_JOB
+Aufgabe
+;
+VS_AX_68K
+68k ms
+;
+VS_AX_AMMX
+AMMX ms
+;
+VS_AX_GAIN
+Gewinn
+;
+VS_AX_RES
+Ergebnis
+;
+VS_AX_COPY
+1 MB kopieren
+;
+VS_AX_FILL
+1 MB füllen
+;
+VS_AX_A16
+WAV 16->8 Bit
+;
+VS_AX_VOL
+Lautstärke 16 Bit
+;
+VS_AX_HALF
+RGBA-Foto halbieren
+;
+VS_AX_565
+ARGB->RGB565
+;
+VS_AX_P2C
+Ebenen->Chunky
+;
+VS_AX_SAME
+gleich
+;
+VS_AX_DIFF
+ANDERS
+;
+VS_AX_NOMEM
+kein Speicher
+;
+VS_BUSY_AMMX
+Teste AMMX...
+;
+VS_P_AMMX3
+68k = CopyMem beim Kopieren, C-Routinen von DOpus beim Rest. Gewinn = Zeit 68k / Zeit AMMX. Eine ANDERE Aufgabe bleibt bei 68k.
+;
+VS_AX_AMINET
+In der Aminet-Ausgabe nicht verfügbar.
+;
+VS_AX_SWAP
+WAV 16 Bit tauschen
+;
+VS_AX_SIGN8
+WAV 8 Bit Vorzeichen
+;
+VS_L_AX_AUDIO
+WAV-Audio:
+;
+VS_L_AX_PIC
+IFF-Anzeige:
+;
+VS_AX_ON
+EIN: DOpus nutzt AMMX
+;
+VS_AX_OFF
+AUS: DOpus nutzt den 68k
+;
+VS_AX_NO080
+68k (kein 68080)
+;
+VS_G_AX_AUDIO
+A_udio an/aus
+;
+VS_G_AX_PIC
+Anzei_ge an/aus
+;
+VS_P_AMMX4
+Die Schalter wählen nur, was DOpus für Play und Show nutzt.
+;
+VS_P_AMMX5
+"gleich" = dieselben Bytes wie 68k. Gewinn = 68k / AMMX.
+;
+VS_UNDO_NIENTE
+Rückgängig: nichts rückgängig zu machen
+;
+VS_UNDO_DOMANDA
+Den letzten Vorgang rückgängig machen (%ld Änderungen)?
+;
+VS_UNDO_PIENO
+ Nur die ersten 64 sind gespeichert.
+;
+VS_UNDO_SI
+Rückgängig
+;
+VS_UNDO_FATTO
+Rückgängig: %ld erledigt, %ld fehlgeschlagen
+;
+VS_ARC_SOLALETTURA
+Dieses Archiv ist schreibgeschützt: Dateien öffnen und herauskopieren geht, ändern nicht.\n(xadmaster.library kann nur entpacken)
+;
+VS_AX_SEZ_USO
+Was DOpus nutzt
+;
+VS_AX_SEZ_PROVA
+Geschwindigkeitstest: immer 68k gegen AMMX
+;
+VS_VIEW_NOSEL
+Nichts ausgewählt: über den Text ziehen (Shift+Ziehen = ganze Zeilen), dann Amiga+C
+;
+VS_VIEW_COPIATE
+%ld Zeilen in die Zwischenablage kopiert
+;
+VS_VIEW_COPIATIB
+%ld Bytes in die Zwischenablage kopiert
+;
+VS_VIEW_NOCOPIA
+Zwischenablage: Kopieren fehlgeschlagen
+;
+VS_UNDO_NO
+Behalten
+;
+VS_G_USEAHI
+AH_I nutzen
+;
+VS_G_USEARNE
+Arn_e nutzen
+;
+VS_L_PLAYDOPUS
+DOpus-Wiedergabe:
+;
+VS_AU_AHI
+AHI (ahi.device)
+;
+VS_AU_ARNE
+ARNE direkt (Kanal 15)
+;
+VS_P_AUDIOSEL
+AHI mischt mit anderen Klängen; Arne spielt direkt.
+;
+VS_G_CHDOWN
+<
+;
+VS_G_CHUP
+>
+;
+VS_AU_ARNECH
+ARNE direkt (Kanal %ld)
+;
+VS_P_AUDIOCH
+< >: Kanal 4-15. 15 lassen, außer er ist belegt.
+;
+VS_G_BIP
+Bip Kanal
+;
+VS_AU_VOL
+Lautstärke %ld%%
+;
+VS_L_CANALI
+Kanäle
+;
+VS_AU_NOSAGA
+Kein SAGA: Arne gibt es nur auf einem Vampire.
+;
+VS_AU_NOMEM
+Nicht genug Speicher für den Piepton.
+;
+VS_AU_BIPOK
+Piepton auf Arne-Kanal %ld, Lautstärke %ld%%.
+;
+VS_AU_OCCUPATO
+Arne-Kanal %ld ist von %s belegt: kein Piepton.
+;
+VS_AU_PRENOTATI
+Reservierte Arne-Kanäle: %s.
+;
+VS_AU_NESSUNO
+keine
+;
+VS_W_MP3OFF
+MP3 ist ausgeschaltet (Vampire Center, Seite Audio)
+;
+VS_W_MP3NOLIB
+mpega.library nicht verfügbar: MP3 nicht abspielbar
+;
+VS_W_MP3BAD
+keine gültige MP3-Datei
+;
+VS_W_ARNEBUSY
+kein freier Arne-Kanal
+;
+VS_G_MP3
+MP3 an/aus
+;
+VS_L_MP3
+MP3:
+;
+VS_AU_MP3ON
+%s - an
+;
+VS_AU_MP3OFF
+%s - aus
+;
+VS_AU_MP3NONE
+mpega.library fehlt: kein MP3
+;
+VS_MP3_CMD_ON
+MP3 an: %s
+;
+VS_MP3_CMD_OFF
+MP3 aus: DOpus spielt keine MP3-Dateien
+;

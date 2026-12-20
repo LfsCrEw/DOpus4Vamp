@@ -1,0 +1,2296 @@
+## version $VER: DOpus4_Config.catalog 1.1 (19.06.2001)
+## codeset 0
+## language français
+;
+STR_REALLY_DISCARD_CONFIG
+Désirez-vous vraiment annuler les\n\
+paramètres courants de configuration ?
+; Do you really want to discard the\ncurrent configuration settings?
+;
+STR_EXIT_WITHOUT_SAVING
+Désirez-vous vraiment quitter sans sauver\n\
+les paramètres courants de configuration ?
+; Do you really want to exit without\nsaving the current configuration settings?
+;
+STR_CONFIGURATION_MAIN_SCREEN
+Panneau principal de configuration
+; Configuration main screen
+;
+STR_OPERATION_SCREEN
+Panneau de configuration des opérations
+; Operation configuration screen
+;
+STR_MENU_SCREEN
+Panneau de configuration des menus
+; Menu configuration screen
+;
+STR_DRIVE_SCREEN
+Panneau de configuration des boutons de disques
+; Drive button configuration screen
+;
+STR_FILETYPE_SCREEN
+Panneau de configuration des types de fichiers
+; Filetype configuration screen
+;
+STR_SCREEN_SCREEN
+Panneau de configuration de l'écran
+; Screen configuration screen
+;
+STR_SYSTEM_SCREEN
+Panneau de configuration système
+; System configuration screen
+;
+STR_HOTKEYS_SCREEN
+Panneau de configuration des raccourcis clavier
+; Global hotkeys configuration screen
+;
+STR_MAIN_MENU
+Menu Principal
+; Main Menu
+;
+STR_LEFT_MOUSE_BUTTON
+Bouton gauche
+; Left mouse button
+;
+STR_RIGHT_MOUSE_BUTTON
+Bouton droit
+; Right mouse button
+;
+STR_OKAY
+Ok
+; Okay
+;
+STR_CANCEL
+Annuler
+; Cancel
+;
+STR_AVAILABLE_DISPLAY_ITEMS
+Infos possibles sur un élément...
+; Available display items...
+;
+STR_SELECTED_DISPLAY_ITEMS
+Infos choisies pour l'affichage...
+; Selected display items...
+;
+STR_DISPLAYED_LENGTHS
+Longueurs affichées...
+; Displayed lengths...
+;
+STR_CHECK_INDICATES_SORT
+(  indique l'élément trié)
+; (  Check indicates sort item)
+;
+STR_ENTRY_SEPARATION
+Ordre dans la liste...
+; Entry separation...
+;
+STR_UNICONIFY_HOTKEY
+Touche d'activation et de désicônification
+; Uniconify/activate hotkey
+;
+STR_PROJECTS_DEFAULT_TOOL
+Outil par défaut des projets...
+; Project's Default Tool...
+;
+STR_SELECT_DESIRED_FILE
+Choisissez le fichier désiré
+; Select the desired file
+;
+STR_SELECT_DESIRED_DIRECTORY
+Choisissez le répertoire désiré
+; Select the desired directory
+;
+STR_SELECT_DESIRED_FONT
+Choisissez la police et la taille désirées
+; Select the desired font and size
+;
+STR_HOTKEY_USCORE
+Raccourci
+; _Hotkey
+;
+STR_NEW_GADGET_BANKS_APPENDED
+Nouveaux groupes de boutons ajoutés aux existants.
+; New button banks appended to existing ones.
+;
+STR_DEFAULT_GADGET_BANKS_APPENDED
+Groupes de boutons par défaut ajoutés aux existants.
+; Default button banks appended to existing ones.
+;
+STR_NO_GADGET_BANKS_CONFIGURED
+Il n'y a aucun groupe de boutons configuré !
+; There are no button banks configured!
+;
+STR_GADGET_DELETED
+Bouton effacé.
+; Button deleted.
+;
+STR_SELECT_GADGET_TO_COPY
+Cliquez sur le bouton sur lequel copier le bouton actuel.
+; Select the button position to copy the original button to.
+;
+STR_SELECT_GADGET_TO_SWAP
+Cliquez sur le bouton à échanger avec le bouton actuel.
+; Select the button to swap with the first button.
+;
+STR_SELECT_A_GADGET_TO_COPY
+Cliquez sur le bouton à copier.
+; Select a button to copy.
+;
+STR_SELECT_FIRST_GADGET_TO_SWAP
+Cliquez sur le bouton à échanger.
+; Select the first button to swap.
+;
+STR_GADGET_EDIT_SCREEN
+Panneau d'édition des boutons
+; Button edit screen
+;
+STR_ENTER_BANK_TO_COPY
+Entrez le numéro du groupe sur lequel copier ce groupe.\n\
+Si ce groupe n'existe pas un nouveau sera créé.
+; Enter bank number to copy this bank to. \nIf this bank does not exist a new bank will be created.
+;
+STR_BANK_ALREADY_EXISTS
+Le groupe choisi existe déjà !\n\
+Désirez-vous vraiment l'écraser ?
+; Selected bank already exists! Do you really\nwant to overwrite this bank?
+;
+STR_GADGET_BANK_COPIED
+Groupe de boutons copié.
+; Button bank copied.
+;
+STR_ENTER_BANK_TO_SWAP
+Entrez le numéro du groupe à échanger avec celui-ci.
+; Enter bank number to swap this bank with.
+;
+STR_BANK_DOES_NOT_EXIST
+Le groupe de boutons choisi n'existe pas.
+; Selected button bank does not exist.
+;
+STR_BANKS_SWAPPED
+Groupes de boutons échangés.
+; Button banks swapped.
+;
+STR_ONLY_BANK_CONFIGURED
+C'est le seul groupe de boutons configuré !\n\
+Désirez-vous vraiment le supprimer ?
+; This is the only button bank configured!\nDo you really want to delete this button bank?
+;
+STR_REALLY_DELETE_BANK
+Désirez-vous vraiment supprimer ce groupe de boutons ?
+; Do you really want to delete this button bank?
+;
+STR_BANK_DELETED
+Groupe de boutons effacé.
+; Button bank deleted.
+;
+STR_SELECT_GADGET_TO_DELETE
+Cliquez sur un bouton à supprimer.
+; Select a button to delete.
+;
+STR_GADGET_BANK_NUMBER
+Numéro du groupe actuel :
+; Button bank number
+;
+STR_GADGET_SCREEN_NO_BANKS
+Panneau de configuration des boutons - Aucun groupe configuré
+; Button configuration screen - no banks configured
+;
+STR_NO_MEMORY_FOR_NEW_BANK
+Impossible d'allouer de la mémoire pour un nouveau groupe !
+; Unable to allocate memory for new bank!
+;
+STR_NEW_BANK_CREATED
+Nouveau groupe de boutons créé.
+; New button bank created.
+;
+STR_NEW_MENUS_LOADED
+Nouveaux menus chargés.
+; New menus loaded.
+;
+STR_DEFAULT_MENUS_LOADED
+Menus par défaut chargés.
+; Default menus loaded.
+;
+STR_ENTER_MENU_TITLE
+Entrez le titre du menu.
+; Enter menu title.
+;
+STR_MENU_ITEM_DELETED
+Élément effacé.
+; Menu item deleted.
+;
+STR_MENU_ITEM_INSERTED
+Élément inséré.
+; Menu item inserted.
+;
+STR_REALLY_DELETE_THIS_MENU
+Désirez-vous vraiment supprimer ce menu ?
+; Do you really want to delete this menu?
+;
+STR_MENU_DELETED
+Menu effacé.
+; Menu deleted.
+;
+STR_MENU_SORTED
+Menu trié.
+; Menu sorted.
+;
+STR_SELECT_MENU_TO_COPY
+Cliquez dans le menu où vous voulez copier le premier menu choisi.
+; Select an item in the menu to copy the original menu to.
+;
+STR_SELECT_MENU_TO_SWAP
+Cliquez sur le menu à échanger avec le premier menu choisi.
+; Select an item in the menu to swap with the first.
+;
+STR_SELECT_ITEM_TO_COPY
+Cliquez sur la position où copier l'élément choisi.
+; Select item position to copy the original menu item to.
+;
+STR_SELECT_ITEM_TO_SWAP
+Cliquez sur l'élément à échanger avec le premier choisi.
+; Select menu item to swap with the first item.
+;
+STR_MENU_ITEM_EDIT_SCREEN
+Panneau d'édition des éléments de menu
+; Menu item edit screen
+;
+STR_SELECT_ITEM_IN_MENU_TO_COPY
+Cliquez sur un élément du menu à copier.
+; Select an item in the menu to copy.
+;
+STR_SELECT_ITEM_IN_MENU_TO_SWAP
+Cliquez sur un élément dans le premier menu à échanger.
+; Select an item in the first menu to swap.
+;
+STR_SELECT_ITEM_IN_MENU_TO_DELETE
+Cliquez sur un élément à supprimer.
+; Select an item in the menu to delete.
+;
+STR_SELECT_ITEM_IN_MENU_TO_SORT
+Cliquez sur un élément à trier dans le menu.
+; Select an item in the menu to sort.
+;
+STR_SELECT_ITEM_TO_INSERT_BEFORE
+Cliquez à l'endroit où vous voulez créer un nouvel élément.
+; Select the menu item to insert the new item BEFORE.
+;
+STR_SELECT_MENU_ITEM_TO_COPY
+Cliquez sur l'élément de menu à copier.
+; Select a menu item to copy.
+;
+STR_SELECT_MENU_ITEM_TO_SWAP
+Cliquez sur le premier élément à échanger.
+; Select the first menu item to swap.
+;
+STR_SELECT_MENU_ITEM_TO_DELETE
+Cliquez sur l'élément de menu à supprimer.
+; Select a menu item to delete.
+;
+STR_EDIT
+Éditer
+; Edit
+;
+STR_SHORTCUT_KEY
+Raccourci
+; Shortcut _key
+;
+STR_HOTKEY
+Raccourcis
+; Hotkey
+;
+STR_ARGUMENT_CONTROL_SEQUENCES
+Liste des fonctions disponibles...
+; List of available functions...
+;
+STR_AVAILABLE_COMMANDS
+Listes des commandes disponibles...
+; List of available commands...
+;
+STR_FOREGROUND
+Avant-plan
+; Foreground
+;
+STR_BACKGROUND
+Arrière-plan
+; Background
+;
+STR_DROP_A_TOOL_HERE
+Déposez un outil içi !
+; Drop a tool here!
+;
+STR_NEW_DRIVE_BANKS_LOADED
+Nouveaux groupes de disques chargés.
+; New drive banks loaded.
+;
+STR_DEFAULT_DRIVE_BANKS_RESET
+Groupes de disques par défaut chargés.
+; Default drive banks reset.
+;
+STR_DRIVE_GADGET_DELETED
+Bouton de disque effacé.
+; Drive button deleted.
+;
+STR_SELECT_DRIVE_TO_COPY_TO
+Cliquez sur la position où copier le bouton de disque original.
+; Select the drive position to copy the original drive button to.
+;
+STR_SELECT_DRIVE_TO_SWAP_WITH_FIRST
+Cliquez sur le bouton de disque à échanger avec le premier choisi.
+; Select the drive button to swap with the first button.
+;
+STR_SELECT_DRIVE_BANK_TO_COPY_TO
+Cliquez sur un bouton du groupe destination.
+; Select a drive button in the bank to copy the original bank to.
+;
+STR_SELECT_DRIVE_BANK_TO_SWAP_WITH_FIRST
+Cliquez sur un bouton à échanger avec un bouton du premier groupe.
+; Select a drive button in the bank to swap with the first bank.
+;
+STR_REALLY_DELETE_DRIVE_BANK
+Désirez-vous vraiment supprimer ce groupe ?
+; Do you really want to delete this drive bank?
+;
+STR_PATH
+Chemin
+; _Path
+;
+STR_SYSTEM_DEVICES_LISTED
+Périphériques présents configurés.
+; System devices listed.
+;
+STR_SELECT_DRIVE_BANK_TO_COPY
+Cliquez sur un bouton du groupe à copier.
+; Select a drive button in the bank to copy.
+;
+STR_SELECT_DRIVE_BANK_TO_SWAP
+Cliquez sur un bouton de disque dans le premier groupe à échanger.
+; Select a drive button in the first bank to swap.
+;
+STR_SELECT_DRIVE_BANK_TO_DELETE
+Cliquez sur un bouton de disque dans le groupe à supprimer.
+; Select a drive button in the bank to delete.
+;
+STR_SELECT_DRIVE_BANK_TO_SORT
+Cliquez sur un bouton de disque dans le groupe à trier.
+; Select a drive button in the bank to sort.
+;
+STR_SELECT_DRIVE_GADGET_TO_COPY
+Cliquez sur le bouton de disque à copier.
+; Select a drive button to copy.
+;
+STR_SELECT_DRIVE_GADGET_TO_SWAP
+Cliquez sur le premier bouton de lecteur à échanger.
+; Select the first drive button to swap.
+;
+STR_SELECT_DRIVE_GADGET_TO_DELETE
+Cliquez sur le bouton de disque à supprimer.
+; Select a drive button to delete.
+;
+STR_NEW_FILETYPES_MERGED
+Nouveaux types de fichiers ajoutés aux existants.
+; New filetypes merged with existing ones.
+;
+STR_DEFAULT_FILETYPES_MERGED
+Types de fichiers par défaut ajoutés aux existants.
+; Default filetypes merged with existing ones.
+;
+STR_REALLY_DELETE_THIS_CLASS
+Désirez-vous vraiment supprimer cette classe ?
+; Do you really want to delete this class?
+;
+STR_FILE_CLASS_DELETED
+Classe de fichier effacée.
+; File class deleted.
+;
+STR_SELECT_CLASS_FILE_TO_LOAD
+Sélectionnez la classe de fichier à charger
+; Select the class file to load
+;
+STR_ENTER_NAME_TO_SAVE_CLASSES
+Entrez le nom sous lequel sauver les classes de fichier
+; Enter a name to save the file classes
+;
+STR_SELECT_CLASSES_TO_IMPORT
+Sélectionnez les classes de fichier à importer
+; Select file classes to import
+;
+STR_ERASE_ALL_CLASSES
+Désirez-vous vraiment effacer toutes les classes de fichier ?
+; Do you really wish to erase all file classes?
+;
+STR_EXIT_WITHOUT_SAVING_CLASSES
+Désirez-vous vraiment quitter cette section\n\
+sans sauver les modifications faites aux classes de fichiers ?
+; Do you really wish to exit this section without\nsaving changes made to the file classes?
+;
+STR_REDEFINE_EXISTING_CLASS_ACTION
+Cette classe de fichier a déjà une action associée.\n\
+Désirez-vous continuer ?
+; That file class already has an action defined\nfor it. Do you wish to continue?
+;
+STR_DEFAULT_ACTION_CAN_NOT_BE_MOVED
+L'action par défaut ne peut-être déplacée.
+; The default action can not be moved.
+;
+STR_CLASS_ACTIONS_SWAPPED
+Actions de classes échangées.
+; Class actions swapped.
+;
+STR_SELECT_ACTION_TO_SWAP
+Sélectionnez la première action à échanger.
+; Select the first action to swap.
+;
+STR_SELECT_ACTION_TO_SWAP_WITH_FIRST
+Sélectionnez la seconde action à échanger avec la première.
+; Select the second action to swap with the first.
+;
+STR_SELECT_ACTION_TO_DELETE
+Sélectionnez une action à supprimer.
+; Select an action to delete.
+;
+STR_REALLY_DELETE_THIS_ACTION
+Désirez-vous vraiment supprimer cette action ?
+; Do you really want to delete this action?
+;
+STR_ACTION_DELETED
+Action effacée.
+; Action deleted.
+;
+STR_FILETYPE_CLASS
+Classe de type de fichier
+; Filetype class
+;
+STR_EDIT_CLASS
+Éditer classe
+; Edit class
+;
+STR_FILE_CLASS_EDIT_SCREEN
+Panneau d'édition de classe de fichier
+; File class edit screen
+;
+STR_OPEN_FAILED
+Échec à l'ouverture - Code d'erreur DOS %ld\n\
+Réessayer ?
+; Open failed - DOS error code %ld\nTry again?
+;
+STR_SAVE_FAILED
+Échec durant la sauvegarde - Code d'erreur DOS %ld\n\
+Réessayer ?
+; Save failed - DOS error code %ld\nTry again?
+;
+STR_LIST_OF_FILETYPE_COMMANDS
+Commandes d'identification de fichiers...
+; List of file identification commands...
+;
+STR_POSITION
+Position
+; Position
+;
+STR_OFFSET
+Décalage
+; Offset
+;
+STR_FILE_NOT_FOUND
+Fichier non trouvé !
+; File not found!
+;
+STR_EXAMPLE
+Exemple
+; Example
+;
+STR_DISPLAY_MODE_DESCRIPTION
+Description des modes d'affichage...
+; Display mode description...
+;
+STR_DISPLAY_ITEM
+Section concernée...
+; Display item...
+;
+STR_FONT
+Police...
+; Font...
+;
+STR_FONT_SIZE
+Taille..
+; Size...
+;
+STR_MODIFY_SIZE
+Dimensions...
+; Adjust size...
+;
+STR_USE_MMB
+Utiliser le bouton du milieu de la souris
+; Use middle mouse button
+;
+STR_MINIMUM_SIZE
+Taille minimum
+; Minimum size
+;
+STR_MAXIMUM_SIZE
+Taille maximum
+; Maximum size
+;
+STR_DEFAULT_SIZE
+Taille par défaut
+; Default size
+;
+STR_MAXIMUM_COLORS
+Nbre max. de couleurs
+; Maximum colors
+;
+STR_LOADING_FONT
+Chargement de la police...
+; Loading font...
+;
+STR_FONT_COULD_NOT_BE_LOADED
+La police ne peut pas être chargée !
+; Font could not be loaded!
+;
+STR_ENTER_CONFIGURATION_FILENAME
+Entrez le nom du fichier de configuration
+; Enter configuration filename
+;
+STR_SELECT_CONFIGURATION_TO_LOAD
+Sélectionnez le fichier de configuration à charger
+; Select configuration file to load
+;
+STR_FILE_NOT_VALID_CONFIGURATION
+Ce fichier n'est pas un fichier de configuration correct !\n\
+Réessayez ?
+; File is not a valid configuration file!\nTry again?
+;
+STR_SELECT_MENUS_TO_IMPORT
+Sélectionnez les menus à importer
+; Select menus to import
+;
+STR_SELECT_FILETYPES_TO_IMPORT
+Sélectionnez les types de fichiers à importer
+; Select filetypes to import
+;
+STR_SELECT_HOTKEYS_TO_IMPORT
+Sélectionnez les raccourcis à importer
+; Select hotkeys to import
+;
+STR_SELECT_FUNCTION_TO_PASTE
+Sélectionnez la fonction à coller
+; Select function to paste
+;
+STR_NEW_HOTKEYS_MERGED
+Nouveaux raccourcis ajoutés aux existants.
+; New hotkeys merged with existing ones.
+;
+STR_DEFAULT_HOTKEYS_MERGED
+Raccourcis par défaut mélangés aux existants.
+; Default hotkeys merged with existing ones.
+;
+STR_SELECT_HOTKEY_TO_DELETE
+Sélectionnez le raccourci à supprimer.
+; Select hotkey to delete.
+;
+STR_SELECT_HOTKEY_TO_DUPLICATE
+Sélectionnez le raccourci à cloner.
+; Select hotkey to duplicate.
+;
+STR_REALLY_DELETE_HOTKEY
+Désirez-vous vraiment supprimer ce raccourci ?
+; Do you really want to delete this hotkey?
+;
+STR_HOTKEY_DELETED
+Raccourci effacé.
+; Hotkey deleted.
+;
+STR_HOTKEY_EDIT_SCREEN
+Panneau d'édition des raccourcis
+; Hotkey edit screen
+;
+STR_NEW_BANK
+Nouv. groupe
+; New bank
+;
+STR_INSERT_BANK
+Ins. groupe
+; Insert bank
+;
+STR_NEXT_BANK
+Groupe suiv.
+; Next bank
+;
+STR_LAST_BANK
+Groupe préc.
+; Prev bank
+;
+STR_CLEAR
+Effacer
+; Clear
+;
+STR_CLEAR_LAST
+Effacer dern.
+; Clear last
+;
+STR_MENU_DEFAULT
+Défaut
+; Default
+;
+STR_MENU_OPEN
+Ouvrir...
+; Open...
+;
+STR_MENU_SAVE
+Sauver
+; Save
+;
+STR_MENU_SAVE_AS
+Sauver sous...
+; Save As...
+;
+STR_MENU_CUT
+Couper
+; Cut
+;
+STR_MENU_COPY
+Copier
+; Copy
+;
+STR_MENU_PASTE
+Coller
+; Paste...
+;
+STR_MENU_ERASE
+Effacer
+; Erase
+;
+STR_MENU_NEW
+Nouveau...
+; New...
+;
+STR_MENU_EDIT
+Éditer...
+; Edit...
+;
+STR_MENU_DELETE
+Supprimer...
+; Delete...
+;
+STR_GADGETROWS_NONE
+   Pas de boutons
+; No buttons
+;
+STR_GADGETROWS_ONE
+   Une ligne
+; One row
+;
+STR_GADGETROWS_TWO
+   Deux lignes
+; Two rows
+;
+STR_GADGETROWS_THREE
+   Trois lignes
+; Three rows
+;
+STR_GADGETROWS_SIX
+   Six lignes
+; Six rows
+;
+STR_MENUNAME_CONFIGURE
+Configurer
+; Configure
+;
+STR_MENUNAME_GADGETROWS
+Lignes de boutons
+; Button rows
+;
+STR_MENUNAME_CLASSES
+Classes
+; Classes
+;
+STR_FILECLASS_DEFINE
+Définir une action pour une classe....
+; Define an action for class...
+;
+STR_FILECLASS_EDIT
+Sélectionnez une classe à éditer...
+; Select class to edit...
+;
+STR_FILECLASS_DELETE
+Sélectionnez une classe à supprimer...
+; Select class to delete...
+;
+STR_FONTPLACE_CLOCK
+Horloge/Mémoire
+; Clock/Memory
+;
+STR_FONTPLACE_GADGETS
+Boutons utilisateur
+; Custom buttons
+;
+STR_FONTPLACE_MENUS
+Menus utilisateur
+; Custom menus
+;
+STR_FONTPLACE_DISKNAMES
+Noms de disques
+; Disk names
+;
+STR_FONTPLACE_WINDOW
+Fenêtre répertoires
+; Directory window
+;
+STR_FONTPLACE_GENERAL
+Général (8 points)
+; General (8 point)
+;
+STR_FONTPLACE_ICONIFY
+Icônifié en boutons
+; Iconify to buttons
+;
+STR_FONTPLACE_PATHS
+Noms de chemins
+; Path names
+;
+STR_FONTPLACE_REQUESTERS
+Requêtes
+; Requesters
+;
+STR_FONTPLACE_STATUS
+Barre de statut
+; Status bar
+;
+STR_FONTPLACE_TEXTVIEWER
+Visualiseur de textes
+; Text viewer
+;
+STR_PALETTE_PRESETS
+Prédéfinis...
+; Presets...
+;
+STR_ICONLIST_TITLE
+Icône ajoutée...
+; AddIcon's icons...
+;
+STR_FORMAT_NAME
+Nom du fichier
+; File name
+;
+STR_FORMAT_SIZE
+Taille du fichier
+; File size
+;
+STR_FORMAT_BITS
+Attributs
+; Protection bits
+;
+STR_FORMAT_DATE
+Date de création
+; Creation date
+;
+STR_FORMAT_COMMENT
+Commentaire
+; File comment
+;
+STR_FORMAT_TYPE
+Type du fichier
+; File type
+;
+STR_ICONS_DRAWER
+   Icône de répertoire
+;    Drawer icon
+;
+STR_ICONS_TOOL
+   Icône par défaut des outils
+;    Default Tool icon
+;
+STR_ICONS_PROJECT
+   Icône par défaut des projets
+;    Default Project icon
+;
+STR_MAINMENU_GADGETS
+Boutons
+; Buttons
+;
+STR_MAINMENU_DRIVES
+Disques
+; Drives
+;
+STR_MAINMENU_FILETYPES
+Types fichier
+; Filetypes
+;
+STR_MAINMENU_HOTKEYS
+Raccourcis
+; Hotkeys
+;
+STR_MAINMENU_MENUS
+Menus
+; Menus
+;
+STR_MAINMENU_OPERATION
+Opérations
+; Operation
+;
+STR_MAINMENU_SCREEN
+Écran
+; Screen
+;
+STR_MAINMENU_SYSTEM
+Système
+; System
+;
+STR_ALL
+Tout
+; All
+;
+STR_OPERATION_DATEFORMAT
+Format dates
+; Date format
+;
+STR_OPERATION_DELETE
+Supprimer
+; Delete
+;
+STR_OPERATION_ERRORCHECK
+Vérif. erreur
+; Error check
+;
+STR_OPERATION_GENERAL
+Général
+; General
+;
+STR_OPERATION_ICONS
+Icônes
+; Icons
+;
+STR_OPERATION_LISTFORMAT
+Format listes
+; List format
+;
+STR_OPERATION_UPDATE
+Mise-à-jour
+; Update
+;
+STR_SYSTEM_AMIGADOS
+AmigaDOS
+; AmigaDOS
+;
+STR_SYSTEM_CLOCKS
+Horloges
+; Clocks
+;
+STR_SYSTEM_DIRECTORIES
+Répertoires
+; Directories
+;
+STR_SYSTEM_ICONS
+Icônes
+; Icons
+;
+STR_SYSTEM_MODULES
+Modules
+; Modules
+;
+STR_SYSTEM_SHOWPATTERN
+Pré-sélection
+; Show pattern
+;
+STR_SYSTEM_STARTUP
+Démarrage
+; Startup
+;
+STR_SYSTEM_VIEWPLAY
+Voir & jouer
+; View & Play
+;
+STR_GADGET_COPYBANK
+Cop. groupe
+; Copy bank
+;
+STR_GADGET_SWAPBANK
+Éch. groupe
+; Swap bank
+;
+STR_GADGET_DELETEBANK
+Eff. groupe
+; Delete bank
+;
+STR_GADGET_COPYGADGET
+Cop. bouton
+; Copy button
+;
+STR_GADGET_SWAPGADGET
+Éch. bouton
+; Swap button
+;
+STR_GADGET_DELETEGADGET
+Eff. bouton
+; Del. button
+;
+STR_FLAG_AUTOICONIFY
+Auto icônifier
+; Auto iconify
+;
+STR_FLAG_CDDESTINATION
+CD destination
+; CD destination
+;
+STR_FLAG_CDSOURCE
+CD source
+; CD source
+;
+STR_FLAG_DOPUSTOFRONT
+DirOpus au premier plan
+; Directory Opus to front
+;
+STR_FLAG_DOALLFILES
+Appliquer à tous les fich
+; Do all files
+;
+STR_FLAG_INCLUDEDOPUS
+Inclure DOpus-Startup
+; Include DOpus-Startup
+;
+STR_FLAG_INCLUDESHELL
+Inclure Shell-Startup
+; Include Shell-Startup
+;
+STR_FLAG_NOQUOTE
+Pas de guillemets
+; No filename quote
+;
+STR_FLAG_OUTPUTFILE
+Sortie vers un fichier
+; Output to file
+;
+STR_FLAG_OUTPUTWINDOW
+Sortie vers une fenêtre
+; Output window
+;
+STR_FLAG_RECURSIVE
+Répertoires récursifs
+; Recursive directories
+;
+STR_FLAG_RELOAD
+Recharger chaque fichier
+; Reload each file
+;
+STR_FLAG_RESCANDEST
+Relire la destination
+; Rescan destination
+;
+STR_FLAG_RESCANSOURCE
+Relire la source
+; Rescan source
+;
+STR_FLAG_RUNASYNC
+Ne pas attendre
+; Run asynchronously
+;
+STR_FLAG_WORKBENCHTOFRONT
+Workbench au premier plan
+; Workbench to front
+;
+STR_EDIT_NAME
+_Nom
+; _Name
+;
+STR_EDIT_SAMPLE
+Changer
+; Sample
+;
+STR_EDIT_NEWENTRY
+Nouv. entrée
+; New entry
+;
+STR_EDIT_DUPLICATE
+Dupliquer
+; Duplicate
+;
+STR_EDIT_SWAP
+Échanger
+; Swap
+;
+STR_EDIT_STACKSIZE
+_Taille de la pile
+; _Stack size
+;
+STR_EDIT_PRIORITY
+_Priorité
+; _Priority
+;
+STR_EDIT_CLOSEDELAY
+_Délai fermeture
+; _Close delay
+;
+STR_EDIT_ACTION
+_Description   
+; _Event description
+;
+STR_EDITCLASS_FILECLASS
+_Classe   
+; _File class
+;
+STR_EDITCLASS_CLASSID
+_ID classe
+; Class _ID
+;
+STR_EDITCLASS_FILEVIEWER
+_Visualiser 
+; File _viewer
+;
+STR_MENU_COPYMENU
+Copier menu
+; Copy menu
+;
+STR_MENU_SWAPMENU
+Éch. menu
+; Swap menu
+;
+STR_MENU_DELETEMENU
+Eff. menu
+; Delete menu
+;
+STR_MENU_SORTMENU
+Trier menu
+; Sort menu
+;
+STR_MENU_INSERTITEM
+Insérer élém
+; Insert item
+;
+STR_MENU_COPYITEM
+Copier élém.
+; Copy item
+;
+STR_MENU_SWAPITEM
+Éch. élément
+; Swap item
+;
+STR_MENU_DELETEITEM
+Eff. élément
+; Delete item
+;
+STR_DRIVES_GETDRIVES
+Liste lect.
+; Get drives
+;
+STR_DRIVES_SORTBANK
+Trier groupe
+; Sort bank
+;
+STR_DRIVES_COPYDRIVE
+Cop. bouton
+; Copy drive
+;
+STR_DRIVES_SWAPDRIVE
+Éch. bouton
+; Swap drive
+;
+STR_DRIVES_DELETEDRIVE
+Eff. bouton
+; Delete drive
+;
+STR_HOTKEYS_NEWHOTKEY
+Nouveau
+; New hotkey
+;
+STR_SCREEN_COLORS
+Couleurs
+; Colors
+;
+STR_SCREEN_FONTS
+Polices
+; Fonts
+;
+STR_SCREEN_PALETTE
+Palette
+; Palette
+;
+STR_SCREEN_SCREENMODE
+Mode d'écran
+; Screen mode
+;
+STR_PALETTE_RED
+_Rouge
+; _Red
+;
+STR_PALETTE_GREEN
+_Vert
+; _Green
+;
+STR_PALETTE_BLUE
+_Bleu
+; _Blue
+;
+STR_COLOR_STATUS
+Barre de statut
+; Status bar
+;
+STR_COLOR_SELDISK
+Nom de disque sélectionné
+; Selected disk name
+;
+STR_COLOR_UNSELDISK
+Nom de disque désélectionné
+; Unselected disk name
+;
+STR_COLOR_SELDIR
+Répertoire sélectionné
+; Selected directory
+;
+STR_COLOR_UNSELDIR
+Répertoire désélectionné
+; Unselected directory
+;
+STR_COLOR_SELFILE
+Fichier sélectionné
+; Selected file
+;
+STR_COLOR_UNSELFILE
+Fichier désélectionné
+; Unselected file
+;
+STR_COLOR_SLIDERS
+Ascenseurs
+; Sliders
+;
+STR_COLOR_ARROWS
+Flêches
+; Arrows
+;
+STR_COLOR_TINY
+Petits boutons
+; Tiny buttons
+;
+STR_COLOR_CLOCK
+Barre Horloge/mémoire
+; Clock/memory bar
+;
+STR_COLOR_REQUESTER
+Saisie de textes
+; Requester text
+;
+STR_COLOR_BOXES
+Boîtes 3D
+; 3D boxes
+;
+STR_COLOR_PATHNAME
+Chemin de fichier
+; Path name
+;
+STR_COLOR_SELPATHNAME
+Chemin sélectionné
+; Selected path name
+;
+STR_SCREENMODE_WIDTH
+_Largeur
+; _Width
+;
+STR_SCREENMODE_HEIGHT
+_Hauteur
+; _Height
+;
+STR_SCREENMODE_COLORS
+_Couleurs
+; _Colors
+;
+STR_SCREENMODE_DEFAULT
+Utiliser défaut
+; Use default
+;
+STR_SCREENMODE_HALFHEIGHT
+Écran demi-hauteur
+; Half-height screen
+;
+STR_LISTFORMAT_TITLE
+Format de la liste dans la
+; Format of the list in the
+;
+STR_LISTFORMAT_RESET
+Par défaut
+; Reset
+;
+STR_LISTFORMAT_NAME
+Nom du fichier
+; 
+;
+STR_LISTFORMAT_COMMENT
+Commentaire
+; 
+;
+STR_LISTFORMAT_REVERSE
+Tri inverse
+; Reverse sorting
+;
+STR_ARROWS_INSIDE
+Flêches à l'intérieur
+; Arrows on the inside
+;
+STR_ARROWS_OUTSIDE
+Flêches à l'extérieur
+; Arrows on the outside
+;
+STR_ARROWS_EACH
+Flêches à chaque extrémité du bouton
+; One arrow at each end of the button
+;
+STR_ARROWTYPE_UPDOWN
+Défiler haut/bas
+; Scroll up/down
+;
+STR_ARROWTYPE_LEFTRIGHT
+Défiler gauche/droite
+; Scroll left/right
+;
+STR_ARROWTYPE_PREVNEXT
+Tampon précédent/suivant
+; Buffer previous/next
+;
+STR_NEW
+Nouveau
+; New
+;
+STR_MISC_FLAGS
+Options diverses...
+; Misc. flags...
+;
+STR_OP_COPY_WHENCOPYING
+Durant la copie de fichiers et répertoires...
+; When copying files and directories...
+;
+STR_OP_COPY_CHECKDEST
+Vérifier la place disponible avant de commencer
+; Check destination's free space before starting
+;
+STR_OP_COPY_SETARCHIVE
+Mettre l'attribut d'archive en fin de copie
+; Set archive bit of source after finishing
+;
+STR_OP_COPY_ALSOCOPY
+Copier aussi de la source...
+; Also copy source's...
+;
+STR_OP_COPY_DATESTAMP
+Date
+; datestamp
+;
+STR_OP_COPY_BITS
+Attributs
+; protection bits
+;
+STR_OP_COPY_COMMENT
+Commentaire
+; comment
+;
+STR_OP_COPY_IFFILEEXISTS
+Que faire quand un fichier existe déjà...
+; What to do when a file already exists...
+;
+STR_OP_COPY_ALWAYSREPLACE
+Toujours remplacer le fichier
+; Always replace files
+;
+STR_OP_COPY_NEVERREPLACE
+Ne jamais remplacer le fichier
+; Never replace files
+;
+STR_OP_COPY_ONLYOLDER
+Remplacer seulement les fichiers plus anciens
+; Replace only older files
+;
+STR_OP_COPY_ASKBEFORE
+Demander avant de remplacer
+; Ask before replacing
+;
+STR_OP_DATE_DATEFORMAT
+Format de la date...
+; Date format...
+;
+STR_OP_DATE_DDMMMYY
+JJ-MMM-AA   (25-Déc-99)
+; DD-MMM-YY   (22-Sep-92)
+;
+STR_OP_DATE_YYMMDD
+AA-MM-JJ    (99-12-25)
+; YY-MM-DD    (92-09-22)
+;
+STR_OP_DATE_MMDDYY
+MM-JJ-AA    (12-25-99)
+; MM-DD-YY    (09-22-92)
+;
+STR_OP_DATE_DDMMYY
+JJ-MM-AA    (25-12-99)
+; DD-MM-YY    (22-09-92)
+;
+STR_OP_DATE_NAMESUB
+Substitution des noms (Demain, Hier, etc)
+; Name substitution (Today, Tomorrow, etc)
+;
+STR_OP_DATE_12HOUR
+Horloge sur 12 heures
+; 12 hour clock
+;
+STR_OP_DEL_ASKBEFORE
+Demander avant de...
+; Ask before...
+;
+STR_OP_DEL_COMMENCING
+Commencer à supprimer
+; Commencing delete
+;
+STR_OP_DEL_DELETEFILES
+Supprimer des fichiers
+; Deleting files
+;
+STR_OP_DEL_DELETEDIRS
+Supprimer des répertoires non-vides
+; Deleting non-empty directories
+;
+STR_OP_DEL_IGNOREPROT
+Ignorer l'attribut de non-suppression
+; Ignore the delete protection bit
+;
+STR_OP_ERROR_ENABLE
+Activer...
+; Enable...
+;
+STR_OP_ERROR_DOSREQ
+Requêtes DOS
+; DOS requesters
+;
+STR_OP_ERROR_OPUSREQ
+Requêtes d'erreurs Opus
+; Opus error requesters
+;
+STR_OP_GENERAL_DRAG
+Déplacement par Clic-D-Clic
+; Click-M-Click drag
+;
+STR_OP_GENERAL_DISPLAYINFO
+Afficher info
+; Display info
+;
+STR_OP_GENERAL_DOUBLECLICK
+Double-clic sur fichier
+; File double-click
+;
+STR_OP_GENERAL_SLIDERACTIVE
+Ascenseur active la fenêtre
+; Window slider activate
+;
+STR_OP_ICON_CREATEWITHDIR
+Créer les répertoires avec une icône
+; Create icon with directories
+;
+STR_OP_ICON_DOUNTOICONS
+Appliquer également les actions aux icônes
+; Perform all actions on icons as well
+;
+STR_OP_ICON_SELECTAUTO
+Sélectionner automatiquement les icônes
+; Select icons automatically
+;
+STR_OP_UPDATE_WHENPROCESSING
+Durant le traitement des fichiers...
+; When processing files...
+;
+STR_OP_UPDATE_PROGRESSIND
+Barre de progression pour l'action en cours
+; Operation progress indicator
+;
+STR_OP_UPDATE_LEFTJUSTIFY
+Aligner à gauche dans la barre de statut
+; Left-justify filename in status bar
+;
+STR_OP_UPDATE_SCROLLTOFOLLOW
+Faire défiler pour suivre les opérations
+; Scroll directory window to follow operations
+;
+STR_OP_UPDATE_UPDATEFREE
+Mise-à-jour de l'espace disque disponible
+; Update free disk space
+;
+STR_OP_UPDATE_STARTNOTIFY
+Rafraîchissement StartNotify() de répertoire
+; Directory refresh using StartNotify()
+;
+STR_OP_UPDATE_REDRAWMORE
+Redessiner plus d'un quart de page
+; Redraw more than a quarter of a page
+;
+STR_OP_UPDATE_QUIETGETDIR
+Mise à jour automatique pendant la recherche
+; Update listview slider while scanning
+;
+STR_SYS_AMIGADOS_TITLE
+Applications AmigaDOS en cours...
+; Running AmigaDOS applications...
+;
+STR_SYS_AMIGADOS_SHELL
+Shell
+; Shell
+;
+STR_SYS_AMIGADOS_CONSOLE
+Console
+; Console
+;
+STR_SYS_AMIGADOS_STARTUP
+Script démarr.
+; Startup script
+;
+STR_SYS_AMIGADOS_PRIORITY
+Priorité
+; Priority
+;
+STR_SYS_CLOCK_TITLE
+Barre Horloge/mémoire
+; Clock/memory bar...
+;
+STR_SYS_CLOCK_MEMORY
+Jauge mémoire
+; Memory monitor
+;
+STR_SYS_CLOCK_CPUMONITOR
+Jauge proc.
+; CPU monitor
+;
+STR_SYS_CLOCK_DATE
+Date
+; Date
+;
+STR_SYS_CLOCK_TIME
+Heure
+; Time
+;
+STR_SYS_CLOCK_WHENICONIFIED
+Lorsque icônifié...
+; When iconified...
+;
+STR_SYS_CLOCK_WINDOW
+Fenêtre
+; Window
+;
+STR_SYS_CLOCK_NOWINDOW
+Pas de fenêtre
+; No window
+;
+STR_SYS_CLOCK_APPICON
+Une icône d'application
+; An AppIcon
+;
+STR_SYS_CLOCK_SHOWFREEAS
+Affichage espace libre...
+; Show free space as...
+;
+STR_SYS_CLOCK_BYTES
+Octets libres
+; Bytes free
+;
+STR_SYS_CLOCK_KILOBYTES
+Kilo/Mégaoctets libres
+; Kilo/Megabytes free
+;
+STR_SYS_CLOCK_TEXTFORMAT
+Format du texte...
+; Text format...
+;
+STR_SYS_CLOCK_CHIPANDFAST
+CHIP: et FAST:
+; CHIP: and FAST:
+;
+STR_SYS_CLOCK_CANDF
+C: et F:
+; C: and F:
+;
+STR_SYS_DIR_CACHES
+Caches de répertoires...
+; Directory caches...
+;
+STR_SYS_DIR_NUMBUFFERS
+Tampons par fenêtre
+; Buffers per window
+;
+STR_SYS_DIR_ALWAYSEMPTY
+Toujours déplacer vers un tampon vide
+; Always move to an empty buffer
+;
+STR_SYS_DIR_REREADINCOMPLETE
+Re-lire les tampons modifiés
+; Re-read changed buffers
+;
+STR_SYS_DIR_SEARCHBUFFERS
+Recherche de tampons quand..
+; Search buffers on...
+;
+STR_SYS_DIR_SEARCHPARENT
+Action Parent/Racine
+; Parent/Root operation
+;
+STR_SYS_DIR_DIRREAD
+Double-Clic/Clic-D-Clic -> lecture répertoire
+; Double-click/Click-m-click directory read
+;
+STR_SYS_DIR_AUTODISKCHANGE
+Change disque auto
+; Auto diskchange
+;
+STR_SYS_DIR_AUTODISKLOAD
+Charge disque auto
+; Auto disk load
+;
+STR_SYS_DIR_EXPANDPATHS
+Chemins complets
+; Expand pathnames
+;
+STR_SYS_DIR_USEEXALL
+Utiliser ExAll()
+; Use ExAll()
+;
+STR_FILEVIEW_HEX
+Hexa
+; Hex
+;
+STR_SYS_DIR_BLOCKSFREE
+Blocs libres
+; Blocks free
+;
+STR_SYS_DIR_PERCENTAGE
+Pourcentage d'espace libre
+; Percentage of space free
+;
+STR_PALETTE_RESET
+Revenir aux couleurs définies
+; Reset
+;
+STR_PALETTE_DOPUS_DEFAULT
+Couleurs par défaut de DOpus
+; Directory Opus default
+;
+STR_PALETTE_WB_DEFAULT
+Couleurs par défaut du Workbench
+; Workbench default
+;
+STR_PALETTE_WB_CURRENT
+Couleurs actuelles du Workbench
+; Workbench current
+;
+STR_OKAY_TO_QUIT
+Ok
+; Okay
+;
+STR_SCREEN_GENERAL
+Général
+; General
+;
+STR_FTYPE_ACTION
+Action
+; Action
+;
+STR_FTYPE_COMMAND
+Commande
+; Command
+;
+STR_FILEVIEW_DEC
+Décimal
+; Decimal
+;
+STR_EDIT_MENU
+Éditer
+; Edit
+;
+STR_SYS_SHOWPATTERN_TITLE
+Filtre d'affichage des listes de répertoires
+; Directory list pattern...
+;
+STR_SYS_SHOWPATTERN_HIDDENBIT
+Cacher les fichiers avec attribut « caché »
+; Hide files with hidden bit set
+;
+STR_SYS_SHOWPATTERN_SHOW
+Afficher
+; Show
+;
+STR_SYS_SHOWPATTERN_HIDE
+Cacher
+; Hide
+;
+STR_SYS_STARTUP_TITLE
+Répertoires à lire au démarrage...
+; Directories to read on startup...
+;
+STR_SYS_STARTUP_LEFT
+Gauche
+; Left
+;
+STR_SYS_STARTUP_RIGHT
+Droite
+; Right
+;
+STR_SYS_STARTUP_AREXX
+Scripts ARexx à exécuter lorsque...
+; ARexx scripts to execute on...
+;
+STR_SYS_STARTUP_STARTUP
+Démarrage
+; Startup
+;
+STR_SYS_STARTUP_UNICONIFY
+Désicônifie
+; Uniconify
+;
+STR_SYS_VIEWPLAY_TITLE
+Visualiseur d'images/animations (IFF ILBM/ANIM)
+; Picture/animation viewer (IFF ILBM/ANIM)...
+;
+STR_SYS_VIEWPLAY_BLACK
+Fond noir entre les images
+; Black background between pictures
+;
+STR_SYS_VIEWPLAY_PAUSED
+Pause au début de l'animation
+; Start animation paused
+;
+STR_SYS_VIEWPLAY_8BITCOL
+8 bits par couleur de canon
+; 8-bits per gun color
+;
+STR_SYS_VIEWPLAY_SHOWDELAY
+Apparition
+; Show delay
+;
+STR_SYS_VIEWPLAY_FADEDELAY
+Disparition
+; Fade delay
+;
+STR_SYS_VIEWPLAY_SOUNDPLAYER
+Écoute de sons (IFF 8SVX)
+; Sound player (IFF 8SVX)...
+;
+STR_SYS_VIEWPLAY_FILTER
+Filtre audio désactivé pour l'écoute
+; Turn audio filter off for play
+;
+STR_SYS_VIEWPLAY_LOOP
+Boucle si double-clic
+; Loop on double-click
+;
+STR_SYS_VIEWPLAY_TEXTVIEW
+Visualiseur de texte...
+; Text viewer...
+;
+STR_SYS_VIEWPLAY_BORDERS
+Bordures visualiseur
+; Text viewer borders
+;
+STR_SYS_VIEWPLAY_TABSIZE
+Tabulations
+; Tab size
+;
+;
+STR_FUNCTIONLIST_AGENTEIA
+AgenteIA      -       Ouvrir bus AgenteIA
+;
+STR_FUNCTIONLIST_VAMPIRE
+Vampire       -     Ouvrir Vampire Center
+;
+STR_MODULE_AGENTE
+AgenteIA (bus)
+;
+STR_MODULE_VAMPIRE
+Vampire Center
+;
+STR_OP_DATE_NOSECS
+Pas de secondes dans les listes
+;
+STR_OP_DATE_NOTIME
+Pas d'heure (date seule)
+;
+STR_OP_GENERAL_INFOBALLOON
+Bulle d'info sur les fichiers
+;
+STR_OP_GENERAL_ARCLIST
+Double-clic archive : lister
+;
+STR_SCREEN_GENERAL_TINYGADS
+Petits boutons en bas à droite
+;
+STR_SCREEN_GENERAL_GADGETSLIDERS
+Ascenseurs des groupes de boutons
+;
+STR_SCREEN_GENERAL_INDICATERMB
+Indiquer les fonctions bouton droit
+;
+STR_SCREEN_GENERAL_NEWLOOKSLIDERS
+Ascenseurs nouveau style
+;
+STR_EDITLIST_TITLE1
+Options...
+;
+STR_EDITLIST_TITLE2
+Événements...
+;
+STR_FILETYPEACTIONLIST_TITLE
+Actions des types de fichiers...
+;
+STR_HOTKEYSLIST_TITLE
+Raccourcis globaux définis...
+;
+STR_SCREENMODELIST_TITLE
+Mode d'affichage...
+;
+STR_LEFT_WINDOW
+Fenêtre gauche
+;
+STR_RIGHT_WINDOW
+Fenêtre droite
+;
+STR_SEP_MIX_FILES
+Fichiers/répertoires mêlés
+;
+STR_SEP_DIRS_FIRST
+Répertoires d'abord
+;
+STR_SEP_FILES_FIRST
+Fichiers d'abord
+;
+STR_FUNCTIONLIST_ABOUT
+About         -    Infos sur le programme
+;
+STR_FUNCTIONLIST_ADDICON
+AddIcon       -        Ajouter des icônes
+;
+STR_FUNCTIONLIST_ALARM
+Alarm         -         Sonner une alarme
+;
+STR_FUNCTIONLIST_ALL
+All           -         Tout sélectionner
+;
+STR_FUNCTIONLIST_ANSIREAD
+AnsiRead      -    Visualiseur texte ANSI
+;
+STR_FUNCTIONLIST_AREXX
+ARexx         - Lancer une commande ARexx
+;
+STR_FUNCTIONLIST_ASSIGN
+Assign        -      Assigner des périph.
+;
+STR_FUNCTIONLIST_BEEP
+Beep          -            Émettre un bip
+;
+STR_FUNCTIONLIST_BUFFERLIST
+BufferList    -     Liste des répertoires
+;
+STR_FUNCTIONLIST_BUTTONICONIFY
+ButtonIconify -        Iconifier en barre
+;
+STR_FUNCTIONLIST_CD
+CD            -     Changer de répertoire
+;
+STR_FUNCTIONLIST_CHECKFIT
+CheckFit      -      Vérifier si ça tient
+;
+STR_FUNCTIONLIST_CLEARBUFFERS
+ClearBuffers  -         Vider les tampons
+;
+STR_FUNCTIONLIST_CLEARSIZES
+ClearSizes    -       Effacer les tailles
+;
+STR_FUNCTIONLIST_CLEARWIN
+ClearWin      -          Vider la fenêtre
+;
+STR_FUNCTIONLIST_CLONE
+Clone         -       Cloner la sélection
+;
+STR_FUNCTIONLIST_COMMENT
+Comment       -     Commenter les entrées
+;
+STR_FUNCTIONLIST_CONFIGURE
+Configure     -         Éditeur de config
+;
+STR_FUNCTIONLIST_CONTST
+ContST        -       Reprendre module ST
+;
+STR_FUNCTIONLIST_COPY
+Copy          -       Copier la sélection
+;
+STR_FUNCTIONLIST_COPYAS
+CopyAs        -        Copier et renommer
+;
+STR_FUNCTIONLIST_COPYWINDOW
+CopyWindow    -        Copier une fenêtre
+;
+STR_FUNCTIONLIST_DATESTAMP
+DateStamp     -        Modifier les dates
+;
+STR_FUNCTIONLIST_DEFAULTS
+Defaults      -         Config par défaut
+;
+STR_FUNCTIONLIST_DELETE
+Delete        -    Supprimer la sélection
+;
+STR_FUNCTIONLIST_DIRTREE
+DirTree       -              Arborescence
+;
+STR_FUNCTIONLIST_DISKCOPY
+Diskcopy      -     Copier des disquettes
+;
+STR_FUNCTIONLIST_DISKCOPYBG
+DiskcopyBG    -      Copie disque en fond
+;
+STR_FUNCTIONLIST_DISKINFO
+DiskInfo      -       Infos sur un disque
+;
+STR_FUNCTIONLIST_DISPLAYDIR
+DisplayDir    -     Réafficher le répert.
+;
+STR_FUNCTIONLIST_DOPUSTOBACK
+DopusToBack   -     Écran en arrière-plan
+;
+STR_FUNCTIONLIST_DOPUSTOFRONT
+DopusToFront  -     Écran au premier plan
+;
+STR_FUNCTIONLIST_ENCRYPT
+Encrypt       -      Crypter des fichiers
+;
+STR_FUNCTIONLIST_ENDFUNCTION
+FinishSection -       Finir les commandes
+;
+STR_FUNCTIONLIST_ERRORHELP
+ErrorHelp     -          Aide erreurs DOS
+;
+STR_FUNCTIONLIST_EXECUTE
+Execute       -        Exécuter un script
+;
+STR_FUNCTIONLIST_FORMAT
+Format        -       Formater disquettes
+;
+STR_FUNCTIONLIST_FORMATBG
+FormatBG      -          Formater en fond
+;
+STR_FUNCTIONLIST_GETDEVICES
+GetDevices    -         Liste des périph.
+;
+STR_FUNCTIONLIST_GETSIZES
+GetSizes      -      Calculer les tailles
+;
+STR_FUNCTIONLIST_HELP
+Help          -         Mode aide oui/non
+;
+STR_FUNCTIONLIST_HEXREAD
+HexRead       -          Visualiseur hexa
+;
+STR_FUNCTIONLIST_HUNT
+Hunt          -     Chercher des fichiers
+;
+STR_FUNCTIONLIST_ICONIFY
+Iconify       -    Iconifier le programme
+;
+STR_FUNCTIONLIST_ICONINFO
+IconInfo      -      Infos sur les icônes
+;
+STR_FUNCTIONLIST_INSTALL
+Install       -           Rendre bootable
+;
+STR_FUNCTIONLIST_INSTALLBG
+InstallBG     -         Installer en fond
+;
+STR_FUNCTIONLIST_LASTSAVED
+LastSaved     -    Dernière config sauvée
+;
+STR_FUNCTIONLIST_LOADCONFIG
+LoadConfig    -        Charger une config
+;
+STR_FUNCTIONLIST_LOADSTRINGS
+LoadStrings   -        Charger des textes
+;
+STR_FUNCTIONLIST_LOOPPLAY
+LoopPlay      -           Jouer en boucle
+;
+STR_FUNCTIONLIST_MAKEDIR
+Makedir       -       Créer un répertoire
+;
+STR_FUNCTIONLIST_MODIFY
+Modify        -        Modifier la config
+;
+STR_FUNCTIONLIST_MOVE
+Move          -     Déplacer la sélection
+;
+STR_FUNCTIONLIST_MOVEAS
+MoveAs        -      Déplacer et renommer
+;
+STR_FUNCTIONLIST_NEWCLI
+NewCLI        -      Nouvelle fenêtre CLI
+;
+STR_FUNCTIONLIST_NONE
+None          -       Tout désélectionner
+;
+STR_FUNCTIONLIST_OTHERWINDOW
+OtherWindow   -     Activer autre fenêtre
+;
+STR_FUNCTIONLIST_PARENT
+Parent        -         Répertoire parent
+;
+STR_FUNCTIONLIST_PLAY
+Play          -            Jouer les sons
+;
+STR_FUNCTIONLIST_PLAYST
+PlayST        -          Jouer modules ST
+;
+STR_FUNCTIONLIST_PRINT
+Print         -     Imprimer des fichiers
+;
+STR_FUNCTIONLIST_PRINTDIR
+PrintDir      -       Imprimer le répert.
+;
+STR_FUNCTIONLIST_PROTECT
+Protect       -    Modifier les attributs
+;
+STR_FUNCTIONLIST_QUIT
+Quit          -    Quitter Directory Opus
+;
+STR_FUNCTIONLIST_READ
+Read          -      Visualiseur de texte
+;
+STR_FUNCTIONLIST_REDRAW
+Redraw        -        Redessiner l'écran
+;
+STR_FUNCTIONLIST_RELABEL
+Relabel       -        Renommer un disque
+;
+STR_FUNCTIONLIST_REMEMBER
+Remember      -       Mémoriser la config
+;
+STR_FUNCTIONLIST_RENAME
+Rename        -     Renommer la sélection
+;
+STR_FUNCTIONLIST_RESCAN
+Rescan        -      Relire le répertoire
+;
+STR_FUNCTIONLIST_RESELECT
+Reselect      -            Resélectionner
+;
+STR_FUNCTIONLIST_RESTORE
+Restore       -        Rétablir la config
+;
+STR_FUNCTIONLIST_ROOT
+Root          -         Répertoire racine
+;
+STR_FUNCTIONLIST_RUN
+Run           -       Lancer un programme
+;
+STR_FUNCTIONLIST_SAVECONFIG
+SaveConfig    -          Sauver la config
+;
+STR_FUNCTIONLIST_SCANDIR
+ScanDir       -        Lire un répertoire
+;
+STR_FUNCTIONLIST_SEARCH
+Search        -         Chercher un texte
+;
+STR_FUNCTIONLIST_SELECT
+Select        -       Sélection par motif
+;
+STR_FUNCTIONLIST_SHOW
+Show          -       Afficher des images
+;
+STR_FUNCTIONLIST_SMARTREAD
+SmartRead     -          Visualiseur auto
+;
+STR_FUNCTIONLIST_STOPST
+StopST        -         Arrêter module ST
+;
+STR_FUNCTIONLIST_SWAPWINDOW
+SwapWindow    -     Échanger les fenêtres
+;
+STR_FUNCTIONLIST_TOGGLE
+Toggle        -     Inverser la sélection
+;
+STR_FUNCTIONLIST_UNICONIFY
+UnIconify     -              Désiconifier
+;
+STR_FUNCTIONLIST_USER_FTYPE1
+User1         -            Action perso 1
+;
+STR_FUNCTIONLIST_USER_FTYPE2
+User2         -            Action perso 2
+;
+STR_FUNCTIONLIST_USER_FTYPE3
+User3         -            Action perso 3
+;
+STR_FUNCTIONLIST_USER_FTYPE4
+User4         -            Action perso 4
+;
+STR_FUNCTIONLIST_VERIFY
+Verify        -        Fonction de vérif.
+;
+STR_FUNCTIONLIST_VERSION
+Version       -        Numéros de version
+;
+STR_COMMANDSEQ_DESTINATION
+{d}  -            Nom du répertoire dest.
+;
+STR_COMMANDSEQ_FIRSTFILE
+{f}  -           1re entrée (avec chemin)
+;
+STR_COMMANDSEQ_ALLFILES
+{F}  -              Toutes (avec chemins)
+;
+STR_COMMANDSEQ_FIRSTFILEUNSEL
+{fu} -          1re (chemin ; garde sél.)
+;
+STR_COMMANDSEQ_ALLFILESUNSEL
+{Fu} -            Toutes (chemin ; garde)
+;
+STR_COMMANDSEQ_FIRSTFILENOPATH
+{o}  -              1re entrée (nom seul)
+;
+STR_COMMANDSEQ_ALLFILESNOPATH
+{O}  -                Toutes (noms seuls)
+;
+STR_COMMANDSEQ_FIRSTFILENOPATHUNSEL
+{ou} -             1re (nom ; garde sél.)
+;
+STR_COMMANDSEQ_ALLFILESNOPATHUNSEL
+{Ou} -               Toutes (nom ; garde)
+;
+STR_COMMANDSEQ_PORTNAME
+{Q}  -                Demander une valeur
+;
+STR_COMMANDSEQ_DIRREQ
+{Rd} -                Choix de répertoire
+;
+STR_COMMANDSEQ_FILEREQ
+{Rf} -                   Choix de fichier
+;
+STR_COMMANDSEQ_MULTIFILEREQ
+{RF} -            Choix multiple fichiers
+;
+STR_COMMANDSEQ_FONTREQ
+{Ro} -                    Choix de police
+;
+STR_COMMANDSEQ_ARGUMENTS
+{Rs} -                    Saisie de texte
+;
+STR_COMMANDSEQ_SOURCE
+{s}  -           Nom du répertoire source
+;
+STR_CLASSOPS_AND
+And          - début d'un autre groupe
+;
+STR_CLASSOPS_MATCH
+Match        - texte ou $hexa
+;
+STR_CLASSOPS_MATCHBITS
+MatchBits    - HSPARWED avec + et -
+;
+STR_CLASSOPS_MATCHCOMMENT
+MatchComment - texte
+;
+STR_CLASSOPS_MATCHDATE
+MatchDate    - date ou intervalle
+;
+STR_CLASSOPS_MATCHNAME
+MatchName    - nom de fichier
+;
+STR_CLASSOPS_MATCHSIZE
+MatchSize    - valeur avec >, < et =
+;
+STR_CLASSOPS_MOVE
+Move         - décalage depuis ici
+;
+STR_CLASSOPS_MOVETO
+MoveTo       - position absolue
+;
+STR_CLASSOPS_OR
+Or           - début d'un autre groupe
+;
+STR_CLASSOPS_SEARCHFOR
+SearchFor    - texte ou $hexa
+;
+STR_BY
+par
+;
+STR_SELECT_HOTKEY_TO_SWAP
+Choisissez le raccourci à échanger.
+;
+STR_SELECT_SECOND_HOTKEY_TO_SWAP
+Choisissez le second raccourci à échanger avec le premier.
+;
+STR_MODULE_LIST_TITLE
+Modules externes...
+;
+STR_MODULE_LIST_CHECK_STRING
+(  Coché = module préchargé)
+;
+STR_SYS_CLOCK_KILOBYTES_FREE
+Kilo-octets libres
+;
+STR_SYS_STARTUP_CONFIG
+Retour config
+;
+STR_MENU_DUPLICATE
+Dupliquer...
+;
+STR_FILECLASS_DUPLICATE
+Classe à dupliquer...
+;
+STR_MENU_CLEARCLIPS
+Vider les copies
+;
+STR_REALLY_CLEAR_CLIPS
+Vider vraiment toutes les fonctions copiées ?
+;
+STR_SCREEN_GENERAL_DRAGREQUESTERS
+Requêtes déplaçables
+;
+STR_FORMAT_OWNER
+Propriétaire
+;
+STR_FORMAT_GROUP
+Groupe
+;
+STR_PALETTE_TINT
+Teinte
+;
+STR_PALETTE_PHARAOH
+Pharaon
+;
+STR_PALETTE_SUNSET
+Coucher de soleil
+;
+STR_PALETTE_OCEAN
+Océan
+;
+STR_PALETTE_STEEL
+Acier
+;
+STR_PALETTE_CHOCOLATE
+Chocolat
+;
+STR_PALETTE_PEWTER
+Étain
+;
+STR_PALETTE_WINE
+Vin
+;
+STR_PALETTE_A2024
+A2024
+;
+STR_FTYPE_CLICKMCLICK
+Clic-M-clic
+;
+STR_FTYPE_DOUBLECLICK
+Double-clic
+;
+STR_FUNCTION_COMMAND
+Commande
+;
+STR_FUNCTION_AMIGADOS
+AmigaDOS
+;
+STR_FUNCTION_WORKBENCH
+Workbench
+;
+STR_FUNCTION_BATCH
+Script
+;
+STR_FUNCTION_AREXX
+ARexx
+;
+STR_MODE_WORKBENCH_CLONE
+Workbench:Cloner
+;
+STR_MODE_WORKBENCH_USE
+Workbench:Utiliser
+;
+STR_FORMAT_GROUPBITS
+Attributs réseau
+;
+STR_MENUNAME_NEATSTUFF
+Outils
+;
+STR_NEAT_PAINT_MODE
+Mode peinture
+;
+STR_PAINT_SELECT_COLOURS
+Choisir les couleurs
+;
+STR_PAINT_STATE
+  (Mode peinture actif)
+;
+STR_SCREEN_GENERAL_TITLEBARSTATUS
+État dans la barre de titre
+;
+STR_OP_UPDATE_PROGRESSIND_COPY
+Progression du fichier en cours (Copie)
+;
+STR_SCREEN_MODE_USE
+Utiliser
+;
+STR_SCREEN_GENERAL_WINDOWBORDERS
+Bordures des fenêtres sur écran perso
+;
+STR_SCREEN_MODE_CLONE
+Cloner
+;
+STR_SCREEN_SLIDERS
+Ascenseurs
+;
+STR_OP_UPDATE_PROGRESS
+Indicateur de progression...
+;
+STR_FONTPLACE_SCREEN
+Police de l'écran
+;
+STR_FUNCTIONLIST_SETVAR
+SetVar        -        Fixer une variable
+;
+STR_COMMANDSEQ_VARIABLE
+{v}  -                Variable prédéfinie
+;
+STR_SYS_VIEWPLAY_BESTMODEID
+Meilleur mode d'écran
+;
+STR_FUNCTIONLIST_NOTIFY
+Notify        -   Requête de notification
+;
+STR_FUNCTIONLIST_PARENTLIST
+ParentList    -         Liste des parents
+;
+STR_SIZE_KMGMODE
+Tailles en K/M/G
+;
+STR_SYS_VIEWPLAY_INWINDOW
+Afficher en fenêtre
+;
+STR_SYS_TOP_Y
+Haut Y
+;
+STR_SYS_LEFT_X
+Gauche X
+;
+STR_SYS_WIDTH
+Largeur
+;
+STR_SYS_HEIGHT
+Hauteur
+;
+STR_CLASSOPS_MATCHI
+MatchI       - texte (sans casse)
+;
+STR_MENU_MAX_REACHED
+Attention ! Certains menus n'ont pas été importés faute de place.
+;
+STR_OP_GENERAL_FMPARENTMODE
+Parent façon FileMaster
+;
+STR_OP_COPY_COPYARCHIVE
+Copier aussi l'attribut archive
+;
+STR_OP_GENERAL_FORCEQUIT
+Ne pas demander avant de quitter
+;
+STR_FUNCTIONLIST_MAKELINK
+MakeLink      -             Créer un lien
+;
+STR_OP_GENERAL_MMBSELECTS
+Clic milieu sélectionne la liste
+;
