@@ -52,12 +52,21 @@
 @{b}Ultime cartelle@{ub}
   * Le ultime cartelle si salvano mentre lavori, non solo uscendo: un
     reset con DOpus aperto non le perde piu'.
-  * Vampire Center, Diagnostica, "Cartelle all'avvio": quelle della Config
+  * Vampire Center, nuova pagina Miste, "Cartelle all'avvio": quelle della
+    Config
     (come prima) o sempre le ultime usate. Se una cartella non c'e' piu'
     si apre quella che la conteneva.
 
 @{b}Copia e incolla@{ub}
   * Anche nei campi delle finestre Disk, Icon e Print.
+
+@{b}Immagini@{ub}
+  * Lo "Schermo dedicato" mostra PNG, JPEG e gli altri datatype a schermo
+    pieno, come il visore originale: niente finestra, sfondo nero. Clic o
+    Invio = avanti, ESC o tasto destro = ferma. Le immagini grandi scorrono
+    col mouse ai bordi, trascinando, con le frecce o la rotella. Vale anche
+    l'attesa scelta in Config.
+  * Lo schermo nero fra un'immagine e l'altra non cambia piu' risoluzione.
 
 @{b}Tastiera@{ub}
   * cursor.frame = always | keys | never in DirectoryOpus.opts: con keys
@@ -408,8 +417,6 @@ tastiera. ESC chiude.
                  registri Apollo ($DFF3xx) e da exec, mai scritti a mano.
 @{b}Diagnostica@{ub}     traccia Spenta / Attiva / Dettagliata e cartella delle
                  tracce (ENV:DOpusTrace, ENV:DOpusTracePath, anche ENVARC:).
-                 Cartelle all'avvio: quelle della Config o le ultime
-                 usate (ENV:DOpusAvvio = 1).
 @{b}Ottimizzazioni@{ub}  Misura: legge una cartella due volte e cronometra le due
                  versioni di ogni ottimizzazione. Cartella...: quale.
 @{b}Audio@{ub}           prova 8 bit, tono 1 kHz, tre note, Ferma, e
@@ -417,6 +424,8 @@ tastiera. ESC chiude.
                  DOpus lo sa suonare, senza suonarlo.
 @{b}Immagine@{ub}        Finestra / Schermo: dove mostrare le immagini ferme.
                  Prova IFF: decodifica un'immagine e la cronometra.
+@{b}Miste@{ub}           Cartelle all'avvio: quelle della Config o le ultime
+                 usate (ENV:DOpusAvvio = 1).
 
 Ogni interruttore ha un LED: verde = acceso o la strada nuova (traccia
 attiva, finestra sul Workbench, Arne, AMMX), rosso = spento o la strada

@@ -52,12 +52,21 @@
 @{b}Last drawers@{ub}
   * The last drawers are saved while you work, not only when you quit: a
     reset with DOpus open no longer loses them.
-  * Vampire Center, Diagnostics, "Start drawers": the ones set in Config
+  * Vampire Center, new Miscellaneous page, "Start drawers": the ones set
+    in Config
     (as before) or always the last ones used. A drawer that no longer
     exists is replaced by its parent.
 
 @{b}Copy and paste@{ub}
   * Also in the fields of the Disk, Icon and Print windows.
+
+@{b}Pictures@{ub}
+  * "Dedicated screen" now shows PNG, JPEG and the other datatypes full
+    screen, like the original viewer: no window, black background. Click or
+    Return = next, ESC or right button = stop. Big pictures scroll with the
+    mouse at the edges, by dragging, with the arrows or the wheel. The delay
+    set in Config works here too.
+  * The black screen between pictures no longer changes the screen mode.
 
 @{b}Keyboard@{ub}
   * cursor.frame = always | keys | never in DirectoryOpus.opts: keys shows
@@ -394,8 +403,6 @@ the keyboard. ESC closes.
                 registers ($DFF3xx) and from exec, never typed in.
 @{b}Diagnostics@{ub}   trace Off / On / Detailed and the trace drawer
                 (ENV:DOpusTrace, ENV:DOpusTracePath, also in ENVARC:).
-                Start drawers: those of Config, or the last ones used
-                (ENV:DOpusAvvio = 1).
 @{b}Optimizations@{ub} Measure: reads a drawer twice and times the two
                 versions of each optimization. Drawer...: which drawer.
 @{b}Audio@{ub}         8-bit test, 1 kHz tone, three notes, Stop, and
@@ -403,6 +410,8 @@ the keyboard. ESC closes.
                 and whether DOpus can play it, without playing it.
 @{b}Picture@{ub}       Window / Screen: where still pictures are shown.
                 IFF test: decodes a picture and times it.
+@{b}Miscellaneous@{ub} Start drawers: those of Config, or the last ones used
+                (ENV:DOpusAvvio = 1).
 
 Every switch has a LED: green = on or the new way (trace on, window on
 the Workbench, Arne, AMMX), red = off or the 1992 way.
