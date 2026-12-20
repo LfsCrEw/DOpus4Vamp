@@ -174,6 +174,17 @@ D(bug("Archive recognized: %s\n",cl->xc_ArchiverName));
         if (a) okay();
         return;
     }
+    if (ahi_e_suono(buf)) {         /* PORT 1.1.2 (20/12/26): WAV, AIFF, MP3, FLAC senza classe */
+        dostatustext(globstring[STR_PLAYING_FILE]);
+        if (MUSICBase) FlushModule();
+        strcpy(func_single_file,name);
+        a=doplay8svx(buf,(config->viewbits&VIEWBITS_PLAYLOOP)?1:0);
+        kill8svx();
+        if (a==1 || a==-1) okay();
+        else handle8svxerror(a);
+        func_single_file[0]=0;
+        return;
+    }
     if (dodef) {
         char title[256];
 
@@ -376,6 +387,9 @@ char *source,*dest;
                 break;
             case FUNC_MP3:                  /* PORT 1.1.1 (30/11/26) */
                 ahi_mp3_interruttore();
+                break;
+            case FUNC_FLAC:                 /* PORT 1.1.2 (20/12/26) */
+                ahi_flac_interruttore();
                 break;
             case FUNC_MAKELINK:             /* PORT (13/11/26): da dopus4-os3 4.17 */
                 makelink(rexx);

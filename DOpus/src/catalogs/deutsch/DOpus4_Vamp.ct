@@ -992,3 +992,30 @@ MP3 an: %s
 VS_MP3_CMD_OFF
 MP3 aus: DOpus spielt keine MP3-Dateien
 ;
+VS_W_FLACOFF
+FLAC ist ausgeschaltet (Vampire Center, Seite Audio)
+;
+VS_W_FLACNOLIB
+flacdec.library fehlt: FLAC nicht abspielbar
+;
+VS_W_FLACBAD
+keine gültige FLAC-Datei
+;
+VS_G_MP3S
+MP3
+;
+VS_G_FLAC
+FLAC
+;
+VS_L_FLAC
+FLAC:
+;
+VS_AU_FLACNONE
+flacdec.library fehlt: kein FLAC
+;
+VS_FLAC_CMD_ON
+FLAC an: %s
+;
+VS_FLAC_CMD_OFF
+FLAC aus: DOpus spielt keine FLAC-Dateien
+;

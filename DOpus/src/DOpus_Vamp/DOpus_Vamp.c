@@ -435,6 +435,9 @@ static void pagina_misure(void)
 /* ---------------------------------------------------------------- Audio */
 extern int ahi_wav_info(UBYTE *testa, ULONG len, ULONG lung_vera, char *out);
 extern int ahi_mp3_info(const char *path, UBYTE *testa, ULONG n, char *out);   /* PORT 1.1.1 */
+extern int ahi_flac_info(const char *path, UBYTE *testa, ULONG n, char *out);  /* PORT 1.1.2 */
+extern int ahi_flac_acceso(void);
+extern int ahi_flac_versione(char *out, int max);
 extern int ahi_mp3_acceso(void);
 extern int ahi_mp3_versione(char *out, int max);
 
@@ -508,7 +511,7 @@ static void wav_info_scegli(void)
     BPTR f;
     LONG n, tot;
 
-    scegli_file(S(VS_ASL_WAV), "#?.(wav|wave|aif|aiff|aifc|mp3|mp2)",   /* PORT 1.1.1: + AIFF, MP3 */
+    scegli_file(S(VS_ASL_WAV), "#?.(wav|wave|aif|aiff|aifc|mp3|mp2|flac)",   /* PORT 1.1.1: + AIFF, MP3; 1.1.2: FLAC */
                 vm_wav_cartella, path, sizeof(path));
 
     if (path[0]) {
@@ -521,7 +524,8 @@ static void wav_info_scegli(void)
             if ((buf = AllocVec(WAV_TESTA, MEMF_ANY))) {
                 n = Read(f, buf, WAV_TESTA);
                 if (n < 0) n = 0;
-                if (!ahi_mp3_info(path, buf, (ULONG)n, frase))     /* PORT 1.1.1 */
+                if (!ahi_flac_info(path, buf, (ULONG)n, frase) &&
+                    !ahi_mp3_info(path, buf, (ULONG)n, frase))     /* PORT 1.1.1 */
                     ahi_wav_info(buf, (ULONG)n, (ULONG)tot, frase);
                 FreeVec(buf);
                 strcpy(vm_audio_esito, FilePart((STRPTR)path));
@@ -629,6 +633,13 @@ static void audio_righe_vive(void)
         else sprintf(t_mp3, acceso ? S(VS_AU_MP3ON) : S(VS_AU_MP3OFF), ver);
         gui_campo_largo(VG_RIGA_AZIONI + 15, VG_COL_ETICH, cp + 3, S(VS_L_MP3), t_mp3, LARG_VAL(cp + 3));
         gui_led(cp, VG_RIGA_AZIONI + 15, c_ok && acceso);
+
+        /* PORT 1.1.2 (20/12/26): FLAC con flacdec.library, stesse regole */
+        c_ok = ahi_flac_versione(ver, sizeof(ver)); acceso = ahi_flac_acceso();
+        if (!c_ok) strcpy(t_mp3, S(VS_AU_FLACNONE));
+        else sprintf(t_mp3, acceso ? S(VS_AU_MP3ON) : S(VS_AU_MP3OFF), ver);
+        gui_campo_largo(VG_RIGA_AZIONI + 16, VG_COL_ETICH, cp + 3, S(VS_L_FLAC), t_mp3, LARG_VAL(cp + 3));
+        gui_led(cp, VG_RIGA_AZIONI + 16, c_ok && acceso);
     }
 }
 
@@ -662,8 +673,8 @@ static void pagina_audio(void)
     /* pulsanti a VG_RIGA_AZIONI + 2 e + 4 (vamp_gadget_ids.h) */
     audio_righe_vive();
     audio_righe_esito();
-    paragrafo_da(VG_COL_ETICH, VG_RIGA_AZIONI + 18, S(VS_P_AUDIOSEL), 1);
-    paragrafo_da(VG_COL_ETICH, VG_RIGA_AZIONI + 19, S(VS_P_AUDIOCH), 1);
+    paragrafo_da(VG_COL_ETICH, VG_RIGA_AZIONI + 19, S(VS_P_AUDIOSEL), 1);
+    paragrafo_da(VG_COL_ETICH, VG_RIGA_AZIONI + 20, S(VS_P_AUDIOCH), 1);
 }
 
 /* PORT 1.1.1 (29/11/26): volume del Play di DOpus in percento,
@@ -1162,6 +1173,11 @@ int main(int argc, char *argv[])
                             case VA_MP3:                /* PORT 1.1.1: MP3 acceso/spento */
                                 scrivi_var("DOpusMP3", ahi_mp3_acceso() ? "0" : "1");
                                 TraceLine(ahi_mp3_acceso() ? "vamp: MP3 acceso" : "vamp: MP3 spento");
+                                rid = 1;
+                                break;
+                            case VA_FLAC:               /* PORT 1.1.2: FLAC acceso/spento */
+                                scrivi_var("DOpusFLAC", ahi_flac_acceso() ? "0" : "1");
+                                TraceLine(ahi_flac_acceso() ? "vamp: FLAC acceso" : "vamp: FLAC spento");
                                 rid = 1;
                                 break;
                             case VA_BIP:

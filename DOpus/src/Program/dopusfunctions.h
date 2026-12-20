@@ -307,7 +307,8 @@ enum functionnums {
     FUNC_UNDO,              /* PORT 1.1 (26/11/26): annulla l'ultima operazione */
     FUNC_ENTERARCHIVE,      /* PORT 1.1 (26/11/26): entra nell'archivio selezionato */
     FUNC_COMMENTREC,        /* PORT 1.1.1 (30/11/26): Comment anche dentro le cartelle */
-    FUNC_MP3                /* PORT 1.1.1 (30/11/26): MP3 con mpega.library acceso/spento */
+    FUNC_MP3,               /* PORT 1.1.1 (30/11/26): MP3 con mpega.library acceso/spento */
+    FUNC_FLAC               /* PORT 1.1.2 (20/12/26): FLAC con flacdec.library acceso/spento */
 };
 
 

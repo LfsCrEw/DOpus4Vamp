@@ -670,6 +670,8 @@ int ahi_play_wait(int loop);
 int ahi_wav_play(UBYTE *, ULONG);
 int ahi_wav_play_file(const char *, int);
 void ahi_mp3_interruttore(void);   /* PORT 1.1.1 (30/11/26) */
+int ahi_e_suono(const char *path);  /* PORT 1.1.2 (20/12/26) */
+void ahi_flac_interruttore(void);  /* PORT 1.1.2 (20/12/26) */
 int ahi_mp3_acceso(void);
 int ahi_mp3_versione(char *, int);
 void setup_externals(void);

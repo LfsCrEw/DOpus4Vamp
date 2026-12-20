@@ -161,6 +161,7 @@ enum {
     VA_VOLMENO,         /* PORT 1.1.1: volume del Play, 0..100% */
     VA_VOLPIU,
     VA_MP3,             /* PORT 1.1.1 (30/11/26): MP3 con mpega.library on/off */
+    VA_FLAC,            /* PORT 1.1.2 (20/12/26): FLAC con flacdec.library on/off */
     VA_FINE             /* deve restare sotto VO_MISURA */
 };
 #define VA_NUM (VA_FINE - VA_8BIT)
@@ -171,22 +172,23 @@ static struct TagItem
     va_note[]  = { VG_AZIONE_R(VA_NOTE,  2, VG_RIGA_AZIONI + 2) },
     va_ferma[] = { VG_AZIONE_R(VA_FERMA, 3, VG_RIGA_AZIONI + 2) },
     va_wav[]   = { VG_AZIONE_R(VA_WAV,   0, VG_RIGA_AZIONI + 4) },
-    va_ahi[]   = { VG_AZIONE_L(VA_AHI,  VG_COL_ETICH,      VG_RIGA_AZIONI + 16, 17) },
-    va_arne[]  = { VG_AZIONE_L(VA_ARNE, VG_COL_ETICH + 18, VG_RIGA_AZIONI + 16, 17) },
-    va_canmeno[] = { VG_AZIONE_L(VA_CANMENO, VG_COL_ETICH + 37, VG_RIGA_AZIONI + 16, 3) },
-    va_canpiu[]  = { VG_AZIONE_L(VA_CANPIU,  VG_COL_ETICH + 41, VG_RIGA_AZIONI + 16, 3) },
+    va_ahi[]   = { VG_AZIONE_L(VA_AHI,  VG_COL_ETICH,      VG_RIGA_AZIONI + 17, 14) },
+    va_arne[]  = { VG_AZIONE_L(VA_ARNE, VG_COL_ETICH + 15, VG_RIGA_AZIONI + 17, 14) },
+    va_canmeno[] = { VG_AZIONE_L(VA_CANMENO, VG_COL_ETICH + 30, VG_RIGA_AZIONI + 17, 3) },
+    va_canpiu[]  = { VG_AZIONE_L(VA_CANPIU,  VG_COL_ETICH + 34, VG_RIGA_AZIONI + 17, 3) },
     /* PORT 1.1.1: sulla riga di Info WAV: bip, poi volume < > e il valore a +36 */
     va_bip[]     = { VG_AZIONE_R(VA_BIP, 1, VG_RIGA_AZIONI + 4) },
     va_volmeno[] = { VG_AZIONE_L(VA_VOLMENO, VG_COL_AZ(2),     VG_RIGA_AZIONI + 4, 3) },
     va_volpiu[]  = { VG_AZIONE_L(VA_VOLPIU,  VG_COL_AZ(2) + 4, VG_RIGA_AZIONI + 4, 3) },
     /* PORT 1.1.1 (30/11/26): in fondo alla riga di Usa AHI / Usa Arne / < > */
-    va_mp3[]     = { VG_AZIONE_L(VA_MP3, VG_COL_ETICH + 45, VG_RIGA_AZIONI + 16, 12) };
+    va_mp3[]     = { VG_AZIONE_L(VA_MP3, VG_COL_ETICH + 38, VG_RIGA_AZIONI + 17, 9) },
+    va_flac[]    = { VG_AZIONE_L(VA_FLAC, VG_COL_ETICH + 48, VG_RIGA_AZIONI + 17, 9) };
 
 static struct TagItem *va_tags[VA_NUM] = { va_8bit, va_tono, va_note, va_ferma, va_wav, va_ahi, va_arne,
-                                           va_canmeno, va_canpiu, va_bip, va_volmeno, va_volpiu, va_mp3 };
+                                           va_canmeno, va_canpiu, va_bip, va_volmeno, va_volpiu, va_mp3, va_flac };
 static const int   va_ids[VA_NUM]   = { VS_G_8BIT, VS_G_TONE, VS_G_NOTES, VS_G_STOP, VS_G_WAVINFO,
                                         VS_G_USEAHI, VS_G_USEARNE, VS_G_CHDOWN, VS_G_CHUP,
-                                        VS_G_BIP, VS_G_CHDOWN, VS_G_CHUP, VS_G_MP3 };
+                                        VS_G_BIP, VS_G_CHDOWN, VS_G_CHUP, VS_G_MP3S, VS_G_FLAC };
 static const char *va_testi[VA_NUM];
 
 /* ------------------------------------------- pagina Ottimizzazioni */

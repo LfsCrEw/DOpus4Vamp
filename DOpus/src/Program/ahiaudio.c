@@ -21,6 +21,9 @@
 #include <libraries/mpega.h>
 #include <proto/MPEGA.h>
 struct Library *MPEGABase = NULL;
+/* PORT 1.1.2 (20/12/26): FLAC con flacdec.library, ENV:DOpusFLAC come DOpusMP3 */
+#include "../port/flacdec_lib.h"
+struct Library *FLACDecBase = NULL;
 
 #define AHINAME           "ahi.device"
 #define AHI_DEFAULT_UNIT  (0U)
@@ -1184,13 +1187,14 @@ static int ahi_wav_play_l(UBYTE *file, ULONG len, int loop)
  * (8 bit con segno o 16 bit big-endian, 1 o 2 canali):
  *   - PCM da file: WAV, AIFF/AIFC (NONE, twos, sowt) e, solo con Arne,
  *     8SVX semplice (mono, non compresso, una ottava);
- *   - MP3 (e MP2/MP1) con mpega.library, se l'interruttore e' acceso.
+ *   - MP3 (e MP2/MP1) con mpega.library, se l'interruttore e' acceso;
+ *   - FLAC con flacdec.library (1.1.2), se l'interruttore e' acceso.
  * Le uscite sono due: AHI (richieste collegate, come prima) e Arne diretto
  * (doppio buffer a polling, nuovo). Decisione dell'utente del 30/11: lo
  * streaming su Arne vale per tutti i formati, non solo per i WAV.
  * ====================================================================== */
 struct Sorgente {
-    int            tipo;            /* 1 = PCM da file, 2 = MP3 */
+    int            tipo;            /* 1 = PCM da file, 2 = MP3, 3 = FLAC */
     BPTR           f;
     struct WavTesta t;
     ULONG          offset, resto;   /* PCM: inizio dei dati, byte rimasti */
@@ -1201,6 +1205,8 @@ struct Sorgente {
     MPEGA_STREAM  *ms;              /* MP3 */
     WORD          *pcm[2];
     LONG           pcm_n, pcm_i;
+    APTR           flac;            /* FLAC */
+    UWORD          flac_ch;         /* canali nel file (1..8) */
 };
 
 /* ---------------------------------------------------------------- MP3 */
@@ -1216,13 +1222,13 @@ int ahi_mp3_acceso(void)
 
 /* versione della libreria in `out` ("mpega.library 2.6.1 (27.10.2026)").
    1 = c'e' e si apre (la versione 68080 si rifiuta su altre CPU). */
-int ahi_mp3_versione(char *out, int max)
+static int lib_versione(const char *nome, char *out, int max)
 {
     struct Library *lb;
     int i = 0;
 
     out[0] = 0;
-    if (!(lb = OpenLibrary((CONST_STRPTR)"mpega.library", 0))) return 0;
+    if (!(lb = OpenLibrary((CONST_STRPTR)nome, 0))) return 0;
     if (lb->lib_IdString) {
         const char *s = (const char *)lb->lib_IdString;
         while (s[i] && s[i] != '\r' && s[i] != '\n' && i < max - 1) { out[i] = s[i]; i++; }
@@ -1230,12 +1236,15 @@ int ahi_mp3_versione(char *out, int max)
     }
     if (!out[0]) {
         char *p = out;
-        p = acat(p, "mpega.library "); p = anum(p, (long)lb->lib_Version);
+        p = acat(p, nome); p = acat(p, " "); p = anum(p, (long)lb->lib_Version);
         p = acat(p, ".");              anum(p, (long)lb->lib_Revision);
     }
     CloseLibrary(lb);
     return 1;
 }
+
+int ahi_mp3_versione(char *out, int max)  { return lib_versione("mpega.library", out, max); }
+int ahi_flac_versione(char *out, int max) { return lib_versione("flacdec.library", out, max); }
 
 /* MP3? "ID3" in testa, oppure nome .mp3/.mp2/.mp1/.mpa con un sincronismo
    MPEG audio nei primi 4 KB (un campione grezzo che comincia con $FF non
@@ -1335,6 +1344,138 @@ int ahi_mp3_info(const char *path, UBYTE *testa, ULONG n, char *out)
     return 1;
 }
 
+/* ---------------------------------------------------------------- FLAC */
+
+#define FLAC_PEZZO 2048             /* fotogrammi per volta con 3..8 canali */
+
+/* interruttore: ENV:DOpusFLAC "0" = spento, assente o altro = acceso */
+int ahi_flac_acceso(void)
+{
+    char b[4];
+    LONG n = GetVar((CONST_STRPTR)"DOpusFLAC", (STRPTR)b, sizeof(b) - 1, 0);
+
+    return !(n > 0 && b[0] == '0');
+}
+
+/* FLAC? "fLaC" in testa, o dopo un'etichetta ID3v2 (se e' piu' lunga di
+   quello che abbiamo letto, basta il nome .flac). Va chiesto PRIMA di e_mp3(),
+   che prende per MP3 qualunque file con "ID3". */
+static int e_flac(UBYTE *f, ULONG n, const char *path)
+{
+    ULONG l = strlen(path), p;
+
+    if (n >= 4 && !memcmp(f, "fLaC", 4)) return 1;
+    if (n < 10 || memcmp(f, "ID3", 3)) return 0;
+    p = 10 + (((ULONG)(f[6] & 127) << 21) | ((ULONG)(f[7] & 127) << 14) |
+              ((ULONG)(f[8] & 127) << 7) | (ULONG)(f[9] & 127));
+    if (f[5] & 0x10) p += 10;                   /* coda dell'etichetta */
+    if (p + 4 <= n) return !memcmp(f + p, "fLaC", 4);
+    return l > 5 && !Stricmp((STRPTR)path + l - 5, (STRPTR)".flac");
+}
+
+static int flac_apri(struct Sorgente *s, const char *path, struct FLACDecInfo *fi)
+{
+    if (!ahi_flac_acceso()) { wav_motivo(S(VS_W_FLACOFF), -1, NULL); return -1; }
+    if (!FLACDecBase && !(FLACDecBase = OpenLibrary((CONST_STRPTR)"flacdec.library", 1))) {
+        wav_motivo(S(VS_W_FLACNOLIB), -1, NULL);
+        return -1;
+    }
+    memset(fi, 0, sizeof(*fi));
+    if (!(s->flac = FLACDecOpenFile((CONST_STRPTR)path, fi)) ||
+        fi->fdi_Channels < 1 || fi->fdi_Channels > 8) {
+        wav_motivo(S(VS_W_FLACBAD), -1, NULL);
+        return -1;
+    }
+    s->flac_ch = fi->fdi_Channels;
+    s->outch   = (UWORD)((s->flac_ch >= 2) ? 2 : 1);
+    s->outbit  = 16;
+    s->rate    = fi->fdi_SampleRate;
+    if (s->rate < 1000 || s->rate > 192000) {
+        wav_motivo(S(VS_W_RATE1), (long)s->rate, S(VS_W_RATE2));
+        return -1;
+    }
+    /* da 3 a 8 canali: si decodifica a pezzi e si tengono i primi due */
+    if (s->flac_ch > 2 &&
+        !(s->pcm[0] = AllocVec(FLAC_PEZZO * s->flac_ch * sizeof(WORD), MEMF_ANY))) {
+        wav_motivo(S(VS_W_NOMEM2), -1, NULL);
+        return -1;
+    }
+    if (!fi->fdi_TotalFramesHi)
+        s->ms_tot = (fi->fdi_TotalFramesLo / s->rate) * 1000UL +
+                    ((fi->fdi_TotalFramesLo % s->rate) * 1000UL) / s->rate;
+    s->tipo = 3;
+    {
+        char msg[140], *p = msg;
+        p = acat(p, "FLAC: ");        p = anum(p, (long)s->rate);
+        p = acat(p, " Hz, bit ");     p = anum(p, (long)fi->fdi_BitsPerSample);
+        p = acat(p, ", canali ");     p = anum(p, (long)s->flac_ch);
+        p = acat(p, ", ms ");         p = anum(p, (long)s->ms_tot);
+        p = acat(p, "\n");
+        dtrace(msg);
+    }
+    return 1;
+}
+
+static void flac_chiudi(struct Sorgente *s)
+{
+    if (s->flac)     { FLACDecClose(s->flac); s->flac = NULL; }
+    if (FLACDecBase) { CloseLibrary(FLACDecBase); FLACDecBase = NULL; }
+}
+
+/* fino a `max` fotogrammi a 16 bit, 1 o 2 canali. 0 = finito. */
+static ULONG flac_leggi(struct Sorgente *s, WORD *d, ULONG max)
+{
+    ULONG fatti = 0;
+
+    while (fatti < max) {
+        LONG voglio = (LONG)(max - fatti), k, i;
+
+        if (s->flac_ch <= 2) {
+            k = FLACDecRead(s->flac, d, voglio);
+            if (k <= 0) break;
+            d += k * s->flac_ch;
+        }
+        else {
+            WORD *q = s->pcm[0];
+
+            if (voglio > FLAC_PEZZO) voglio = FLAC_PEZZO;
+            k = FLACDecRead(s->flac, q, voglio);
+            if (k <= 0) break;
+            for (i = 0; i < k; i++, q += s->flac_ch) { *d++ = q[0]; *d++ = q[1]; }
+        }
+        fatti += (ULONG)k;
+    }
+    return fatti;
+}
+
+/* Vampire Center, Info WAV su un FLAC: 1 = e' un FLAC (frase in out) */
+int ahi_flac_info(const char *path, UBYTE *testa, ULONG n, char *out)
+{
+    struct Sorgente s;
+    struct FLACDecInfo fi;
+    char *p = out;
+    ULONG sec;
+
+    out[0] = 0;
+    if (!e_flac(testa, n, path)) return 0;
+    memset(&s, 0, sizeof(s));
+    ahi_wav_motivo[0] = 0;
+    if (flac_apri(&s, path, &fi) <= 0) acat(out, ahi_wav_motivo);
+    else {
+        sec = s.ms_tot / 1000UL;
+        p = acat(p, "FLAC ");        p = anum(p, (long)fi.fdi_BitsPerSample);
+        p = acat(p, " bit, ");       p = anum(p, (long)s.rate);
+        p = acat(p, " Hz, ");        p = anum(p, (long)s.flac_ch);
+        p = acat(p, (s.flac_ch == 1) ? S(VS_W_CH1) : S(VS_W_CHN));
+        p = anum(p, (long)(sec / 60)); p = acat(p, ":");
+        if (sec % 60 < 10) p = acat(p, "0");
+        p = anum(p, (long)(sec % 60));
+    }
+    flac_chiudi(&s);
+    if (s.pcm[0]) FreeVec(s.pcm[0]);
+    return 1;
+}
+
 /* ---------------------------------------------------------------- 8SVX */
 
 /* 8SVX semplice per lo streaming su Arne: mono (niente CHAN 6), non
@@ -1375,6 +1516,7 @@ static void sorgente_chiudi(struct Sorgente *s)
     if (s->f)      { Close(s->f); s->f = 0; }
     if (s->in)     { FreeVec(s->in); s->in = NULL; }
     if (s->ms)     { MPEGA_close(s->ms); s->ms = NULL; }
+    flac_chiudi(s);
     if (s->pcm[0]) { FreeVec(s->pcm[0]); s->pcm[0] = s->pcm[1] = NULL; }
     if (MPEGABase) { CloseLibrary(MPEGABase); MPEGABase = NULL; }
 }
@@ -1400,6 +1542,18 @@ static int sorgente_apri(struct Sorgente *s, const char *path, int arne)
             FreeVec(testa); sorgente_chiudi(s);
             return -1;
         }
+    }
+    else if (e_flac(testa, (ULONG)n, path)) {    /* PORT 1.1.2 */
+        struct FLACDecInfo fi;
+        int r;
+
+        FreeVec(testa);
+        Close(s->f); s->f = 0;                  /* il file lo apre la libreria */
+        if ((r = flac_apri(s, path, &fi)) <= 0) {
+            dtrace(ahi_wav_motivo); dtrace("\n");
+            sorgente_chiudi(s);
+        }
+        return r;
     }
     else if (e_mp3(testa, (ULONG)n, path)) {
         int r;
@@ -1443,6 +1597,7 @@ static int sorgente_apri(struct Sorgente *s, const char *path, int arne)
 static void sorgente_riavvolgi(struct Sorgente *s)
 {
     if (s->tipo == 2) { MPEGA_seek(s->ms, 0); s->pcm_n = s->pcm_i = 0; }
+    else if (s->tipo == 3) FLACDecSeek(s->flac, 0);
     else { Seek(s->f, (LONG)s->offset, OFFSET_BEGINNING); s->resto = s->t.datalen; }
 }
 
@@ -1466,6 +1621,7 @@ static ULONG sorgente_leggi(struct Sorgente *s, void *dst, ULONG max)
         if (frames) wav_converti(s->in, frames, &s->t, s->outch, s->outbit, dst);
         return frames;
     }
+    else if (s->tipo == 3) return flac_leggi(s, (WORD *)dst, max);
     else {
         WORD *d = (WORD *)dst;
         ULONG fatti = 0;
@@ -1738,7 +1894,8 @@ static int ahi_stream(struct Sorgente *s, int loop)
 
     {
         char msg[160], *p = msg;
-        p = acat(p, (s->tipo == 2) ? "MP3 streaming AHI: tipo " : "WAV streaming: tipo ");
+        p = acat(p, (s->tipo == 3) ? "FLAC streaming AHI: tipo " :
+                    (s->tipo == 2) ? "MP3 streaming AHI: tipo " : "WAV streaming: tipo ");
         p = anum(p, (long)tipo);
         p = acat(p, ", ");                   p = anum(p, (long)s->rate);
         p = acat(p, " Hz, blocchi da ");     p = anum(p, (long)(out_bytes / 1024));
@@ -1874,14 +2031,17 @@ int ahi_wav_play_file(const char *path, int loop)
 /* PORT 1.1.1 (30/11/26): comando interno "MP3" (pulsante, menu, ARexx):
    accende o spegne gli MP3 (ENV:DOpusMP3 e ENVARC:DOpusMP3, come il
    pulsante del Vampire Center) e lo dice nella riga di stato. */
-static void mp3_scrivi_var(const char *val)
+static void formato_scrivi_var(const char *nome, const char *val)
 {
-    static const char *dove[2] = { "ENV:DOpusMP3", "ENVARC:DOpusMP3" };
+    static const char *dove[2] = { "ENV:", "ENVARC:" };
+    char path[40];
     BPTR f;
     int i;
 
-    for (i = 0; i < 2; i++)
-        if ((f = Open((CONST_STRPTR)dove[i], MODE_NEWFILE))) { Write(f, (APTR)val, 1); Close(f); }
+    for (i = 0; i < 2; i++) {
+        strcpy(path, dove[i]); strcat(path, nome);
+        if ((f = Open((CONST_STRPTR)path, MODE_NEWFILE))) { Write(f, (APTR)val, 1); Close(f); }
+    }
 }
 
 void ahi_mp3_interruttore(void)
@@ -1889,15 +2049,60 @@ void ahi_mp3_interruttore(void)
     char ver[80], frase[160];
 
     if (ahi_mp3_acceso()) {
-        mp3_scrivi_var("0");
+        formato_scrivi_var("DOpusMP3", "0");
         dtrace("MP3: spento (comando MP3)\n");
         dostatustext(S(VS_MP3_CMD_OFF));
         return;
     }
-    mp3_scrivi_var("1");
+    formato_scrivi_var("DOpusMP3", "1");
     dtrace("MP3: acceso (comando MP3)\n");
     if (!ahi_mp3_versione(ver, sizeof(ver))) { dostatustext(S(VS_AU_MP3NONE)); return; }
     lsprintf(frase, S(VS_MP3_CMD_ON), ver);
+    dostatustext(frase);
+}
+
+/* PORT 1.1.2 (20/12/26): un suono che sappiamo suonare? Serve al doppio clic
+   sui file senza classe (MP3 e FLAC finivano nel lettore di testo). Con
+   l'interruttore spento, o senza libreria, resta l'azione di prima. */
+int ahi_e_suono(const char *path)
+{
+    UBYTE *testa;
+    char ver[80];
+    BPTR f;
+    LONG n;
+    int si = 0;
+
+    if (!(testa = AllocVec(4096, MEMF_ANY))) return 0;
+    if ((f = Open((CONST_STRPTR)path, MODE_OLDFILE))) {
+        n = Read(f, testa, 4096);
+        Close(f);
+        if (n >= 12) {
+            if (e_audio(testa, (ULONG)n)) si = 1;
+            else if (e_flac(testa, (ULONG)n, path))
+                si = ahi_flac_acceso() && ahi_flac_versione(ver, sizeof(ver));
+            else if (e_mp3(testa, (ULONG)n, path))
+                si = ahi_mp3_acceso() && ahi_mp3_versione(ver, sizeof(ver));
+        }
+    }
+    FreeVec(testa);
+    return si;
+}
+
+/* PORT 1.1.2: comando interno "FLAC", come "MP3" */
+void ahi_flac_interruttore(void)
+{
+    char ver[80], frase[160];
+
+    if (ahi_flac_acceso()) {
+        formato_scrivi_var("DOpusFLAC", "0");
+        dtrace("FLAC: spento (comando FLAC)\n");
+        dostatustext(S(VS_FLAC_CMD_OFF));
+        return;
+    }
+    formato_scrivi_var("DOpusFLAC", "1");
+    dtrace("FLAC: acceso (comando FLAC)\n");
+    if (!ahi_flac_versione(ver, sizeof(ver))) { dostatustext(S(VS_AU_FLACNONE)); return; }
+    lsprintf(frase, S(VS_FLAC_CMD_ON), ver);
     dostatustext(frase);
 }
 #endif

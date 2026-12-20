@@ -1614,3 +1614,39 @@ VS_MP3_CMD_OFF
 MP3 spento: DOpus non suona gli MP3
 ;MP3 off: DOpus does not play MP3 files
 ;
+VS_W_FLACOFF
+FLAC spento (Vampire Center, pagina Audio)
+;FLAC is switched off (Vampire Center, Audio page)
+;
+VS_W_FLACNOLIB
+flacdec.library non disponibile: FLAC non suonabile
+;flacdec.library not available: FLAC cannot be played
+;
+VS_W_FLACBAD
+non e' un FLAC valido
+;not a valid FLAC file
+;
+VS_G_MP3S
+MP3
+;MP3
+;
+VS_G_FLAC
+FLAC
+;FLAC
+;
+VS_L_FLAC
+FLAC:
+;FLAC:
+;
+VS_AU_FLACNONE
+manca flacdec.library: niente FLAC
+;flacdec.library missing: no FLAC
+;
+VS_FLAC_CMD_ON
+FLAC acceso: %s
+;FLAC on: %s
+;
+VS_FLAC_CMD_OFF
+FLAC spento: DOpus non suona i FLAC
+;FLAC off: DOpus does not play FLAC files
+;

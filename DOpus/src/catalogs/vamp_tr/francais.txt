@@ -328,3 +328,12 @@ VS_AU_MP3OFF	%s - désactivé
 VS_AU_MP3NONE	mpega.library absente : pas de MP3
 VS_MP3_CMD_ON	MP3 activé : %s
 VS_MP3_CMD_OFF	MP3 désactivé : DOpus ne lit pas les MP3
+VS_W_FLACOFF	FLAC désactivé (Vampire Center, page Audio)
+VS_W_FLACNOLIB	flacdec.library absente : FLAC illisible
+VS_W_FLACBAD	fichier FLAC non valide
+VS_G_MP3S	MP3
+VS_G_FLAC	FLAC
+VS_L_FLAC	FLAC :
+VS_AU_FLACNONE	flacdec.library absente : pas de FLAC
+VS_FLAC_CMD_ON	FLAC activé : %s
+VS_FLAC_CMD_OFF	FLAC désactivé : DOpus ne lit pas les FLAC
