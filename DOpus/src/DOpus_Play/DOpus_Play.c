@@ -99,6 +99,7 @@ static void motore_avvia(const char *path, ULONG ms)
     ahi_inizio_ms  = ms;
     ahi_last_error = 0;
     ahi_inf_tipo   = 0;
+    ahi_last_atteso = 0;                /* la durata del brano di prima */
     au_esito = 0;
     au_suona = 1;
     Signal(au_task, SEG_LAVORO);
@@ -565,7 +566,7 @@ static void volume_metti(int v, int salva)
 {
     if (v < 0) v = 0;
     if (v > 100) v = 100;
-    if (v != volume) { volume = v; ahi_volume_vivo(v); }
+    if (v != volume || salva) { volume = v; ahi_volume_vivo(v); }
     vol_mostra = 6;                     /* ~1,5 s al posto del tempo */
     if (win) { dis_volume(); dis_tempo(); }
     if (salva) {                        /* la stessa del Vampire Center */
@@ -611,6 +612,9 @@ static void messaggio(struct PlayMsg *pm)
         return;
     }
     if (pm->cmd != PLAY_SUONA && pm->cmd != PLAY_AGGIUNGI) return;
+    uscita = 0;
+    /* finestra chiusa mentre DOpus mandava la lista: si ricomincia da qui */
+    if (!quanti) pm->cmd = PLAY_SUONA;
     if (pm->schermo[0] && strcmp(pm->schermo, scr_nome)) {
         if (win) { fin_chiudi(); pos_x = -1; }
         strcpy(scr_nome, pm->schermo);
@@ -779,7 +783,7 @@ int main(void)
         ULONG seg = Wait((1UL << porta->mp_SigBit) | (1UL << tporta->mp_SigBit) | SEG_FATTO |
                          SIGBREAKF_CTRL_C | (win ? (1UL << win->UserPort->mp_SigBit) : 0));
 
-        while ((pm = (struct PlayMsg *)GetMsg(porta))) { messaggio(pm); FreeVec(pm); vuoti = 0; uscita = 0; }
+        while ((pm = (struct PlayMsg *)GetMsg(porta))) { messaggio(pm); FreeVec(pm); vuoti = 0; }
         eventi();
         motore_finito();
         if (CheckIO((struct IORequest *)tr)) {

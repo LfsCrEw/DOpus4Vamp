@@ -1,14 +1,15 @@
 @database DOpus4Vamp_italiano.guide
-@$VER: DOpus4Vamp_italiano.guide 1.1.1 (30.11.2026)
+@$VER: DOpus4Vamp_italiano.guide 1.1.2 (20.12.2026)
 @author "Versione Vampire: LfsCrew"
 @wordwrap
 
 @node Main "Directory Opus 4 Vampire Edition"
 
-             @{b}Directory Opus 4 - Vampire Edition 1.1.1@{ub}
+             @{b}Directory Opus 4 - Vampire Edition 1.1.2@{ub}
 
     @{" Introduzione        " link Intro}  che cos'e' questa versione
     @{" Installazione       " link Install}  con l'Installer o a mano
+    @{" Novita' della 1.1.2" link New112}  mini player, FLAC, OGG...
     @{" Novita' della 1.1.1" link New111}  streaming, MP3, tastiera...
     @{" Novita' della 1.1  " link New11}  archivi, Annulla, copia e incolla...
     @{" Novita' della 1.0.1" link New101}  blocco e ConfigOpus corretti
@@ -27,6 +28,58 @@
 
 @endnode
 
+@node New112 "Novita' della 1.1.2"
+@{b}Novita' della 1.1.2@{ub}
+
+@{b}Mini player@{ub}
+  * Play, LoopPlay e il doppio clic aprono una finestrella che resta
+    davanti: nome, tempo, barra, volume, precedente / play-pausa / stop /
+    successivo. DOpus e' subito libero: copi, sposti e navighi mentre la
+    musica suona. Piu' file selezionati fanno una lista.
+  * Tasti (a finestra attiva): Spazio, + e -, S, N, P, Esc. Il volume e'
+    quello del Vampire Center; la finestra ricorda il suo posto.
+  * I suoni dentro gli archivi e gli 8SVX compressi suonano ancora dentro
+    DOpus. ENV:DOpusPlayer = 0 rimette il Play di prima.
+
+@{b}Altri formati audio@{ub}
+  * FLAC con flacdec.library, con il suo interruttore (Vampire Center,
+    pagina Audio, e comando interno FLAC).
+  * OGG: Vorbis con tremor.library, Opus con opusfile.library. DOpus
+    capisce da solo quale serve.
+  * Il doppio clic suona WAV, AIFF, MP3, FLAC e OGG anche senza un tipo di
+    file apposta.
+
+@{b}Ultime cartelle@{ub}
+  * Le ultime cartelle si salvano mentre lavori, non solo uscendo: un
+    reset con DOpus aperto non le perde piu'.
+  * Vampire Center, Diagnostica, "Cartelle all'avvio": quelle della Config
+    (come prima) o sempre le ultime usate. Se una cartella non c'e' piu'
+    si apre quella che la conteneva.
+
+@{b}Copia e incolla@{ub}
+  * Anche nei campi delle finestre Disk, Icon e Print.
+
+@{b}Tastiera@{ub}
+  * cursor.frame = always | keys | never in DirectoryOpus.opts: con keys
+    la cornice del cursore si vede solo usando la tastiera.
+
+@{b}Correzioni@{ub}
+  * Le icone trascinate dal Workbench erano rifiutate dopo un iconify.
+  * Il doppio clic su una voce gia' selezionata non la apriva.
+  * Il doppio clic sulle icone PNG (.info, OS 3.2) non faceva niente; le
+    icone grandi ora si rimpiccioliscono per stare nella finestra.
+  * La finestra di un modulo poteva restare nascosta dietro a DOpus, che
+    sembrava bloccato.
+  * Scorrendo di lato un pannello restavano pezzi della cornice del
+    cursore.
+  * Con Directory Opus 5 aperto, DOpusCmd e i moduli scrivevano alla sua
+    porta e lo facevano cadere. DOpusCmd 1.2 trova quella giusta.
+  * Avviando DOpus due volte e scegliendo Annulla poteva cadere, e
+    dimenticava le ultime cartelle.
+  * Se un altro programma tiene una finestra sullo schermo di DOpus, lo
+    schermo si chiude appena quella si chiude.
+
+@endnode
 @node New111 "Novita' della 1.1.1"
 @{b}Novita' della 1.1.1@{ub}
 
@@ -277,7 +330,7 @@ dicono quando girano su un'altra macchina.
   - se copiare DOpusCmd e DOpusRT in C:.
 
 dopus4vamp.library viene sempre copiata in LIBS: (se ne hai gia' una piu'
-recente, l'Installer la tiene). @{b}La 1.1.1 ha bisogno della libreria
+recente, l'Installer la tiene). @{b}La 1.1.2 ha bisogno della libreria
 22.20@{ub}. La tua configurazione S:DirectoryOpus.CFG non viene mai
 toccata: quella di base si installa solo se non ne hai nessuna.
 
@@ -355,6 +408,8 @@ tastiera. ESC chiude.
                  registri Apollo ($DFF3xx) e da exec, mai scritti a mano.
 @{b}Diagnostica@{ub}     traccia Spenta / Attiva / Dettagliata e cartella delle
                  tracce (ENV:DOpusTrace, ENV:DOpusTracePath, anche ENVARC:).
+                 Cartelle all'avvio: quelle della Config o le ultime
+                 usate (ENV:DOpusAvvio = 1).
 @{b}Ottimizzazioni@{ub}  Misura: legge una cartella due volte e cronometra le due
                  versioni di ogni ottimizzazione. Cartella...: quale.
 @{b}Audio@{ub}           prova 8 bit, tono 1 kHz, tre note, Ferma, e
@@ -426,6 +481,15 @@ I file sono letti in streaming: il suono parte subito.
 
 @{b}8SVX@{ub}: mono, stereo (chunk CHAN), compressi Fibonacci; di un
 campione a piu' ottave si suona solo la prima.
+
+@{b}Mini player@{ub} (1.1.2): Play, LoopPlay e il doppio click passano WAV, AIFF,
+MP3, FLAC e OGG al modulo DOpus_Play: una finestrella che resta davanti
+mentre DOpus e' libero. Pulsanti precedente, play/pausa, stop, successivo;
+clicca la barra per spostarti nel brano. Tasti: Spazio, +, -, S, N, P, Esc.
+ENV:DOpusPlayer = 0 suona dentro DOpus come prima.
+
+@{b}Librerie@{ub} (LIBS:): mpega (MP3), flacdec (FLAC), tremor (OGG Vorbis),
+opusfile (OGG Opus).
 
 ESC o un click del mouse fermano il suono. LoopPlay ripete finche' non lo
 fermi.
@@ -503,7 +567,8 @@ blocco del sistema. Le tracce sono spente di serie e non scrivono niente.
   DirectoryOpus            il programma
   Libs/dopus4vamp.library  va in LIBS:
   Modules/                 ConfigOpus, DOpus_Disk, DOpus_Icon, DOpus_Print,
-                           DOpus_Vamp (Vampire Center), DOpus_AgenteIA
+                           DOpus_Vamp (Vampire Center), DOpus_AgenteIA,
+                           DOpus_Play (mini player)
   C/                       DOpusRT, DOpusCmd, WavPlay
   S/                       file di aiuto
   Catalogs/<lingua>/       cataloghi

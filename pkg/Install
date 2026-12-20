@@ -1,4 +1,4 @@
-; Install - Directory Opus 4 Vampire Edition 1.1
+; Install - Directory Opus 4 Vampire Edition 1.1.2
 ; Installer script (Installer 43 / AmigaOS 3.x)
 ;
 ; The archive drawer contains:
@@ -12,12 +12,12 @@
 ; Trace (diagnostics) and the AgenteIA bus stay OFF after installation:
 ; this script never sets DOpusTrace or DOpusAgent.
 
-(set #version "1.1")
+(set #version "1.1.2")
 ; ------------------------------------------------------------- texts
 ; PORT 1.1 (26/11/26): script texts in the system language (en/it/de/fr).
     (set #t_abort "Directory Opus 4 Vampire Edition needs AmigaOS 3.0 or newer.")
     (set #t_intro "The classic file manager, tuned for the Vampire (68080); it also runs on other 68020+ Amigas.\n\nIt uses its own library (dopus4vamp.library) and leaves other Directory Opus versions and your configuration alone.\n\nPlease quit Directory Opus 4 Vampire Edition before you continue.")
-    (set #t_new "New in 1.1:\n\n- archives open like drawers\n- Undo of the last operation\n- copy and paste in every text field\n- selection in Read and HexRead\n- AIFF sound\n- 64 file classes\n\n... and much more")
+    (set #t_new "New in 1.1.2:\n\n- mini player: music plays while you work\n- FLAC and OGG sound\n- the last drawers are saved while you work\n- copy and paste in the Disk, Icon and Print windows\n- many fixes\n\nAlso, since 1.1: archives as drawers, Undo, MP3, keyboard cursor")
     (set #t_dest "Where should the DOpus4Vamp drawer be created?")
     (set #t_ex1 "\nThe drawer\n\n")
     (set #t_ex2 "\n\nalready exists.\nThe program files in it will be replaced; files you added yourself are left alone.")
@@ -42,7 +42,7 @@
 (if (= @language "italiano") (
     (set #t_abort "Directory Opus 4 Vampire Edition richiede AmigaOS 3.0 o successivo.")
     (set #t_intro "Il classico file manager, ottimizzato per il Vampire (68080); funziona anche sugli altri Amiga 68020+.\n\nUsa una sua libreria (dopus4vamp.library) e non tocca gli altri Directory Opus né la tua configurazione.\n\nChiudi Directory Opus 4 Vampire Edition prima di continuare.")
-    (set #t_new "Novità della 1.1:\n\n- archivi aperti come cassetti\n- Annulla dell'ultima operazione\n- copia e incolla in ogni campo di testo\n- selezione in Read e HexRead\n- suono AIFF\n- 64 classi di file\n\n... e tanto altro")
+    (set #t_new "Novità della 1.1.2:\n\n- mini player: la musica suona mentre lavori\n- suono FLAC e OGG\n- le ultime cartelle si salvano mentre lavori\n- copia e incolla nelle finestre Disk, Icon e Print\n- tante correzioni\n\nE dalla 1.1: archivi come cassetti, Annulla, MP3, cursore da tastiera")
     (set #t_dest "Dove creare il cassetto DOpus4Vamp?")
     (set #t_ex1 "\nIl cassetto\n\n")
     (set #t_ex2 "\n\nesiste già.\nI file del programma verranno sostituiti; quelli aggiunti da te restano dove sono.")
@@ -68,7 +68,7 @@
 (if (= @language "deutsch") (
     (set #t_abort "Directory Opus 4 Vampire Edition benötigt AmigaOS 3.0 oder neuer.")
     (set #t_intro "Der klassische Dateimanager, optimiert für den Vampire (68080); er läuft auch auf anderen 68020+ Amigas.\n\nEr benutzt eine eigene Library (dopus4vamp.library) und lässt andere Directory Opus und Ihre Konfiguration unberührt.\n\nBitte beenden Sie Directory Opus 4 Vampire Edition, bevor Sie fortfahren.")
-    (set #t_new "Neu in 1.1:\n\n- Archive öffnen sich wie Schubladen\n- Rückgängig der letzten Aktion\n- Kopieren und Einfügen in jedem Textfeld\n- Auswahl in Read und HexRead\n- AIFF-Klang\n- 64 Dateiklassen\n\n... und vieles mehr")
+    (set #t_new "Neu in 1.1.2:\n\n- Mini-Player: Musik läuft, während Sie arbeiten\n- FLAC- und OGG-Klang\n- die letzten Verzeichnisse werden laufend gesichert\n- Kopieren und Einfügen in den Fenstern Disk, Icon und Print\n- viele Korrekturen\n\nSeit 1.1 auch: Archive als Schubladen, Rückgängig, MP3, Tastatur-Cursor")
     (set #t_dest "Wo soll die Schublade DOpus4Vamp angelegt werden?")
     (set #t_ex1 "\nDie Schublade\n\n")
     (set #t_ex2 "\n\nexistiert bereits.\nDie Programmdateien darin werden ersetzt; selbst hinzugefügte Dateien bleiben erhalten.")
@@ -94,7 +94,7 @@
 (if (= @language "français") (
     (set #t_abort "Directory Opus 4 Vampire Edition nécessite AmigaOS 3.0 ou plus récent.")
     (set #t_intro "Le gestionnaire de fichiers classique, optimisé pour le Vampire (68080) ; il fonctionne aussi sur les autres Amiga 68020+.\n\nIl utilise sa propre bibliothèque (dopus4vamp.library) et ne touche ni aux autres Directory Opus ni à votre configuration.\n\nQuittez Directory Opus 4 Vampire Edition avant de continuer.")
-    (set #t_new "Nouveau dans la 1.1 :\n\n- archives ouvertes comme des tiroirs\n- Annuler la dernière opération\n- copier et coller dans chaque champ de texte\n- sélection dans Read et HexRead\n- son AIFF\n- 64 classes de fichiers\n\n... et bien plus encore")
+    (set #t_new "Nouveau dans la 1.1.2 :\n\n- mini lecteur : la musique joue pendant que vous travaillez\n- son FLAC et OGG\n- les derniers répertoires sont enregistrés en continu\n- copier et coller dans les fenêtres Disk, Icon et Print\n- de nombreuses corrections\n\nDepuis la 1.1 : archives comme des tiroirs, Annuler, MP3, curseur clavier")
     (set #t_dest "Où créer le tiroir DOpus4Vamp ?")
     (set #t_ex1 "\nLe tiroir\n\n")
     (set #t_ex2 "\n\nexiste déjà.\nLes fichiers du programme seront remplacés ; ceux que vous avez ajoutés restent en place.")

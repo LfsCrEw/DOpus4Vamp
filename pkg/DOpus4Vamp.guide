@@ -1,14 +1,15 @@
 @database DOpus4Vamp.guide
-@$VER: DOpus4Vamp.guide 1.1.1 (30.11.2026)
+@$VER: DOpus4Vamp.guide 1.1.2 (20.12.2026)
 @author "Vampire port by LfsCrew"
 @wordwrap
 
 @node Main "Directory Opus 4 Vampire Edition"
 
-                 @{b}Directory Opus 4 - Vampire Edition 1.1.1@{ub}
+                 @{b}Directory Opus 4 - Vampire Edition 1.1.2@{ub}
 
     @{" Introduction       " link Intro}  what this version is
     @{" Installation       " link Install}  Installer and manual install
+    @{" What is new in 1.1.2" link New112}  mini player, FLAC, OGG...
     @{" What is new in 1.1.1" link New111}  streaming, MP3, keyboard...
     @{" What is new in 1.1 " link New11}  archives, Undo, copy and paste...
     @{" What is new in 1.0.1" link New101}  freeze and ConfigOpus fixes
@@ -27,6 +28,57 @@
 
 @endnode
 
+@node New112 "What is new in 1.1.2"
+@{b}What is new in 1.1.2@{ub}
+
+@{b}Mini player@{ub}
+  * Play, LoopPlay and double click open a small window that stays in
+    front: name, time, position bar, volume, previous / play-pause / stop
+    / next. DOpus is free at once: copy, move and browse while the music
+    plays. Several selected files make a list.
+  * Keys (window active): Space, + and -, S, N, P, Esc. The volume is the
+    one of the Vampire Center; the window remembers its place.
+  * Sounds inside archives and compressed 8SVX still play inside DOpus.
+    ENV:DOpusPlayer = 0 brings the old Play back.
+
+@{b}More sound formats@{ub}
+  * FLAC through flacdec.library, with its own switch (Vampire Center,
+    Audio page, and internal command FLAC).
+  * OGG: Vorbis through tremor.library, Opus through opusfile.library.
+    DOpus sees by itself which one a file needs.
+  * Double click plays WAV, AIFF, MP3, FLAC and OGG even without a file
+    type for them.
+
+@{b}Last drawers@{ub}
+  * The last drawers are saved while you work, not only when you quit: a
+    reset with DOpus open no longer loses them.
+  * Vampire Center, Diagnostics, "Start drawers": the ones set in Config
+    (as before) or always the last ones used. A drawer that no longer
+    exists is replaced by its parent.
+
+@{b}Copy and paste@{ub}
+  * Also in the fields of the Disk, Icon and Print windows.
+
+@{b}Keyboard@{ub}
+  * cursor.frame = always | keys | never in DirectoryOpus.opts: keys shows
+    the cursor frame only while you use the keyboard.
+
+@{b}Fixes@{ub}
+  * Icons dragged from the Workbench were refused after an iconify.
+  * Double click on an entry that was already selected did not open it.
+  * Double click on PNG icons (.info, OS 3.2) did nothing; big icons are
+    now scaled to fit the Icon window.
+  * The window of a module could stay hidden behind DOpus, which looked
+    frozen.
+  * Scrolling a lister sideways left pieces of the cursor frame.
+  * With Directory Opus 5 running, DOpusCmd and the modules wrote to its
+    port and crashed it. DOpusCmd 1.2 finds the right one.
+  * Starting DOpus twice and choosing Cancel could crash and forgot the
+    last drawers.
+  * If another program keeps a window on the DOpus screen, the screen now
+    closes when that window does.
+
+@endnode
 @node New111 "What is new in 1.1.1"
 @{b}What is new in 1.1.1@{ub}
 
@@ -266,7 +318,7 @@ they run on other hardware.
   - whether to copy DOpusCmd and DOpusRT to C:.
 
 dopus4vamp.library is always copied to LIBS: (the Installer keeps a newer
-one if you already have it). @{b}Version 1.1.1 needs library 22.20@{ub}.
+one if you already have it). @{b}Version 1.1.2 needs library 22.20@{ub}.
 Your configuration file S:DirectoryOpus.CFG is never touched: the
 default configuration is installed only when you have none.
 
@@ -342,6 +394,8 @@ the keyboard. ESC closes.
                 registers ($DFF3xx) and from exec, never typed in.
 @{b}Diagnostics@{ub}   trace Off / On / Detailed and the trace drawer
                 (ENV:DOpusTrace, ENV:DOpusTracePath, also in ENVARC:).
+                Start drawers: those of Config, or the last ones used
+                (ENV:DOpusAvvio = 1).
 @{b}Optimizations@{ub} Measure: reads a drawer twice and times the two
                 versions of each optimization. Drawer...: which drawer.
 @{b}Audio@{ub}         8-bit test, 1 kHz tone, three notes, Stop, and
@@ -411,6 +465,15 @@ so. Files are streamed: playback starts at once.
 
 @{b}8SVX@{ub}: mono, stereo (CHAN chunk), Fibonacci compressed; of a
 multi-octave sample only the first octave is played.
+
+@{b}Mini player@{ub} (1.1.2): Play, LoopPlay and double click hand WAV, AIFF, MP3,
+FLAC and OGG to the DOpus_Play module: a small window that stays in front
+while DOpus is free. Buttons previous, play/pause, stop, next; click the bar
+to move in the track. Keys: Space, +, -, S, N, P, Esc.
+ENV:DOpusPlayer = 0 plays inside DOpus as before.
+
+@{b}Libraries@{ub} (LIBS:): mpega (MP3), flacdec (FLAC), tremor (OGG Vorbis),
+opusfile (OGG Opus).
 
 ESC or a mouse click stops the sound. LoopPlay repeats until stopped.
 
@@ -486,7 +549,8 @@ system freeze. Traces are off by default and write nothing.
   DirectoryOpus            the program
   Libs/dopus4vamp.library  goes to LIBS:
   Modules/                 ConfigOpus, DOpus_Disk, DOpus_Icon, DOpus_Print,
-                           DOpus_Vamp (Vampire Center), DOpus_AgenteIA
+                           DOpus_Vamp (Vampire Center), DOpus_AgenteIA,
+                           DOpus_Play (mini player)
   C/                       DOpusRT, DOpusCmd, WavPlay
   S/                       help files
   Catalogs/<language>/     locale catalogs

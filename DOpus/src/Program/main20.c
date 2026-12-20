@@ -42,35 +42,65 @@ int dopus_avviato=0;                    /* PORT 1.1.2: 1 = avvio finito (main.c)
 /* PORT: ricorda le ultime cartelle usate (ENV + ENVARC), cosi' all'avvio
    successivo si riparte da li' SE esistono ancora. Non si tocca il .CFG:
    la configurazione dell'utente resta com'e'. */
+static char cartella_scritta[2][256];   /* l'ultimo valore messo su disco */
+
+static char *cartella_di(int a)
+{
+    /* la cartella vera del pannello; il campo percorso come riserva. Vuota
+       (lista dei buffer o dei dischi): resta valida quella di prima. */
+    return (dopus_curwin[a] && dopus_curwin[a]->directory[0])?
+        dopus_curwin[a]->directory:str_pathbuffer[a];
+}
+
 static void salva_ultime_cartelle(void)
 {
     int a;
 
     for (a=0;a<2;a++) {
-        char nome[16], percorso[300];
+        char nome[16], percorso[40], *dir=cartella_di(a);
         BPTR f;
 
-        char *dir;
+        if (!dir[0] || !strcmp(dir,cartella_scritta[a])) continue;
+        LStrnCpy(cartella_scritta[a],dir,255);
 
-        /* PORT (13/11/26): due difetti per cui al riavvio non si ripartiva
-           dall'ultima cartella:
-           - SetVar con flag 0 crea una variabile LOCALE del processo: ENV:
-             non cambiava mai e all'avvio si rileggeva un valore vecchio
-             (solo ENVARC: veniva aggiornato, e passa in ENV: al reboot).
-             Ora GVF_GLOBAL_ONLY.
-           - si salvava il testo del campo percorso: si salva la cartella
-             vera del pannello (directory), con il campo come riserva. */
+        /* GVF_GLOBAL_ONLY: con 0 SetVar crea una variabile LOCALE del processo */
         lsprintf(nome,"DOpusLastDir%ld",(long)a);
-        dir=(dopus_curwin[a] && dopus_curwin[a]->directory[0])?
-            dopus_curwin[a]->directory:str_pathbuffer[a];
-        if (!dir[0]) continue;
-
         SetVar((STRPTR)nome,(STRPTR)dir,-1,GVF_GLOBAL_ONLY);       /* ENV:   */
         lsprintf(percorso,"ENVARC:%s",nome);                       /* ENVARC: */
         if ((f=Open((CONST_STRPTR)percorso,MODE_NEWFILE))) {
             Write(f,(APTR)dir,strlen(dir));
             Close(f);
         }
+    }
+}
+
+/* PORT 1.1.2 (20/12/26): prima si salvava solo uscendo da DOpus: spegnendo o
+   riavviando con DOpus aperto le ultime cartelle andavano perse. Il ciclo
+   principale passa di qui ogni volta che DOpus e' fermo: 3 secondi dopo
+   l'ultimo cambio, o appena si passa a un altro programma, si salvano. */
+void cartelle_ricorda(void)
+{
+    static char vista[2][256];
+    static ULONG da=0;
+    struct DateStamp ds;
+    ULONG ora;
+    int a,diverse=0;
+
+    if (!dopus_avviato || status_iconified || !Window) return;
+    for (a=0;a<2;a++) {
+        char *dir=cartella_di(a);
+
+        if (!dir[0] || !strcmp(dir,cartella_scritta[a])) continue;
+        diverse=1;
+        if (strcmp(dir,vista[a])) { LStrnCpy(vista[a],dir,255); da=0; }
+    }
+    if (!diverse) return;
+    DateStamp(&ds);
+    ora=(ULONG)ds.ds_Minute*60+ds.ds_Tick/TICKS_PER_SECOND+1;   /* mai 0 */
+    if (!da) da=ora;
+    if (ora-da>=3 || !(Window->Flags&WFLG_WINDOWACTIVE)) {
+        salva_ultime_cartelle();
+        da=0;
     }
 }
 

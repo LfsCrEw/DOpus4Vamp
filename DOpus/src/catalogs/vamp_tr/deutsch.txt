@@ -340,3 +340,9 @@ VS_FLAC_CMD_OFF	FLAC aus: DOpus spielt keine FLAC-Dateien
 VS_W_OGGBAD	keine gültige OGG-Datei (Vorbis oder Opus)
 VS_W_NOTREMOR	tremor.library fehlt: OGG Vorbis nicht abspielbar
 VS_W_NOOPUS	opusfile.library fehlt: OGG Opus nicht abspielbar
+VS_L_AVVIO	Startverzeichnisse:
+VS_AVVIO_CFG	die aus der Konfiguration
+VS_AVVIO_ULT	die zuletzt benutzten
+VS_G_AVVIOCFG	Kon_fig
+VS_G_AVVIOULT	_Letzte
+VS_P_AVVIO	Konfig: die Verzeichnisse aus Config, System, Startup; wo keines steht, das zuletzt benutzte. Letzte: immer die zuletzt offenen.

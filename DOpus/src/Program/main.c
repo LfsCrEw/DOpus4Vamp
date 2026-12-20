@@ -63,7 +63,7 @@ char *argv[];
     struct WBStartup *WBmsg;
     struct WBArg *p;
 //    struct DiskObject *dobj;
-    char **toolarray,*s,*startdir=NULL,buf[32];
+    char **toolarray,*s,*startdir=NULL,buf[256];   /* PORT 1.1.2: era 32, un percorso lungo si perdeva */
     static char startdir_buf[256];   /* PORT: serve un buffer che sopravviva al blocco */
 //    BPTR lock;
 
@@ -358,8 +358,7 @@ kprintF("beepwave: %lx\n",beepwave);
         if (WBmsg->sm_NumArgs > 1) for (a = 1; a < WBmsg->sm_NumArgs; a++)
          {
           p = &(WBmsg->sm_ArgList[a]);
-          NameFromLock(p->wa_Lock,buf,32);
-          startdir = buf;
+          if (NameFromLock(p->wa_Lock,buf,256) && buf[0]) startdir = buf;
          }
     }
     if (user_appicon)
@@ -586,7 +585,7 @@ kprintF("beepwave: %lx\n",beepwave);
         int ultime=(GetVar((STRPTR)"DOpusLastDir0",(STRPTR)tmp,sizeof(tmp),0)>0 ||
                     GetVar((STRPTR)"DOpusLastDir1",(STRPTR)tmp,sizeof(tmp),0)>0);
 
-    if (config->autodirs[0][0] || config->autodirs[1][0] || ultime) {
+    if (config->autodirs[0][0] || config->autodirs[1][0] || ultime || startdir) {
         if (!iconstart) {
             sup=1;
             SetUp(1);
@@ -599,42 +598,49 @@ kprintF("beepwave: %lx\n",beepwave);
 
             scelta[0]=0;
 
-            /* PORT 1.1 (25/11/26, segnalazione del tester francese, scelta
-               dell'utente "comanda la Config"): PRIMA la cartella impostata in
-               Config -> System -> Startup (o passata da riga di comando, che
-               finisce in autodirs[0]); POI l'ultima usata (ENV:DOpusLastDir0/1,
-               salvata all'uscita); POI pannello vuoto. Prima della 1.1 l'ordine
-               era al contrario e la Config non contava mai.
-               Mai un percorso non raggiungibile e mai "inserire il volume":
-               Lock() con i requester spenti. */
+            /* PORT 1.1 (25/11/26, scelta dell'utente "comanda la Config"): PRIMA
+               la cartella di Config -> System -> Startup, POI l'ultima usata,
+               POI pannello vuoto.
+               PORT 1.1.2 (20/12/26): con ENV:DOpusAvvio = 1 (Vampire Center,
+               Diagnostica) le ultime usate passano davanti alla Config. Una
+               cartella data all'avvio (CLI, icona) vince sempre.
+               Mai "inserire il volume": Lock() con i requester spenti. */
             {
                 struct Process *me=(struct Process *)FindTask(NULL);
                 APTR vecchio=me->pr_WindowPtr;
-                int prova;
+                int prova,prima_ultime;
+                char modo[4];
 
+                prima_ultime=(GetVar((STRPTR)"DOpusAvvio",(STRPTR)modo,sizeof(modo),0)>0 && modo[0]=='1');
                 me->pr_WindowPtr=(APTR)-1;
-                for (prova=0;prova<2 && !scelta[0];prova++) {
+                for (prova=0;prova<3 && !scelta[0];prova++) {
                     char cand[300];
+                    int ultima=0;
 
                     cand[0]=0;
                     if (prova==0) {
-                        if (config->autodirs[a][0]) {
-                            LStrnCpy(cand,config->autodirs[a],sizeof(cand)-1);
-                            dtrace("AVVIO: cartella configurata: ");
-                        }
+                        if (a==0 && startdir) LStrnCpy(cand,startdir,255);
                     }
-                    else {
+                    else if ((prova==1)==(prima_ultime!=0)) {
                         char nome[16];
                         lsprintf(nome,"DOpusLastDir%ld",(long)a);
-                        if (GetVar((STRPTR)nome,(STRPTR)cand,sizeof(cand)-1,0)<0)
-                            cand[0]=0;
-                        cand[sizeof(cand)-1]=0;
-                        if (cand[0]) dtrace("AVVIO: ultima cartella usata: ");
+                        if (GetVar((STRPTR)nome,(STRPTR)cand,256,0)<0) cand[0]=0;
+                        ultima=1;
                     }
+                    else LStrnCpy(cand,config->autodirs[a],sizeof(config->autodirs[a])-1);
                     if (!cand[0]) continue;
+                    dtrace((ultima)?"AVVIO: ultima cartella usata: ":"AVVIO: cartella configurata: ");
                     dtrace(cand);
                     dtrace("\n");
-                    if ((lk=Lock((CONST_STRPTR)cand,ACCESS_READ))) {
+                    /* PORT 1.1.2: se l'ultima cartella non c'e' piu' (cancellata,
+                       o era dentro un archivio) si risale alla prima che c'e' */
+                    while (!(lk=Lock((CONST_STRPTR)cand,ACCESS_READ)) && ultima) {
+                        char *fine=(char *)PathPart((STRPTR)cand);
+
+                        if (!*fine || fine==cand) break;
+                        *fine=0;
+                    }
+                    if (lk) {
                         UnLock(lk);
                         strcpy(scelta,cand);
                     }

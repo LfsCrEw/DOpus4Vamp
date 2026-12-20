@@ -1662,3 +1662,27 @@ VS_W_NOOPUS
 opusfile.library non disponibile: OGG Opus non suonabile
 ;opusfile.library not available: OGG Opus cannot be played
 ;
+VS_L_AVVIO
+Cartelle all'avvio:
+;Start drawers:
+;
+VS_AVVIO_CFG
+quelle della Config
+;the ones set in Config
+;
+VS_AVVIO_ULT
+le ultime usate
+;the last ones used
+;
+VS_G_AVVIOCFG
+Con_fig
+;Confi_g
+;
+VS_G_AVVIOULT
+_Ultime usate
+;_Last used
+;
+VS_P_AVVIO
+Config: le cartelle scritte in Config, System, Startup; dove non ce n'e' una, l'ultima usata. Ultime usate: sempre quelle che avevi lasciato aperte.
+;Config: the drawers set in Config, System, Startup; where none is set, the last one used. Last used: always the drawers you left open.
+;

@@ -1,16 +1,16 @@
-Short:        DOpus 4 Vampire Edition 1.1.1 (68020+)
+Short:        DOpus 4 Vampire Edition 1.1.2 (68020+)
 Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
 Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
-Version:      1.1.1
+Version:      1.1.2
 Architecture: m68k-amigaos >= 3.0.0
-Requires:     68020+, OS 3.0+; opt: AHI P96 xadmaster datatypes mpega flacdec
+Requires:     68020+, OS 3.0+; opt: AHI P96 xadmaster mpega flacdec tremor
 Distribution: Aminet
-Kurz:         DOpus 4 Vampire Edition 1.1.1 (68020+)
+Kurz:         DOpus 4 Vampire Edition 1.1.2 (68020+)
 
 [ENGLISH]
 
-Directory Opus 4 Vampire Edition 1.1.1
+Directory Opus 4 Vampire Edition 1.1.2
 ======================================
 
 The classic two-panel file manager Directory Opus 4 (GPL sources by
@@ -27,7 +27,60 @@ name "4 Vampire Edition" instead of a 4.1x number.
 It installs next to any other Opus: it uses its own library,
 dopus4vamp.library, and never touches dopus.library.
 
-This is version 1.1.1.
+This is version 1.1.2. There is ONE package, the same on Aminet and on the
+Apollo Vampire Lair: it runs on every 68020+ Amiga and finds out by itself
+whether a Vampire (68080, AMMX, SAGA, Arne) is there.
+
+
+NEW IN 1.1.2
+------------
+
+Mini player
+  * Play, LoopPlay and double click open a small window that stays in
+    front: name, time, position bar, volume, previous / play-pause / stop
+    / next. DOpus is free at once: copy, move and browse while the music
+    plays. Several selected files make a list.
+  * Keys (window active): Space, + and -, S, N, P, Esc. The volume is the
+    one of the Vampire Center; the window remembers its place.
+  * Sounds inside archives and compressed 8SVX still play inside DOpus.
+    ENV:DOpusPlayer = 0 brings the old Play back.
+
+More sound formats
+  * FLAC through flacdec.library, with its own switch (Vampire Center,
+    Audio page, and internal command FLAC).
+  * OGG: Vorbis through tremor.library, Opus through opusfile.library.
+    DOpus sees by itself which one a file needs.
+  * Double click plays WAV, AIFF, MP3, FLAC and OGG even without a file
+    type for them.
+
+Last drawers
+  * The last drawers are saved while you work, not only when you quit: a
+    reset with DOpus open no longer loses them.
+  * Vampire Center, Diagnostics, "Start drawers": the ones set in Config
+    (as before) or always the last ones used. A drawer that no longer
+    exists is replaced by its parent.
+
+Copy and paste
+  * Also in the fields of the Disk, Icon and Print windows.
+
+Keyboard
+  * cursor.frame = always | keys | never in DirectoryOpus.opts: keys shows
+    the cursor frame only while you use the keyboard.
+
+Fixes
+  * Icons dragged from the Workbench were refused after an iconify.
+  * Double click on an entry that was already selected did not open it.
+  * Double click on PNG icons (.info, OS 3.2) did nothing; big icons are
+    now scaled to fit the Icon window.
+  * The window of a module could stay hidden behind DOpus, which looked
+    frozen.
+  * Scrolling a lister sideways left pieces of the cursor frame.
+  * With Directory Opus 5 running, DOpusCmd and the modules wrote to its
+    port and crashed it. DOpusCmd 1.2 finds the right one.
+  * Starting DOpus twice and choosing Cancel could crash and forgot the
+    last drawers.
+  * If another program keeps a window on the DOpus screen, the screen now
+    closes when that window does.
 
 
 NEW IN 1.1.1
@@ -345,7 +398,7 @@ choose, dopus4vamp.library to LIBS:, the catalogs of the languages you
 pick to LOCALE:Catalogs/, the file classes to S: (it asks before
 replacing yours) and optionally DOpusCmd and DOpusRT to C:. An existing
 configuration is never touched; on a first installation the default
-configuration is installed. Version 1.1.1 needs dopus4vamp.library 22.20.
+configuration is installed. Version 1.1.2 needs dopus4vamp.library 22.20.
 
 Manual installation: copy the drawer anywhere, copy
 Libs/dopus4vamp.library to LIBS:, start DirectoryOpus.
@@ -363,7 +416,7 @@ if you used the function; delete them from both places:
     DOpusMP3 DOpusFLAC DOpusAMMX DOpusSchermoImmagini DOpusAgent
     DOpusAsync
     DOpusToolAIPath DOpusTrace DOpusTracePath
-    DOpusVampDir
+    DOpusVampDir DOpusPlayer DOpusPlayPos DOpusAvvio
 
 Do not use a pattern such as DOpus#?: another Opus keeps its own
 settings in ENVARC: too.
@@ -376,7 +429,8 @@ REQUIREMENTS
   * Optional: ahi.device (WAV/8SVX), Picasso96 and a 15/16/24/32 bit
     Workbench (pictures in a window, otherwise the 1992 screen viewer),
     xadmaster.library (archives), datatypes (PNG/JPEG/GIF in Show),
-    mpega.library (MP3), flacdec.library (FLAC, 68020+, Aminet util/libs).
+    mpega.library (MP3), flacdec.library (FLAC, 68020+, Aminet util/libs),
+    tremor.library (OGG Vorbis), opusfile.library (OGG Opus).
 
 Tested on: Vampire V4 Standalone, core 0x310C, AmigaOS 3.2.3 (Kickstart
 47.115) and AmigaOS 3.9, Picasso96, AHI with the Arne driver.
@@ -405,7 +459,7 @@ unofficial, free, GPL derived version, as allowed by the license.
 
 [ITALIANO]
 
-Directory Opus 4 Vampire Edition 1.1.1
+Directory Opus 4 Vampire Edition 1.1.2
 ======================================
 
 Il classico file manager a due pannelli Directory Opus 4 (sorgenti GPL di
@@ -422,7 +476,61 @@ si chiama "4 Vampire Edition" invece di un numero 4.1x.
 Si installa accanto a qualsiasi altro Opus: usa una sua libreria,
 dopus4vamp.library, e non tocca mai dopus.library.
 
-Questa e' la versione 1.1.1.
+Questa e' la versione 1.1.2. Il pacchetto e' UNO SOLO, uguale su Aminet e
+sull'Apollo Vampire Lair: gira su ogni Amiga 68020+ e riconosce da solo se
+c'e' un Vampire (68080, AMMX, SAGA, Arne).
+
+
+NOVITA' DELLA 1.1.2
+-------------------
+
+Mini player
+  * Play, LoopPlay e il doppio clic aprono una finestrella che resta
+    davanti: nome, tempo, barra, volume, precedente / play-pausa / stop /
+    successivo. DOpus e' subito libero: copi, sposti e navighi mentre la
+    musica suona. Piu' file selezionati fanno una lista.
+  * Tasti (a finestra attiva): Spazio, + e -, S, N, P, Esc. Il volume e'
+    quello del Vampire Center; la finestra ricorda il suo posto.
+  * I suoni dentro gli archivi e gli 8SVX compressi suonano ancora dentro
+    DOpus. ENV:DOpusPlayer = 0 rimette il Play di prima.
+
+Altri formati audio
+  * FLAC con flacdec.library, con il suo interruttore (Vampire Center,
+    pagina Audio, e comando interno FLAC).
+  * OGG: Vorbis con tremor.library, Opus con opusfile.library. DOpus
+    capisce da solo quale serve.
+  * Il doppio clic suona WAV, AIFF, MP3, FLAC e OGG anche senza un tipo di
+    file apposta.
+
+Ultime cartelle
+  * Le ultime cartelle si salvano mentre lavori, non solo uscendo: un
+    reset con DOpus aperto non le perde piu'.
+  * Vampire Center, Diagnostica, "Cartelle all'avvio": quelle della Config
+    (come prima) o sempre le ultime usate. Se una cartella non c'e' piu'
+    si apre quella che la conteneva.
+
+Copia e incolla
+  * Anche nei campi delle finestre Disk, Icon e Print.
+
+Tastiera
+  * cursor.frame = always | keys | never in DirectoryOpus.opts: con keys
+    la cornice del cursore si vede solo usando la tastiera.
+
+Correzioni
+  * Le icone trascinate dal Workbench erano rifiutate dopo un iconify.
+  * Il doppio clic su una voce gia' selezionata non la apriva.
+  * Il doppio clic sulle icone PNG (.info, OS 3.2) non faceva niente; le
+    icone grandi ora si rimpiccioliscono per stare nella finestra.
+  * La finestra di un modulo poteva restare nascosta dietro a DOpus, che
+    sembrava bloccato.
+  * Scorrendo di lato un pannello restavano pezzi della cornice del
+    cursore.
+  * Con Directory Opus 5 aperto, DOpusCmd e i moduli scrivevano alla sua
+    porta e lo facevano cadere. DOpusCmd 1.2 trova quella giusta.
+  * Avviando DOpus due volte e scegliendo Annulla poteva cadere, e
+    dimenticava le ultime cartelle.
+  * Se un altro programma tiene una finestra sullo schermo di DOpus, lo
+    schermo si chiude appena quella si chiude.
 
 
 NOVITA' DELLA 1.1.1
@@ -750,7 +858,7 @@ scegli, dopus4vamp.library in LIBS:, i cataloghi delle lingue scelte in
 LOCALE:Catalogs/, le classi di file in S: (chiede prima di sostituire le
 tue) e, a scelta, DOpusCmd e DOpusRT in C:. Una configurazione esistente
 non viene mai toccata; alla prima installazione si installa quella
-predefinita. La 1.1.1 ha bisogno di dopus4vamp.library 22.20.
+predefinita. La 1.1.2 ha bisogno di dopus4vamp.library 22.20.
 
 Installazione manuale: copia la cartella dove vuoi, copia
 Libs/dopus4vamp.library in LIBS:, avvia DirectoryOpus.
@@ -768,7 +876,7 @@ solo se hai usato la funzione; cancellali da tutti e due i posti:
     DOpusMP3 DOpusFLAC DOpusAMMX DOpusSchermoImmagini DOpusAgent
     DOpusAsync
     DOpusToolAIPath DOpusTrace DOpusTracePath
-    DOpusVampDir
+    DOpusVampDir DOpusPlayer DOpusPlayPos DOpusAvvio
 
 Non usare un modello come DOpus#?: anche un altro Opus tiene
 le sue impostazioni in ENVARC:.
@@ -781,7 +889,8 @@ REQUISITI
   * Facoltativi: ahi.device (WAV/8SVX), Picasso96 e Workbench a 15/16/24/32
     bit (immagini in finestra, altrimenti il visore a schermo del 1992),
     xadmaster.library (archivi), datatypes (PNG/JPEG/GIF in Show),
-    mpega.library (MP3), flacdec.library (FLAC, 68020+, Aminet util/libs).
+    mpega.library (MP3), flacdec.library (FLAC, 68020+, Aminet util/libs),
+    tremor.library (OGG Vorbis), opusfile.library (OGG Opus).
 
 Provato su: Vampire V4 Standalone, core 0x310C, AmigaOS 3.2.3 (Kickstart
 47.115) e AmigaOS 3.9, Picasso96, AHI con driver Arne.

@@ -19,7 +19,7 @@ starting with #! or ; -> SCRIPT).  Not a parser: good enough to read source comf
 #include "hilitecore.h"
 
 /* PORT 1.1.1 (30/11/26): da DOpus 4.20 (GPL), compilato per DOpus4 Vampire */
-static const char ver_hilite[] __attribute__((used)) = "$VER: Hilite 1.1.1 (30.11.2026) DOpus4 Vampire";
+static const char ver_hilite[] __attribute__((used)) = "$VER: Hilite 1.1.2 (20.12.2026) DOpus4 Vampire";
 
 /*
  * Read a text file and write it with ANSI colour escape sequences (to the console or a file), for the viewer's

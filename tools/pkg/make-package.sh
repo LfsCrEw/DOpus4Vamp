@@ -48,7 +48,7 @@ mkdir -p "$P/Program/Libs" "$P/Program/Modules" "$P/Program/C" "$P/Program/S" \
 # --- programma
 cp "$PROG"                   "$P/Program/"
 cp "$B/dopus4vamp.library"   "$P/Program/Libs/"
-for m in ConfigOpus DOpus_Disk DOpus_Icon DOpus_Print DOpus_Vamp DOpus_AgenteIA; do
+for m in ConfigOpus DOpus_Disk DOpus_Icon DOpus_Print DOpus_Vamp DOpus_AgenteIA DOpus_Play; do
     cp "$B/$m" "$P/Program/Modules/"
 done
 for c in DOpusRT DOpusCmd WavPlay; do cp "$B/$c" "$P/Program/C/"; done

@@ -100,6 +100,7 @@ void doidcmp()
 
 foreverloop:
     FOREVER {
+        { extern void cartelle_ricorda(void); cartelle_ricorda(); }   /* PORT 1.1.2 */
         kb_report();     /* PORT 1.1.1: primo problema di DirectoryOpus.opts, una volta */
         waitbits=1<<Window->UserPort->mp_SigBit|1<<count_port->mp_SigBit|rexx_signalbit|INPUTSIG_HOTKEY|1<<snm_port->mp_SigBit;
         if (/*system_version2 &&*/ WorkbenchBase && dopus_appwindow)

@@ -1028,3 +1028,21 @@ tremor.library absente : OGG Vorbis illisible
 VS_W_NOOPUS
 opusfile.library absente : OGG Opus illisible
 ;
+VS_L_AVVIO
+Répertoires au départ :
+;
+VS_AVVIO_CFG
+ceux de la Config
+;
+VS_AVVIO_ULT
+les derniers utilisés
+;
+VS_G_AVVIOCFG
+Confi_g
+;
+VS_G_AVVIOULT
+Derni_ers
+;
+VS_P_AVVIO
+Config : les répertoires de Config, System, Startup ; s'il n'y en a pas, le dernier utilisé. Derniers : toujours ceux laissés ouverts.
+;

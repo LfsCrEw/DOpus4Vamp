@@ -56,8 +56,8 @@ struct Library *P96Base = NULL;   /* per le inline di Picasso96 */
 #include "vamp_gadget_ids.h"
 #include "asl_pos.h"   /* PORT 1.1: finestre ASL ricordate */
 
-#define VAMP_VERSIONE "1.1.1"
-static const char vamp_ver[] = "$VER: DOpus_Vamp " VAMP_VERSIONE " (29.11.26)";
+#define VAMP_VERSIONE "1.1.2"
+static const char vamp_ver[] = "$VER: DOpus_Vamp " VAMP_VERSIONE " (20.12.2026)";
 
 /* Registri Apollo (SAGA-doc: "index" -> mappa registri).
    Sono a 16 BIT: leggere un longword a $DFF3FC coinvolge anche $DFF3FE e
@@ -349,6 +349,13 @@ static void pagina_macchina(void)
     paragrafo_da(VG_COL_ETICH, VG_RIGA_TESTO + 18, S(VS_P_MACHINE), 3);
 }
 
+static int avvio_ultime(void)
+{
+    char b[4];
+
+    return GetVar((CONST_STRPTR)"DOpusAvvio", (STRPTR)b, sizeof(b), 0) > 0 && b[0] == '1';
+}
+
 static void pagina_diagnostica(void)
 {
     const char *et[] = { S(VS_L_TRACE), S(VS_L_DRAWER), S(VS_L_FILE), NULL };
@@ -380,6 +387,16 @@ static void pagina_diagnostica(void)
               S(VS_P_TRACE1));
     paragrafo(VG_RIGA_AZIONI + 7,
               S(VS_P_TRACE2));
+
+    /* PORT 1.1.2 (20/12/26): da quali cartelle parte DOpus */
+    {
+        const char *av[] = { S(VS_L_AVVIO), NULL };
+        int c = gui_colonna_valori(VG_COL_ETICH, av);
+
+        gui_campo_largo(VD_RIGA_AVVIO, VG_COL_ETICH, c, av[0],
+                        avvio_ultime() ? S(VS_AVVIO_ULT) : S(VS_AVVIO_CFG), LARG_VAL(c));
+        paragrafo_da(VG_COL_ETICH, VD_RIGA_AVVIO + 4, S(VS_P_AVVIO), 4);
+    }
 }
 
 /* ------------------------------------------------------- Ottimizzazioni */
@@ -1222,6 +1239,10 @@ int main(int argc, char *argv[])
                     else if (ev.id == VO_CARTELLA) {
                         if (scegli_cartella(S(VS_ASL_MEASURE), "DOpusVampDir", "SYS:C"))
                             vm_misurato = 0;
+                        disegna_pagina();
+                    }
+                    else if (ev.id == VD_AVVIOCFG || ev.id == VD_AVVIOULT) {
+                        scrivi_var("DOpusAvvio", (ev.id == VD_AVVIOULT) ? "1" : "0");
                         disegna_pagina();
                     }
                     else if (ev.id == VD_CARTELLA) {

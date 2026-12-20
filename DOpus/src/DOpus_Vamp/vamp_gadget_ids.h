@@ -112,23 +112,35 @@ static const int vg_ids[VG_NUM_GADGETS] = {
     {RO_HeightFine, 4}, {RO_HighRecess, TRUE}, \
     {TAG_END, 0}
 
+#define VG_AZIONE_R(id, n, riga) \
+    {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN}, \
+    {RO_GadgetID, (id)}, \
+    {RO_Left, VG_COL_AZ(n)}, {RO_Top, (riga)}, {RO_Width, VG_LARG_AZ}, {RO_Height, 1}, \
+    {RO_HeightFine, 4}, {RO_HighRecess, TRUE}, \
+    {TAG_END, 0}
+
 enum {
     VD_SPENTA = 20,
     VD_ATTIVA,
     VD_DETTAGLIATA,
     VD_CARTELLA,
+    VD_AVVIOCFG,        /* PORT 1.1.2: cartelle all'avvio: Config o ultime usate */
+    VD_AVVIOULT,
     VD_FINE
 };
 #define VD_NUM (VD_FINE - VD_SPENTA)
+#define VD_RIGA_AVVIO (VG_RIGA_AZIONI + 12)
 
 static struct TagItem
     vd_spenta[]      = { VG_AZIONE(VD_SPENTA,      0) },
     vd_attiva[]      = { VG_AZIONE(VD_ATTIVA,      1) },
     vd_dettagliata[] = { VG_AZIONE(VD_DETTAGLIATA, 2) },
-    vd_cartella[]    = { VG_AZIONE(VD_CARTELLA,    3) };
+    vd_cartella[]    = { VG_AZIONE(VD_CARTELLA,    3) },
+    vd_avviocfg[]    = { VG_AZIONE_R(VD_AVVIOCFG,  0, VD_RIGA_AVVIO + 2) },
+    vd_avvioult[]    = { VG_AZIONE_R(VD_AVVIOULT,  1, VD_RIGA_AVVIO + 2) };
 
-static struct TagItem *vd_tags[VD_NUM] = { vd_spenta, vd_attiva, vd_dettagliata, vd_cartella };
-static const int   vd_ids[VD_NUM]   = { VS_G_TOFF, VS_G_TON, VS_G_TDET, VS_G_DRAWER };
+static struct TagItem *vd_tags[VD_NUM] = { vd_spenta, vd_attiva, vd_dettagliata, vd_cartella, vd_avviocfg, vd_avvioult };
+static const int   vd_ids[VD_NUM]   = { VS_G_TOFF, VS_G_TON, VS_G_TDET, VS_G_DRAWER, VS_G_AVVIOCFG, VS_G_AVVIOULT };
 static const char *vd_testi[VD_NUM];
 
 /* ------------------------------------------------- pagina Audio */
@@ -140,12 +152,6 @@ static const char *vd_testi[VD_NUM];
     {RO_HeightFine, 4}, {RO_HighRecess, TRUE}, \
     {TAG_END, 0}
 
-#define VG_AZIONE_R(id, n, riga) \
-    {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN}, \
-    {RO_GadgetID, (id)}, \
-    {RO_Left, VG_COL_AZ(n)}, {RO_Top, (riga)}, {RO_Width, VG_LARG_AZ}, {RO_Height, 1}, \
-    {RO_HeightFine, 4}, {RO_HighRecess, TRUE}, \
-    {TAG_END, 0}
 
 enum {
     VA_8BIT = 30,

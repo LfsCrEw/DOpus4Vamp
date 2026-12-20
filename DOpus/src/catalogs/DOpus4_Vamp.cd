@@ -1246,3 +1246,21 @@ tremor.library not available: OGG Vorbis cannot be played
 VS_W_NOOPUS (414//)
 opusfile.library not available: OGG Opus cannot be played
 ;
+VS_L_AVVIO (415//)
+Start drawers:
+;
+VS_AVVIO_CFG (416//)
+the ones set in Config
+;
+VS_AVVIO_ULT (417//)
+the last ones used
+;
+VS_G_AVVIOCFG (418//)
+Confi_g
+;
+VS_G_AVVIOULT (419//)
+_Last used
+;
+VS_P_AVVIO (420//)
+Config: the drawers set in Config, System, Startup; where none is set, the last one used. Last used: always the drawers you left open.
+;

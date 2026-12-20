@@ -30,7 +30,7 @@
 #include "amigent.h"   /* PORT 1.1: amigentd 1.5.0 (facoltativo) */
 #include "asl_pos.h"  /* PORT 1.1: finestre ASL ricordate */
 /* PORT 1.1 (26/11/26): numero di versione per il comando Version */
-static const char vamp_ver[] __attribute__((used)) = "$VER: DOpus_AgenteIA 1.1.1 (29.11.2026)";
+static const char vamp_ver[] __attribute__((used)) = "$VER: DOpus_AgenteIA 1.1.2 (20.12.2026)";
 
 
 struct Library *AslBase = NULL;

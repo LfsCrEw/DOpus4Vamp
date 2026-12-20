@@ -18,7 +18,7 @@
 #include <string.h>
 #include "vloc.h"
 /* PORT 1.1 (26/11/26): numero di versione per il comando Version */
-static const char vamp_ver[] __attribute__((used)) = "$VER: WavPlay 1.1 (26.11.2026)";
+static const char vamp_ver[] __attribute__((used)) = "$VER: WavPlay 1.2 (20.12.2026)";
 
 
 extern int  ahi_open(void);

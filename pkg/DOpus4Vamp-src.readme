@@ -1,30 +1,29 @@
-Short:        DOpus 4 Vampire Ed. 1.1.1 (Sources)
+Short:        DOpus 4 Vampire Ed. 1.1.2 (Sources)
 Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
 Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
-Version:      1.1.1
+Version:      1.1.2
 Replaces:     util/dopus/DOpus4Vamp-src.lha
 Architecture: generic
 Requires:     GCC 6.5 m68k-amigaos cross compiler, vasm, AmigaOS 3.x NDK
 Distribution: Aminet
-Kurz:         DOpus 4 Vampire Ed. 1.1.1 (Quelltext)
+Kurz:         DOpus 4 Vampire Ed. 1.1.2 (Quelltext)
 
 [ENGLISH]
 
-Directory Opus 4 Vampire Edition 1.1.1 - Complete Source Code
+Directory Opus 4 Vampire Edition 1.1.2 - Complete Source Code
 ===========================================================
 
 This archive contains the complete C and assembly source code, build
-scripts and localisation files of Directory Opus 4 Vampire Edition 1.1.1:
+scripts and localisation files of Directory Opus 4 Vampire Edition 1.1.2:
 the 4.16 GPL sources, the fixes and features taken from Directory Opus
 4.17 (dopus4-os3, SourceForge - thank you!), ideas from Directory Opus
 4.20 rewritten in our own way, and the work of this edition.
 Every change is marked in the code with a "PORT" comment (in Italian)
 that says what was changed and why.
 
-The official home of the project is the Apollo Vampire Lair,
-https://apollo-vampire-lair.com/ (Full Edition). On Aminet you find the
-Aminet Edition, DOpus4VampAminet.lha (util/dopus).
+Since 1.1.2 there is ONE program package, the same on Aminet (util/dopus)
+and on the Apollo Vampire Lair.
 
 
 ARCHIVE CONTENTS
@@ -34,6 +33,9 @@ ARCHIVE CONTENTS
   * DOpus/src/Library/      dopus4vamp.library (coexists with dopus.library).
   * DOpus/src/Config/       ConfigOpus preferences editor (no MUI).
   * DOpus/src/DOpus_Vamp/   Vampire Center module.
+  * DOpus/src/DOpus_Play/   mini player module (sound in the background).
+  * DOpus/src/port/tremor_sdk/  headers of tremor.library (BSD, Xiph.Org;
+                            see COPYING.tremor and COPYING.libogg).
   * DOpus/src/DOpus_Agent/  AgenteIA module (DOPUS.1 command bus).
   * DOpus/src/DOpus_Disk/,  DOpus_Icon/, DOpus_Print/ classic modules.
   * DOpus/src/DOpusRT/      DOpusRT command.
@@ -46,7 +48,7 @@ ARCHIVE CONTENTS
                             and from 4.17 Catalan, Spanish, French, Turkish,
                             Czech; align_cd.py, make_vamp_cd.py, filtra_ct.py,
                             applica_tr.py and vamp_tr/ (German and French
-                            texts up to 1.1.1, ID<TAB>text).
+                            texts up to 1.1.2, ID<TAB>text).
   * tools/                  DOpusCmd and test tools, MakeDefCfg (writes the
                             default configuration with standard drives only),
                             pkg/ (package script, GlowIcon maker, icons).
@@ -71,9 +73,9 @@ Edit the TC= line at the top of build-gcc.sh to point to your toolchain.
 There are no makefiles: the two scripts are the whole build.
 
 Two editions from the same sources:
-  ./build-gcc.sh                     Full Edition
-  EDIZIONE=AMINET ./build-gcc.sh     Aminet Edition: only the program is
-                                     rebuilt (-DDOPUS_AMINET) into
+  ./build-gcc.sh                     the program and its modules
+  EDIZIONE=AMINET ./build-gcc.sh     old Aminet Edition (no longer released):
+                                     only the program (-DDOPUS_AMINET) in
                                      build/aminet/DirectoryOpus
 The Aminet Edition shows a requester pointing to the Apollo Vampire Lair
 at start-up and then every 10 minutes, only while DOpus is idle and its
@@ -108,19 +110,18 @@ GPSoftware. The XAD headers are by Dirk Stoecker (xadmaster.library).
 
 [ITALIANO]
 
-Directory Opus 4 Vampire Edition 1.1.1 - Sorgenti completi
+Directory Opus 4 Vampire Edition 1.1.2 - Sorgenti completi
 ========================================================
 
 Questo archivio contiene tutti i sorgenti C e assembly, gli script di
 compilazione e i file di localizzazione di Directory Opus 4 Vampire Edition
-1.1.1: i sorgenti GPL della 4.16, le correzioni e funzioni prese da Directory
+1.1.2: i sorgenti GPL della 4.16, le correzioni e funzioni prese da Directory
 Opus 4.17 (dopus4-os3, SourceForge - grazie!) e il lavoro di questa
 edizione. Ogni modifica e' segnata nel codice con un commento "PORT" che
 dice cosa e' stato cambiato e perche'.
 
-La casa ufficiale del progetto e' l'Apollo Vampire Lair,
-https://apollo-vampire-lair.com/ (Full Edition). Su Aminet c'e' l'Aminet
-Edition, DOpus4VampAminet.lha (util/dopus).
+Dalla 1.1.2 il pacchetto del programma e' UNO SOLO, uguale su Aminet
+(util/dopus) e sull'Apollo Vampire Lair.
 
 
 CONTENUTO
@@ -144,7 +145,7 @@ CONTENUTO
                             francese, turco, ceco; align_cd.py,
                             make_vamp_cd.py, filtra_ct.py, applica_tr.py e
                             vamp_tr/ (testi tedeschi e francesi fino
-                            alla 1.1.1, ID<TAB>testo).
+                            alla 1.1.2, ID<TAB>testo).
   * tools/                  DOpusCmd e strumenti di prova, MakeDefCfg (scrive
                             la configurazione predefinita con soli drive
                             standard), pkg/ (script del pacchetto, generatore
@@ -170,9 +171,9 @@ Modificare la riga TC= in cima a build-gcc.sh per indicare la propria
 toolchain. Non ci sono makefile: i due script sono tutta la compilazione.
 
 Due edizioni dagli stessi sorgenti:
-  ./build-gcc.sh                     Full Edition
-  EDIZIONE=AMINET ./build-gcc.sh     Aminet Edition: ricompila solo il
-                                     programma (-DDOPUS_AMINET) in
+  ./build-gcc.sh                     il programma e i moduli
+  EDIZIONE=AMINET ./build-gcc.sh     vecchia Aminet Edition (non piu' usata):
+                                     solo il programma (-DDOPUS_AMINET) in
                                      build/aminet/DirectoryOpus
 L'Aminet Edition mostra un requester che rimanda all'Apollo Vampire Lair
 all'avvio e poi ogni 10 minuti, solo con DOpus fermo e la sua finestra

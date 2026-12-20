@@ -18,7 +18,7 @@ Checks all pieces first (missing / wrong size), writes to NAME.combine and renam
 #include "../Split/cmdhelp.h"
 
 /* PORT 1.1.1 (30/11/26): da DOpus 4.20 (GPL), compilato per DOpus4 Vampire */
-static const char ver_combine[] __attribute__((used)) = "$VER: Combine 1.1.1 (30.11.2026) DOpus4 Vampire";
+static const char ver_combine[] __attribute__((used)) = "$VER: Combine 1.1.2 (20.12.2026) DOpus4 Vampire";
 
 static const char help[] =
     "Combine - put the pieces made by Split (or 7-Zip volumes, HJSplit, any NAME.001 NAME.002 ...) together\n"
