@@ -811,6 +811,14 @@ int buttons;
 
 void cleanupiconify()
 {
+    /* PORT 1.1.2: l'AppWindow va tolta SEMPRE prima di chiudere la finestra,
+       non solo con la bancata dei pulsanti. Restando piena dopo la barra del
+       titolo, la finestra vera non veniva piu' registrata (main.c) e le icone
+       trascinate dal Workbench erano rifiutate fino al riavvio. */
+    if (dopus_appwindow) {
+        RemoveAppWindow(dopus_appwindow);
+        dopus_appwindow=NULL;
+    }
     if (icon_type&ICON_APPICON) {
         RemoveAppIcon(appicon);
         appicon=NULL;
@@ -827,10 +835,6 @@ void cleanupiconify()
         if (Window) {
             if (status_flags&STATUS_ISINBUTTONS) {
                 free_colour_table();
-                if (WorkbenchBase && dopus_appwindow) {
-                    RemoveAppWindow(dopus_appwindow);
-                    dopus_appwindow=NULL;
-                }
                 config->iconbutx=Window->LeftEdge;
                 config->iconbuty=Window->TopEdge;
             }

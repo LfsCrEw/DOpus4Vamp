@@ -28,7 +28,7 @@ int iconwin_mostra(struct Screen *scr, const char *nome)
     struct Rectangle r;
     struct RastPort trp;
     char titolo[160];
-    int iw, ih, ww, wh, x1, x2, y, fatto = 0, esci = 0;
+    int iw, ih, ww, wh, x1, x2, y, fatto = 0, esci = 0, premuto = 0;
 
     if (!scr || !nome || !IconBase || IconBase->lib_Version < 44) return 0;
 
@@ -116,7 +116,11 @@ int iconwin_mostra(struct Screen *scr, const char *nome)
                     break;
                 case IDCMP_MOUSEBUTTONS:
                     if (code == MENUDOWN) fatto = esci = 1;
-                    else if (code == SELECTUP) fatto = 1;
+                    /* PORT 1.1.2: conta solo un clic cominciato QUI. DOpus apre alla
+                       pressione del secondo clic: il suo rilascio arrivava a
+                       questa finestra e la chiudeva appena aperta. */
+                    else if (code == SELECTDOWN) premuto = 1;
+                    else if (code == SELECTUP && premuto) fatto = 1;
                     break;
                 default:
                     break;

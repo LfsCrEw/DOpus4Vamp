@@ -487,8 +487,14 @@ struct Directory *temp;
 select(win,o)
 int win,o;
 {
-    int a,dbclick,sel=1;
+    int a,doppio,sel=1;
     struct Directory *temp;
+    /* PORT 1.1.2: l'ultimo clic, qualunque fosse lo stato della voce. Prima
+       l'ora si segnava solo quando il clic SELEZIONAVA: su una voce gia'
+       selezionata il doppio clic la deselezionava, la riselezionava e non
+       entrava. "voce_clic" si confronta soltanto, non si legge mai. */
+    static struct Directory *voce_clic=NULL;
+    static ULONG clic_sec=0,clic_micro=0;
 
     a=o+dopus_curwin[win]->offset;
     if (o>=scrdata_dispwin_lines || a>=dopus_curwin[win]->total) return(0);
@@ -500,21 +506,31 @@ int win,o;
         sel=toggleselect(win,o,temp);
         cursor_set(win,temp);   /* PORT 1.1.1: il cursore va dove si clicca */
 
-        if (sel) {
-            dbclick=DoubleClick(time_previous_sec,time_previous_micro,
-                time_current_sec,time_current_micro);
-        }
-        else {
-            dbclick=-1;
+        /* time_previous_* e last_selected_entry restano come prima: servono al
+           clic incrociato fra le due liste (doactive) e al tasto destro */
+        if (!sel) {
             time_previous_sec=time_current_sec;
             time_previous_micro=time_current_micro;
+            last_selected_entry=temp;
         }
 
-        if (dbclick==-1) last_selected_entry=temp;
-        else if (dbclick && last_selected_entry==temp) {
-            if (ENTRYTYPE(temp->type)!=ENTRY_FILE || (config->generalflags&GENERAL_DOUBLECLICK)) {
-                if (activate_entry(win,temp,1)) return(2);
+        doppio=(voce_clic==temp &&
+            DoubleClick(clic_sec,clic_micro,time_current_sec,time_current_micro));
+        if (doppio) voce_clic=NULL;
+        else {
+            voce_clic=temp;
+            clic_sec=time_current_sec;
+            clic_micro=time_current_micro;
+        }
+
+        if (doppio && (ENTRYTYPE(temp->type)!=ENTRY_FILE || (config->generalflags&GENERAL_DOUBLECLICK))) {
+            /* era selezionata prima dei due clic: si toglie la selezione, cosi'
+               il doppio clic lascia la voce sempre nello stesso stato */
+            if (!sel) {
+                toggleselect(win,o,temp);
+                sel=1;
             }
+            if (activate_entry(win,temp,1)) return(2);
         }
     }
     return(!sel);
