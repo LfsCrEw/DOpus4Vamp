@@ -351,6 +351,22 @@ Manual installation: copy the drawer anywhere, copy
 Libs/dopus4vamp.library to LIBS:, start DirectoryOpus.
 
 
+REMOVING THE PROGRAM
+--------------------
+
+Delete the program drawer, LIBS:dopus4vamp.library, the dopus4*.catalog
+files in LOCALE:Catalogs/ and, if you installed them, C:DOpusCmd and
+C:DOpusRT. The settings are small files in ENVARC: and ENV:, present only
+if you used the function; delete them from both places:
+
+    DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
+    DOpusMP3 DOpusAMMX DOpusSchermoImmagini DOpusAgent DOpusAsync
+    DOpusToolAIPath DOpusTrace DOpusTracePath
+
+Do not use a pattern such as DOpus#?: another Opus keeps its own
+settings in ENVARC: too.
+
+
 REQUIREMENTS
 ------------
 
@@ -736,6 +752,22 @@ predefinita. La 1.1.1 ha bisogno di dopus4vamp.library 22.20.
 
 Installazione manuale: copia la cartella dove vuoi, copia
 Libs/dopus4vamp.library in LIBS:, avvia DirectoryOpus.
+
+
+TOGLIERE IL PROGRAMMA
+---------------------
+
+Cancella la cartella del programma, LIBS:dopus4vamp.library, i file
+dopus4*.catalog in LOCALE:Catalogs/ e, se li hai installati, C:DOpusCmd e
+C:DOpusRT. Le impostazioni sono piccoli file in ENVARC: e ENV:, presenti
+solo se hai usato la funzione; cancellali da tutti e due i posti:
+
+    DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
+    DOpusMP3 DOpusAMMX DOpusSchermoImmagini DOpusAgent DOpusAsync
+    DOpusToolAIPath DOpusTrace DOpusTracePath
+
+Non usare un modello come DOpus#?: anche un altro Opus tiene
+le sue impostazioni in ENVARC:.
 
 
 REQUISITI
