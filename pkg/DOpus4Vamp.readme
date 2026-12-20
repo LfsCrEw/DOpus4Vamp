@@ -4,7 +4,7 @@ Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
 Version:      1.1.1
 Architecture: m68k-amigaos >= 3.0.0
-Requires:     68020+, OS 3.0+ ; opt: AHI, P96, xadmaster, datatypes, mpega
+Requires:     68020+, OS 3.0+ ; opt: AHI, P96, xadmaster, datatypes, mpega, flacdec
 Distribution: Aminet
 Kurz:         DOpus 4 Vampire Edition 1.1.1 (68020+)
 
@@ -360,7 +360,8 @@ C:DOpusRT. The settings are small files in ENVARC: and ENV:, present only
 if you used the function; delete them from both places:
 
     DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
-    DOpusMP3 DOpusAMMX DOpusSchermoImmagini DOpusAgent DOpusAsync
+    DOpusMP3 DOpusFLAC DOpusAMMX DOpusSchermoImmagini DOpusAgent
+    DOpusAsync
     DOpusToolAIPath DOpusTrace DOpusTracePath
     DOpusVampDir
 
@@ -375,7 +376,7 @@ REQUIREMENTS
   * Optional: ahi.device (WAV/8SVX), Picasso96 and a 15/16/24/32 bit
     Workbench (pictures in a window, otherwise the 1992 screen viewer),
     xadmaster.library (archives), datatypes (PNG/JPEG/GIF in Show),
-    mpega.library (MP3).
+    mpega.library (MP3), flacdec.library (FLAC, 68020+, Aminet util/libs).
 
 Tested on: Vampire V4 Standalone, core 0x310C, AmigaOS 3.2.3 (Kickstart
 47.115) and AmigaOS 3.9, Picasso96, AHI with the Arne driver.
@@ -764,7 +765,8 @@ C:DOpusRT. Le impostazioni sono piccoli file in ENVARC: e ENV:, presenti
 solo se hai usato la funzione; cancellali da tutti e due i posti:
 
     DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
-    DOpusMP3 DOpusAMMX DOpusSchermoImmagini DOpusAgent DOpusAsync
+    DOpusMP3 DOpusFLAC DOpusAMMX DOpusSchermoImmagini DOpusAgent
+    DOpusAsync
     DOpusToolAIPath DOpusTrace DOpusTracePath
     DOpusVampDir
 
@@ -779,7 +781,7 @@ REQUISITI
   * Facoltativi: ahi.device (WAV/8SVX), Picasso96 e Workbench a 15/16/24/32
     bit (immagini in finestra, altrimenti il visore a schermo del 1992),
     xadmaster.library (archivi), datatypes (PNG/JPEG/GIF in Show),
-    mpega.library (MP3).
+    mpega.library (MP3), flacdec.library (FLAC, 68020+, Aminet util/libs).
 
 Provato su: Vampire V4 Standalone, core 0x310C, AmigaOS 3.2.3 (Kickstart
 47.115) e AmigaOS 3.9, Picasso96, AHI con driver Arne.
