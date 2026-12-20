@@ -38,9 +38,9 @@ the existing commercial status of Directory Opus 5.
 /* PORT (13/11/26): forma "nome versione.revisione (data)" che C:Version e
    l'Installer sanno leggere (prima stampava solo "DirectoryOpus 4") */
 #ifdef DOPUS_AMINET
-char *version="$VER: DirectoryOpus4Vampire-Aminet 1.1.1 (29.11.2026)";
+char *version="$VER: DirectoryOpus4Vampire-Aminet 1.1.2 (20.12.2026)";
 #else
-char *version="$VER: DirectoryOpus4Vampire 1.1.1 (29.11.2026)";
+char *version="$VER: DirectoryOpus4Vampire 1.1.2 (20.12.2026)";
 #endif
 
 void about()
