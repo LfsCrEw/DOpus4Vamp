@@ -29,6 +29,8 @@ It installs next to any other Opus: it uses its own library, `dopus4vamp.library
 - WAV, AIFF/AIFC, 8SVX, **MP3**, **FLAC** and **OGG** (Vorbis and Opus).
 - Through AHI on every Amiga, or straight on the SAGA channels (Arne) of a Vampire V4.
 
+![Mini player with a FLAC file](docs/immagini/player-flac.jpg) ![Mini player with an MP3 file](docs/immagini/player-mp3.jpg)
+
 **Pictures**
 - IFF (HAM6/HAM8 and 24/32 bit too), PNG, JPEG, GIF and every other datatype, in true colour: in a window on the Workbench or full screen.
 
@@ -132,6 +134,9 @@ Nelle schermate in alto: la prima è la configurazione originale, quella che tro
 
 - **File e cartelle:** gli archivi (LhA, LZX, ZIP e tutti i formati di xadmaster) si aprono come cartelle. Annulla per Rename, Move sullo stesso disco, Comment, Protect e Makedir. Copia e incolla in ogni campo, ordine naturale dei nomi, colonne da allargare col mouse, cursore da tastiera, file oltre i 2 GB. Niente viene cancellato se non è stato copiato davvero.
 - **Suono:** **mini player** in sottofondo con nome, tempo, barra, volume e lista, mentre DOpus resta libero. WAV, AIFF/AIFC, 8SVX, **MP3**, **FLAC** e **OGG** (Vorbis e Opus). Con AHI su ogni Amiga, o diretto sui canali SAGA (Arne) della Vampire V4.
+
+  ![Il mini player con un FLAC](docs/immagini/player-flac.jpg) ![Il mini player con un MP3](docs/immagini/player-mp3.jpg)
+
 - **Immagini:** IFF (anche HAM6/HAM8 e 24/32 bit), PNG, JPEG, GIF e ogni altro datatype a colori veri, in finestra sul Workbench o a schermo pieno.
 - **Vampire Center:** stato della macchina, diagnostica, impostazioni di audio, immagini e AMMX, prove di velocità fra codice 68k e AMMX. Senza Vampire le sue parti restano spente.
 - **Bus di comandi:** `DOpusCmd` comanda DOpus dagli script attraverso la porta ARexx. Il modulo AgenteIA apre lo stesso bus a un agente IA. Dopo l'installazione è **spento**.
