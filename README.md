@@ -109,9 +109,9 @@ Free software under the **GNU General Public License version 2** (see [`LICENSE`
 ### Thanks to
 
 - Andreas Wendorf, author of Amigent: DOpusCmd writing to the port of Directory Opus 5, and the settings left behind after removing the beta.
-- One B: the cursor frame, now optional, and with it the pieces it left while scrolling a lister sideways.
-- The French beta tester: the freeze at start-up of 1.0, with patient traces, and the order of the start-up drawers.
-- The beta testers who reported the shifted selection in the ConfigOpus hex viewer and the Installer looked for only in C:.
+- One B: the cursor frame, now optional, and with it the pieces it left while scrolling a lister sideways; the shifted selection in the ConfigOpus hex viewer.
+- Michael_1260: the freeze at start-up of 1.0, with patient traces, and the order of the start-up drawers.
+- DanyPPC: the Installer looked for only in C:.
 - tommysammy (DOpus Ultimate) and the authors of Directory Opus 4.17 and 4.20, for their work and their ideas.
 
 Directory Opus, DOpus and Opus are trademarks of GPSoftware.
@@ -172,9 +172,9 @@ Software libero sotto **GNU General Public License versione 2** (vedi [`LICENSE`
 ### Grazie a
 
 - Andreas Wendorf, autore di Amigent: DOpusCmd che scriveva alla porta di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la beta.
-- One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che lasciava scorrendo un pannello di lato.
-- Il beta tester francese: il blocco all'avvio della 1.0, con tracce mandate con pazienza, e l'ordine delle cartelle d'avvio.
-- I beta tester che hanno segnalato la selezione spostata nel visore esadecimale di ConfigOpus e l'Installer cercato solo in C:.
+- One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che lasciava scorrendo un pannello di lato; la selezione spostata nel visore esadecimale di ConfigOpus.
+- Michael_1260: il blocco all'avvio della 1.0, con tracce mandate con pazienza, e l'ordine delle cartelle d'avvio.
+- DanyPPC: l'Installer cercato solo in C:.
 - tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e 4.20, per il loro lavoro e le loro idee.
 
 Directory Opus, DOpus e Opus sono marchi di GPSoftware.

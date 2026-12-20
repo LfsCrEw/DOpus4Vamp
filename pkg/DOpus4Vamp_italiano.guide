@@ -259,7 +259,7 @@
 @node New101 "Novita' della 1.0.1"
 @{b}Novita' della 1.0.1@{ub}
 
-Versione di sole correzioni. Grazie al beta tester francese che ha
+Versione di sole correzioni. Grazie a Michael_1260, che ha
 segnalato il blocco e ci ha mandato le tracce con pazienza.
 
   - @{b}Blocco totale@{ub} (nemmeno Ctrl-Amiga-Amiga) su alcuni sistemi,
@@ -619,11 +619,11 @@ Segnalazioni e idee che hanno migliorato il programma:
     di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la
     beta.
   * One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che
-    lasciava scorrendo un pannello di lato.
-  * Il beta tester francese: il blocco all'avvio della 1.0, con tracce
-    mandate con pazienza, e l'ordine delle cartelle d'avvio.
-  * I beta tester che hanno segnalato la selezione spostata nel visore
-    esadecimale di ConfigOpus e l'Installer cercato solo in C:.
+    lasciava scorrendo un pannello di lato; la selezione spostata nel
+    visore esadecimale di ConfigOpus.
+  * Michael_1260: il blocco all'avvio della 1.0, con tracce mandate con
+    pazienza, e l'ordine delle cartelle d'avvio.
+  * DanyPPC: l'Installer cercato solo in C:.
   * tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e
     4.20, per il loro lavoro e le loro idee.
 @endnode
