@@ -10,7 +10,11 @@ It installs next to any other Opus: it uses its own library, `dopus4vamp.library
 
 *[Italiano più sotto](#italiano)*
 
-![Directory Opus 4 Vampire Edition at work](docs/immagini/principale.jpg)
+![Directory Opus 4 Vampire Edition with its default configuration](docs/immagini/principale.jpg)
+
+*The default configuration, as installed. Colours, fonts, buttons and layout are all yours to change in ConfigOpus: here is one possibility.*
+
+![The same program with another configuration](docs/immagini/personalizzato.png)
 
 ## Features
 
@@ -113,6 +117,8 @@ Directory Opus, DOpus and Opus are trademarks of GPSoftware.
 È sviluppato e provato su una Vampire V4 Standalone (Apollo 68080), ma non la richiede: c'è **un solo pacchetto per tutti gli Amiga 68020+**, e il programma capisce da solo se c'è una Vampire.
 
 Convive con ogni altro Opus: usa una libreria sua, `dopus4vamp.library`, e non tocca mai `dopus.library`.
+
+Nelle schermate in alto: la prima è la configurazione originale, quella che trovi appena installato; la seconda è un esempio di come si può cambiare con ConfigOpus (colori, font, pulsanti e disposizione).
 
 ### Cosa fa
 
