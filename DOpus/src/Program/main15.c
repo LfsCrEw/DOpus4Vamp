@@ -177,6 +177,10 @@ D(bug("Archive recognized: %s\n",cl->xc_ArchiverName));
     if (ahi_e_suono(buf)) {         /* PORT 1.1.2 (20/12/26): WAV, AIFF, MP3, FLAC senza classe */
         dostatustext(globstring[STR_PLAYING_FILE]);
         if (MUSICBase) FlushModule();
+        if (play_fuori(buf,(config->viewbits&VIEWBITS_PLAYLOOP)?1:0,1)) {
+            okay();
+            return;
+        }
         strcpy(func_single_file,name);
         a=doplay8svx(buf,(config->viewbits&VIEWBITS_PLAYLOOP)?1:0);
         kill8svx();

@@ -81,6 +81,7 @@ int act,inact,rexx;
     static int entry_depth;
     char progress_copy=0,prog_indicator=0;
     BOOL arcfile;
+    int play_primo=1;   /* PORT 1.1.2: il primo file comincia la lista del player */
 
     /* PORT 1.1 (26/11/26): Undo. Un nuovo comando che cambia i file
        svuota il diario dell'ultima operazione (vedi annulla.c) */
@@ -1333,6 +1334,13 @@ functionloop:
                     }
                     else if (a) okayflag=1;
                     else file=NULL;
+                }
+                /* PORT 1.1.2: in sottofondo con DOpus_Play, DOpus resta libero.
+                   Un file estratto da un archivio sparisce a fine giro: quello
+                   si suona qui come prima. */
+                else if (!arcfile && play_fuori(sourcename,(function==FUNC_LOOPPLAY),play_primo)) {
+                    play_primo=0;
+                    okayflag=1;
                 }
                 else {
                     a=doplay8svx(sourcename,(function==FUNC_LOOPPLAY));

@@ -1237,3 +1237,12 @@ FLAC on: %s
 VS_FLAC_CMD_OFF (411//)
 FLAC off: DOpus does not play FLAC files
 ;
+VS_W_OGGBAD (412//)
+not a valid OGG file (Vorbis or Opus)
+;
+VS_W_NOTREMOR (413//)
+tremor.library not available: OGG Vorbis cannot be played
+;
+VS_W_NOOPUS (414//)
+opusfile.library not available: OGG Opus cannot be played
+;

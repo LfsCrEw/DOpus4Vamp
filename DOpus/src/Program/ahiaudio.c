@@ -24,6 +24,11 @@ struct Library *MPEGABase = NULL;
 /* PORT 1.1.2 (20/12/26): FLAC con flacdec.library, ENV:DOpusFLAC come DOpusMP3 */
 #include "../port/flacdec_lib.h"
 struct Library *FLACDecBase = NULL;
+/* PORT 1.1.2 (20/12/26): Ogg Vorbis (tremor.library) e Ogg Opus (opusfile.library) */
+#include <tremor/ivorbisfile.h>
+#include "../port/opusfile_lib.h"
+struct Library *TremorBase = NULL;
+struct Library *OpusFileBase = NULL;
 
 #define AHINAME           "ahi.device"
 #define AHI_DEFAULT_UNIT  (0U)
@@ -127,6 +132,7 @@ static int arne_canale = 15;       /* canale su cui si suona ADESSO (prenotato) 
 /* PORT 1.1.1 (29/11/26): il canale si prenota nel registro "ArneCanali"
    prima di ogni suono e si libera alla fine (arne_ferma). Se quello voluto
    e' preso (The Arniex, OctaMED...) si usa il primo libero dal 15 in giu'. */
+extern const char *ahi_chi;         /* PORT 1.1.2: chi prenota (sotto) */
 static int arne_voluto = 15;       /* letto da ENV:DOpusAudioCh in ahi_open */
 static int arne_prenotato = 0;
 #define ARNE_CANALE   arne_canale
@@ -201,7 +207,7 @@ static void arne_ferma(void)
         for (i = 0; i < 50; i++) (void)ARNE_CIAAPRA;
         arne_acceso = 0;
     }
-    if (arne_prenotato) { arne_libera(arne_canale, ARNE_CHI_DOPUS); arne_prenotato = 0; }
+    if (arne_prenotato) { arne_libera(arne_canale, ahi_chi); arne_prenotato = 0; }
     if (arne_buf) { FreeMem(arne_buf, arne_size); arne_buf = NULL; arne_size = 0; }
 }
 
@@ -210,7 +216,7 @@ static void arne_ferma(void)
 static int arne_prendi_canale(void)
 {
     char chi[24];
-    int c = arne_prenota(arne_voluto, ARNE_CHI_DOPUS, chi);
+    int c = arne_prenota(arne_voluto, ahi_chi, chi);
 
     if (c < 0) {
         dtrace("audio: Arne, nessun canale libero (tutti prenotati o in uso)\n");
@@ -1188,13 +1194,14 @@ static int ahi_wav_play_l(UBYTE *file, ULONG len, int loop)
  *   - PCM da file: WAV, AIFF/AIFC (NONE, twos, sowt) e, solo con Arne,
  *     8SVX semplice (mono, non compresso, una ottava);
  *   - MP3 (e MP2/MP1) con mpega.library, se l'interruttore e' acceso;
- *   - FLAC con flacdec.library (1.1.2), se l'interruttore e' acceso.
+ *   - FLAC con flacdec.library (1.1.2), se l'interruttore e' acceso;
+ *   - OGG (1.1.2): Vorbis con tremor.library, Opus con opusfile.library.
  * Le uscite sono due: AHI (richieste collegate, come prima) e Arne diretto
  * (doppio buffer a polling, nuovo). Decisione dell'utente del 30/11: lo
  * streaming su Arne vale per tutti i formati, non solo per i WAV.
  * ====================================================================== */
 struct Sorgente {
-    int            tipo;            /* 1 = PCM da file, 2 = MP3, 3 = FLAC */
+    int            tipo;            /* 1 = PCM da file, 2 = MP3, 3 = FLAC, 4 = Vorbis, 5 = Opus */
     BPTR           f;
     struct WavTesta t;
     ULONG          offset, resto;   /* PCM: inizio dei dati, byte rimasti */
@@ -1207,6 +1214,8 @@ struct Sorgente {
     LONG           pcm_n, pcm_i;
     APTR           flac;            /* FLAC */
     UWORD          flac_ch;         /* canali nel file (1..8) */
+    OggVorbis_File *vf;             /* Vorbis (i canali stanno in flac_ch) */
+    APTR           opus;            /* Opus */
 };
 
 /* ---------------------------------------------------------------- MP3 */
@@ -1476,6 +1485,194 @@ int ahi_flac_info(const char *path, UBYTE *testa, ULONG n, char *out)
     return 1;
 }
 
+/* ----------------------------------------------------------------- OGG */
+
+/* Il contenitore e' lo stesso ("OggS"), dentro c'e' un codec o un altro: lo
+   dice il primo pacchetto. 0 = non e' Ogg, 4 = Vorbis, 5 = Opus, -1 = altro. */
+static int e_ogg(UBYTE *f, ULONG n)
+{
+    ULONG p;
+
+    if (n < 27 || memcmp(f, "OggS", 4)) return 0;
+    p = 27 + f[26];
+    if (p + 8 > n) return -1;
+    if (!memcmp(f + p, "\001vorbis", 7)) return 4;
+    if (!memcmp(f + p, "OpusHead", 8))   return 5;
+    return -1;
+}
+
+/* il file lo legge Tremor da qui (dati = BPTR); lo chiudiamo noi */
+static size_t ogg_cb_read(void *d, size_t dim, size_t quanti, void *f)
+{
+    LONG n;
+
+    if (!dim || !quanti) return 0;
+    n = Read((BPTR)f, d, (LONG)(dim * quanti));
+    return (n > 0) ? (size_t)n / dim : 0;
+}
+
+static int ogg_cb_seek(void *f, ogg_int64_t o, int da)
+{
+    return (Seek((BPTR)f, (LONG)o, (da == 0) ? OFFSET_BEGINNING :
+                 (da == 1) ? OFFSET_CURRENT : OFFSET_END) == -1) ? -1 : 0;
+}
+
+static int  ogg_cb_close(void *f) { (void)f; return 0; }
+static long ogg_cb_tell(void *f)  { return (long)Seek((BPTR)f, 0, OFFSET_CURRENT); }
+
+static int ogg_apri(struct Sorgente *s, const char *path, int quale)
+{
+    ogg_int64_t tot = 0;
+    int err = 0;
+
+    if (quale < 0) { wav_motivo(S(VS_W_OGGBAD), -1, NULL); return -1; }
+    if (quale == 4) {
+        vorbis_info *vi;
+        ov_callbacks cb;
+
+        if (!TremorBase && !(TremorBase = OpenLibrary((CONST_STRPTR)"tremor.library", 1))) {
+            wav_motivo(S(VS_W_NOTREMOR), -1, NULL);
+            return -1;
+        }
+        cb.read_func  = ogg_cb_read;  cb.seek_func = ogg_cb_seek;
+        cb.close_func = ogg_cb_close; cb.tell_func = ogg_cb_tell;
+        if (!(s->vf = AllocVec(sizeof(OggVorbis_File), MEMF_ANY | MEMF_CLEAR))) {
+            wav_motivo(S(VS_W_NOMEM2), -1, NULL);
+            return -1;
+        }
+        Seek(s->f, 0, OFFSET_BEGINNING);
+        if (OvOpenCallbacks((void *)s->f, s->vf, NULL, 0, &cb) < 0) {
+            FreeVec(s->vf); s->vf = NULL;       /* non aperto: niente ov_clear */
+            wav_motivo(S(VS_W_OGGBAD), -1, NULL);
+            return -1;
+        }
+        if (!(vi = ov_info(s->vf, -1)) || vi->channels < 1 || vi->channels > 8) {
+            wav_motivo(S(VS_W_OGGBAD), -1, NULL);
+            return -1;
+        }
+        s->flac_ch = (UWORD)vi->channels;
+        s->rate    = (ULONG)vi->rate;
+        OvPcmTotal(s->vf, -1, &tot);
+    }
+    else {
+        if (!OpusFileBase && !(OpusFileBase = OpenLibrary((CONST_STRPTR)"opusfile.library", 1))) {
+            wav_motivo(S(VS_W_NOOPUS), -1, NULL);
+            return -1;
+        }
+        if (!(s->opus = OPF_Open(path, &err))) {
+            wav_motivo(S(VS_W_OGGBAD), -1, NULL);
+            return -1;
+        }
+        s->flac_ch = 2;                         /* op_read_stereo: sempre 2 */
+        s->rate    = 48000;
+        OPF_PcmTotal(s->opus, -1, &tot);
+    }
+    s->outch  = (UWORD)((s->flac_ch >= 2) ? 2 : 1);
+    s->outbit = 16;
+    if (s->rate < 1000 || s->rate > 192000) {
+        wav_motivo(S(VS_W_RATE1), (long)s->rate, S(VS_W_RATE2));
+        return -1;
+    }
+    if (s->flac_ch > 2 &&
+        !(s->pcm[0] = AllocVec(FLAC_PEZZO * s->flac_ch * sizeof(WORD), MEMF_ANY))) {
+        wav_motivo(S(VS_W_NOMEM2), -1, NULL);
+        return -1;
+    }
+    if (tot > 0) s->ms_tot = (ULONG)(tot * 1000 / s->rate);
+    s->tipo = quale;
+    {
+        char msg[140], *p = msg;
+        p = acat(p, (quale == 4) ? "OGG Vorbis: " : "OGG Opus: "); p = anum(p, (long)s->rate);
+        p = acat(p, " Hz, canali ");  p = anum(p, (long)s->flac_ch);
+        p = acat(p, ", ms ");         p = anum(p, (long)s->ms_tot);
+        p = acat(p, "\n");
+        dtrace(msg);
+    }
+    return 1;
+}
+
+static void ogg_chiudi(struct Sorgente *s)
+{
+    if (s->vf)        { ov_clear(s->vf); FreeVec(s->vf); s->vf = NULL; }
+    if (s->opus)      { OPF_Free(s->opus); s->opus = NULL; }
+    if (TremorBase)   { CloseLibrary(TremorBase); TremorBase = NULL; }
+    if (OpusFileBase) { CloseLibrary(OpusFileBase); OpusFileBase = NULL; }
+}
+
+/* come flac_leggi. Un pezzo rovinato si salta. */
+static ULONG ogg_leggi(struct Sorgente *s, WORD *d, ULONG max)
+{
+    ULONG fatti = 0;
+    int errori = 0;
+
+    while (fatti < max) {
+        LONG voglio = (LONG)(max - fatti), k, i;
+
+        if (s->tipo == 5) {
+            k = OPF_ReadStereo(s->opus, d, (int)(voglio * 2));
+            if (k == 0) break;
+            if (k < 0) {
+                if (k != OPF_HOLE || ++errori > 64) break;
+                continue;
+            }
+            d += k * 2;
+        }
+        else {
+            WORD *q = (s->flac_ch > 2) ? s->pcm[0] : d;
+            int bs = 0;
+
+            if (voglio > FLAC_PEZZO) voglio = FLAC_PEZZO;
+            k = ov_read(s->vf, (char *)q, (int)(voglio * s->flac_ch * sizeof(WORD)), &bs);
+            if (k == 0) break;
+            if (k < 0) { if (++errori > 64) break; continue; }
+            {   /* flussi in catena: se i canali cambiano ci si ferma li' */
+                vorbis_info *vi = ov_info(s->vf, -1);
+                if (!vi || vi->channels != (int)s->flac_ch) break;
+            }
+            k /= (LONG)(s->flac_ch * sizeof(WORD));
+            if (s->flac_ch <= 2) d += k * s->flac_ch;
+            else {
+                /* ordine Vorbis: 3, 5, 6.. canali = sinistro, centro, destro */
+                int ds = (s->flac_ch == 4) ? 1 : 2;
+                for (i = 0; i < k; i++, q += s->flac_ch) { *d++ = q[0]; *d++ = q[ds]; }
+            }
+        }
+        errori = 0;
+        fatti += (ULONG)k;
+    }
+    return fatti;
+}
+
+/* Vampire Center, Info su un OGG: 1 = e' un Ogg (frase in out) */
+int ahi_ogg_info(const char *path, UBYTE *testa, ULONG n, char *out)
+{
+    struct Sorgente s;
+    char *p = out;
+    ULONG sec;
+    int quale = e_ogg(testa, n);
+
+    out[0] = 0;
+    if (!quale) return 0;
+    memset(&s, 0, sizeof(s));
+    ahi_wav_motivo[0] = 0;
+    s.f = Open((CONST_STRPTR)path, MODE_OLDFILE);
+    if (!s.f || ogg_apri(&s, path, quale) <= 0) acat(out, ahi_wav_motivo);
+    else {
+        sec = s.ms_tot / 1000UL;
+        p = acat(p, (quale == 4) ? "OGG Vorbis, " : "OGG Opus, ");
+        p = anum(p, (long)s.rate);   p = acat(p, " Hz, ");
+        p = anum(p, (long)s.flac_ch);
+        p = acat(p, (s.flac_ch == 1) ? S(VS_W_CH1) : S(VS_W_CHN));
+        p = anum(p, (long)(sec / 60)); p = acat(p, ":");
+        if (sec % 60 < 10) p = acat(p, "0");
+        p = anum(p, (long)(sec % 60));
+    }
+    ogg_chiudi(&s);
+    if (s.pcm[0]) FreeVec(s.pcm[0]);
+    if (s.f) Close(s.f);
+    return 1;
+}
+
 /* ---------------------------------------------------------------- 8SVX */
 
 /* 8SVX semplice per lo streaming su Arne: mono (niente CHAN 6), non
@@ -1513,6 +1710,7 @@ static int e_8svx_semplice(UBYTE *f, ULONG n, ULONG tot, struct WavTesta *t)
 
 static void sorgente_chiudi(struct Sorgente *s)
 {
+    ogg_chiudi(s);                  /* Tremor legge ancora da s->f */
     if (s->f)      { Close(s->f); s->f = 0; }
     if (s->in)     { FreeVec(s->in); s->in = NULL; }
     if (s->ms)     { MPEGA_close(s->ms); s->ms = NULL; }
@@ -1550,6 +1748,16 @@ static int sorgente_apri(struct Sorgente *s, const char *path, int arne)
         FreeVec(testa);
         Close(s->f); s->f = 0;                  /* il file lo apre la libreria */
         if ((r = flac_apri(s, path, &fi)) <= 0) {
+            dtrace(ahi_wav_motivo); dtrace("\n");
+            sorgente_chiudi(s);
+        }
+        return r;
+    }
+    else if (e_ogg(testa, (ULONG)n)) {           /* PORT 1.1.2 */
+        int r, quale = e_ogg(testa, (ULONG)n);
+
+        FreeVec(testa);
+        if ((r = ogg_apri(s, path, quale)) <= 0) {
             dtrace(ahi_wav_motivo); dtrace("\n");
             sorgente_chiudi(s);
         }
@@ -1593,13 +1801,30 @@ static int sorgente_apri(struct Sorgente *s, const char *path, int arne)
     return 1;
 }
 
-/* da capo (LoopPlay) */
-static void sorgente_riavvolgi(struct Sorgente *s)
+/* PORT 1.1.2: al punto `ms` del brano (0 = da capo). Serve a LoopPlay, e nel
+   player a pausa e barra. */
+static void sorgente_vai(struct Sorgente *s, ULONG ms)
 {
-    if (s->tipo == 2) { MPEGA_seek(s->ms, 0); s->pcm_n = s->pcm_i = 0; }
-    else if (s->tipo == 3) FLACDecSeek(s->flac, 0);
-    else { Seek(s->f, (LONG)s->offset, OFFSET_BEGINNING); s->resto = s->t.datalen; }
+    /* ms -> fotogrammi senza uscire dai 32 bit */
+    ULONG fr = (ms / 1000UL) * s->rate + ((ms % 1000UL) * s->rate) / 1000UL;
+    ogg_int64_t p = fr;
+
+    switch (s->tipo) {
+        case 2: MPEGA_seek(s->ms, ms); s->pcm_n = s->pcm_i = 0; break;
+        case 3: FLACDecSeek(s->flac, fr); break;
+        case 4: OvPcmSeek(s->vf, &p); break;
+        case 5: OPF_PcmSeek(s->opus, &p); break;
+        default: {
+            ULONG fb = (ULONG)s->t.bps * s->t.canali, b;
+
+            b = (fr < s->t.datalen / fb) ? fr * fb : 0;
+            Seek(s->f, (LONG)(s->offset + b), OFFSET_BEGINNING);
+            s->resto = s->t.datalen - b;
+        }
+    }
 }
+
+static void sorgente_riavvolgi(struct Sorgente *s) { sorgente_vai(s, 0); }
 
 /* fino a `max` fotogrammi in `dst`, nel formato outch/outbit. 0 = finito. */
 static ULONG sorgente_leggi(struct Sorgente *s, void *dst, ULONG max)
@@ -1622,6 +1847,7 @@ static ULONG sorgente_leggi(struct Sorgente *s, void *dst, ULONG max)
         return frames;
     }
     else if (s->tipo == 3) return flac_leggi(s, (WORD *)dst, max);
+    else if (s->tipo >= 4) return ogg_leggi(s, (WORD *)dst, max);
     else {
         WORD *d = (WORD *)dst;
         ULONG fatti = 0;
@@ -1650,6 +1876,79 @@ static ULONG sorgente_leggi(struct Sorgente *s, void *dst, ULONG max)
         }
         return fatti;
     }
+}
+
+/* PORT 1.1.2 (20/12/26): quello che serve al player in sottofondo (DOpus_Play).
+   Il motore gira in un processo, la finestrella in un altro: qui ci sono solo
+   numeri che uno scrive e l'altro legge. */
+const char    *ahi_chi       = ARNE_CHI_DOPUS;  /* nome nel registro ArneCanali */
+ULONG          ahi_inizio_ms = 0;               /* da dove partire */
+int            ahi_respiro   = 0;               /* 1 = decodifica a pezzi */
+ULONG          ahi_blocco_ms = 1000;            /* blocchi AHI (volume dal vivo) */
+volatile UWORD ahi_inf_tipo = 0, ahi_inf_ch = 0, ahi_inf_bit = 0;
+volatile ULONG ahi_inf_rate = 0;
+static volatile ULONG pos_base = 0, pos_t0 = 0;
+static volatile int   pos_va = 0;
+
+static void pos_segna(ULONG ms)
+{
+    Forbid();
+    pos_base = ms; pos_t0 = arne_ora(); pos_va = 1;
+    Permit();
+}
+
+/* ms del brano che si sentono adesso */
+ULONG ahi_posizione(void)
+{
+    ULONG b, t;
+    int va;
+
+    Forbid();
+    b = pos_base; t = pos_t0; va = pos_va;
+    Permit();
+    if (!va) return b;
+    t = arne_ora() - t;
+    if (t > 1000UL) t = 1000UL;         /* un blocco: oltre, l'orologio sbaglia */
+    b += t;
+    if (ahi_last_atteso && b > ahi_last_atteso) b = ahi_last_atteso;
+    return b;
+}
+
+/* volume 0..100 mentre suona: Arne subito, AHI dal prossimo blocco */
+void ahi_volume_vivo(int pct)
+{
+    ULONG v;
+
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+    Forbid();
+    ahi_volpct = pct;
+    if (arne_modo && arne_acceso) {
+        v = (ULONG)vol_pct(64) * 0x80UL / 64UL;
+        ARNE_VOL = (UWORD)((v << 8) | v);
+    }
+    Permit();
+}
+
+int ahi_volume_ora(void) { leggi_volpct(); return ahi_volpct; }
+
+/* legge `max` fotogrammi. Con ahi_respiro a pezzi, lasciando un attimo agli
+   altri programmi e fermandosi subito se arriva Ctrl-C. */
+static ULONG sorgente_riempi(struct Sorgente *s, UBYTE *d, ULONG max)
+{
+    ULONG fatti = 0, n, k, fb = (ULONG)s->outch * (s->outbit / 8);
+
+    if (!ahi_respiro) return sorgente_leggi(s, d, max);
+    while (fatti < max) {
+        k = max - fatti;
+        if (k > 8192UL) k = 8192UL;
+        n = sorgente_leggi(s, d + fatti * fb, k);
+        fatti += n;
+        if (n < k) break;
+        if (SetSignal(0, 0) & SIGBREAKF_CTRL_C) break;  /* resta alzato: lo vede chi suona */
+        if (fatti < max) Delay(1);
+    }
+    return fatti;
 }
 
 /* ESC / clic in DOpus, Ctrl-C ovunque: 1 = fermare */
@@ -1795,6 +2094,11 @@ static int arne_stream(struct Sorgente *s, int loop)
             ARNE_LEN = lun[prossimo] / unita;
             ARNE_INTREQ2 = ARNE_BIT;
             t_evento = arne_ora();
+            {
+                ULONG ms = ahi_inizio_ms + (fatti / rate_out) * 1000UL + ((fatti % rate_out) * 1000UL) / rate_out;
+                if (loop && s->ms_tot) ms %= s->ms_tot;
+                pos_segna(ms);
+            }
 
             if (ahi_avanza) {
                 ULONG ms = (fatti / rate_out) * 1000UL + ((fatti % rate_out) * 1000UL) / rate_out;
@@ -1836,8 +2140,8 @@ static int arne_riempi(struct Sorgente *s, UBYTE *b, ULONG blk, ULONG salto, ULO
 {
     ULONG n, k, byte, pieno;
 
-    n = sorgente_leggi(s, b, blk * salto);
-    if (!n && loop) { sorgente_riavvolgi(s); n = sorgente_leggi(s, b, blk * salto); }
+    n = sorgente_riempi(s, b, blk * salto);
+    if (!n && loop) { sorgente_riavvolgi(s); n = sorgente_riempi(s, b, blk * salto); }
     if (!n) { *lun = 0; *frames = 0; return 0; }
     if (salto > 1) {
         n /= salto;
@@ -1863,12 +2167,14 @@ static int ahi_stream(struct Sorgente *s, int loop)
     struct AHIRequest *req[2] = { NULL, NULL };
     void *out[2] = { NULL, NULL };
     ULONG blk_frames, out_bytes, tipo;
+    ULONG fr_blk[2] = { 0, 0 }, suonati = 0;
     int esito = -1, cur, attive[2] = { 0, 0 }, fine_dati = 0, ferma = 0, vuoti = 0;
 
     if (s->outbit == 8) tipo = (s->outch == 2) ? AHIST_S8S  : AHIST_M8S;
     else                tipo = (s->outch == 2) ? AHIST_S16S : AHIST_M16S;
 
-    blk_frames = s->rate;                               /* ~1 s per blocco */
+    blk_frames = (s->rate / 100UL) * (ahi_blocco_ms / 10UL);    /* ~1 s per blocco; meno nel player */
+    if (blk_frames < 64) blk_frames = 64;
     out_bytes  = blk_frames * s->outch * (s->outbit / 8);
     ahi_last_atteso = s->ms_tot;
     ahi_last_bytes  = 0;
@@ -1894,7 +2200,8 @@ static int ahi_stream(struct Sorgente *s, int loop)
 
     {
         char msg[160], *p = msg;
-        p = acat(p, (s->tipo == 3) ? "FLAC streaming AHI: tipo " :
+        p = acat(p, (s->tipo >= 4) ? "OGG streaming AHI: tipo " :
+                    (s->tipo == 3) ? "FLAC streaming AHI: tipo " :
                     (s->tipo == 2) ? "MP3 streaming AHI: tipo " : "WAV streaming: tipo ");
         p = anum(p, (long)tipo);
         p = acat(p, ", ");                   p = anum(p, (long)s->rate);
@@ -1914,11 +2221,12 @@ static int ahi_stream(struct Sorgente *s, int loop)
     for (;;) {
         /* 1. riempi e manda il blocco `cur`, se c'e' ancora qualcosa */
         if (!fine_dati && !attive[cur]) {
-            ULONG frames = sorgente_leggi(s, out[cur], blk_frames);
+            ULONG frames = sorgente_riempi(s, out[cur], blk_frames);
 
             if (!frames && loop && vuoti++ < 1) {       /* LoopPlay: da capo */
                 sorgente_riavvolgi(s);
                 inviati = 0;
+                suonati = 0;
                 continue;
             }
             if (!frames) fine_dati = 1;
@@ -1927,6 +2235,7 @@ static int ahi_stream(struct Sorgente *s, int loop)
                 ULONG bytes = frames * s->outch * (s->outbit / 8);
 
                 vuoti = 0;
+                fr_blk[cur] = frames;
                 CacheClearE(out[cur], bytes, CACRF_ClearD);   /* il DMA legge dalla RAM */
                 /* il blocco appena mandato suona DOPO quello in corso: si
                    mostra il tempo fino all'inizio di questo blocco */
@@ -1950,6 +2259,7 @@ static int ahi_stream(struct Sorgente *s, int loop)
                 r->ahir_Link      = attive[cur ^ 1] ? req[cur ^ 1] : NULL;
                 SendIO((struct IORequest *)r);
                 attive[cur] = 1;
+                if (!attive[cur ^ 1]) pos_segna(ahi_inizio_ms + (suonati / s->rate) * 1000UL + ((suonati % s->rate) * 1000UL) / s->rate);
                 cur ^= 1;
                 if (!attive[cur]) continue;         /* subito il secondo blocco */
             }
@@ -1974,8 +2284,14 @@ static int ahi_stream(struct Sorgente *s, int loop)
                     WaitIO((struct IORequest *)req[i]);
                     ahi_last_error = req[i]->ahir_Std.io_Error;
                     attive[i] = 0;
+                    suonati += fr_blk[i];
+                    pos_segna(ahi_inizio_ms + (suonati / s->rate) * 1000UL + ((suonati % s->rate) * 1000UL) / s->rate);
+                    /* PORT 1.1.2: un altro programma ci ha tolto l'unita'.
+                       Prima si continuava a vuoto fino in fondo al file. */
+                    if (ahi_last_error) ferma = 1;
                 }
             }
+            if (ferma) break;
             /* il prossimo da riempire e' quello appena liberato */
             if (!attive[cur ^ 1] && attive[cur]) cur ^= 1;
         }
@@ -2022,7 +2338,18 @@ int ahi_wav_play_file(const char *path, int loop)
     ahi_wav_motivo[0] = 0;
     arne = ahi_open() && arne_modo;
     if ((r = sorgente_apri(&s, path, arne)) <= 0) return r;
+    ahi_inf_rate = s.rate;                      /* per la finestrella del player */
+    ahi_inf_ch   = (s.tipo == 1) ? s.t.canali : (s.tipo == 2) ? s.outch : s.flac_ch;
+    ahi_inf_bit  = (s.tipo == 1) ? (UWORD)(s.t.bps * 8) : 0;
+    ahi_inf_tipo = (UWORD)s.tipo;
+    if (ahi_inizio_ms) {
+        if (s.ms_tot && ahi_inizio_ms >= s.ms_tot) ahi_inizio_ms = 0;
+        else sorgente_vai(&s, ahi_inizio_ms);
+    }
+    ahi_last_atteso = s.ms_tot;
+    Forbid(); pos_base = ahi_inizio_ms; pos_va = 0; Permit();
     r = arne ? arne_stream(&s, loop) : ahi_stream(&s, loop);
+    { ULONG fin = ahi_posizione(); Forbid(); pos_base = fin; pos_va = 0; Permit(); }
     sorgente_chiudi(&s);
     return r;
 }
@@ -2077,7 +2404,11 @@ int ahi_e_suono(const char *path)
         n = Read(f, testa, 4096);
         Close(f);
         if (n >= 12) {
+            int og;
+
             if (e_audio(testa, (ULONG)n)) si = 1;
+            else if ((og = e_ogg(testa, (ULONG)n)) > 0)
+                si = lib_versione((og == 4) ? "tremor.library" : "opusfile.library", ver, sizeof(ver));
             else if (e_flac(testa, (ULONG)n, path))
                 si = ahi_flac_acceso() && ahi_flac_versione(ver, sizeof(ver));
             else if (e_mp3(testa, (ULONG)n, path))

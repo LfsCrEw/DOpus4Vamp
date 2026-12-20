@@ -337,3 +337,6 @@ VS_L_FLAC	FLAC :
 VS_AU_FLACNONE	flacdec.library absente : pas de FLAC
 VS_FLAC_CMD_ON	FLAC activé : %s
 VS_FLAC_CMD_OFF	FLAC désactivé : DOpus ne lit pas les FLAC
+VS_W_OGGBAD	fichier OGG non valide (Vorbis ou Opus)
+VS_W_NOTREMOR	tremor.library absente : OGG Vorbis illisible
+VS_W_NOOPUS	opusfile.library absente : OGG Opus illisible

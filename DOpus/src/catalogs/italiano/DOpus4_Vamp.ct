@@ -1650,3 +1650,15 @@ VS_FLAC_CMD_OFF
 FLAC spento: DOpus non suona i FLAC
 ;FLAC off: DOpus does not play FLAC files
 ;
+VS_W_OGGBAD
+non e' un OGG valido (Vorbis o Opus)
+;not a valid OGG file (Vorbis or Opus)
+;
+VS_W_NOTREMOR
+tremor.library non disponibile: OGG Vorbis non suonabile
+;tremor.library not available: OGG Vorbis cannot be played
+;
+VS_W_NOOPUS
+opusfile.library non disponibile: OGG Opus non suonabile
+;opusfile.library not available: OGG Opus cannot be played
+;

@@ -436,6 +436,7 @@ static void pagina_misure(void)
 extern int ahi_wav_info(UBYTE *testa, ULONG len, ULONG lung_vera, char *out);
 extern int ahi_mp3_info(const char *path, UBYTE *testa, ULONG n, char *out);   /* PORT 1.1.1 */
 extern int ahi_flac_info(const char *path, UBYTE *testa, ULONG n, char *out);  /* PORT 1.1.2 */
+extern int ahi_ogg_info(const char *path, UBYTE *testa, ULONG n, char *out);
 extern int ahi_flac_acceso(void);
 extern int ahi_flac_versione(char *out, int max);
 extern int ahi_mp3_acceso(void);
@@ -511,7 +512,7 @@ static void wav_info_scegli(void)
     BPTR f;
     LONG n, tot;
 
-    scegli_file(S(VS_ASL_WAV), "#?.(wav|wave|aif|aiff|aifc|mp3|mp2|flac)",   /* PORT 1.1.1: + AIFF, MP3; 1.1.2: FLAC */
+    scegli_file(S(VS_ASL_WAV), "#?.(wav|wave|aif|aiff|aifc|mp3|mp2|flac|ogg|oga|opus)",   /* PORT 1.1.1: + AIFF, MP3; 1.1.2: FLAC */
                 vm_wav_cartella, path, sizeof(path));
 
     if (path[0]) {
@@ -525,6 +526,7 @@ static void wav_info_scegli(void)
                 n = Read(f, buf, WAV_TESTA);
                 if (n < 0) n = 0;
                 if (!ahi_flac_info(path, buf, (ULONG)n, frase) &&
+                    !ahi_ogg_info(path, buf, (ULONG)n, frase) &&
                     !ahi_mp3_info(path, buf, (ULONG)n, frase))     /* PORT 1.1.1 */
                     ahi_wav_info(buf, (ULONG)n, (ULONG)tot, frase);
                 FreeVec(buf);

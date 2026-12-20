@@ -13,6 +13,8 @@ mkdir -p $OUT/obj
 [ "$1" = "clean" ] && rm -f $OUT/obj/*.o $OUT/DirectoryOpus $OUT/dopus4vamp.library
 
 INC="-I$SRC/include -I$SRC/port"
+# PORT 1.1.2: intestazioni di tremor.library, servono solo ad ahiaudio.c
+TREMOR="-I$SRC/port/tremor_sdk"
 
 # PORT (13/11/26): EDIZIONE=AMINET ./build-gcc.sh compila SOLO il programma
 # con -DDOPUS_AMINET (requester verso l'Apollo Vampire Lair, vedi
@@ -78,12 +80,12 @@ echo "== Program"
 for f in $SRC/Program/*.c; do
   # PORT (13/11/26): archive.c di nuovo compilato (header XAD 12.1 in
   # include/, presi da xadmasterdev.lha di Aminet)
-  case "$f" in *assembly.c) continue;; esac
+  case "$f" in *assembly.c|*/ahiaudio.c) continue;; esac
   $CC $CFLAGS $INC -I$SRC/Program -c "$f" -o $OUT/obj/p_$(basename $f .c).o
 done
 $CC $CFLAGS $INC -I$SRC/Program -c $SRC/port/stubs.c     -o $OUT/obj/port_stubs.o
 # PORT (13/11/26): archive_stub.c non piu' usato (archivi riattivati)
-$CC $CFLAGS $INC -I$SRC/Program -c $SRC/Program/ahiaudio.c -o $OUT/obj/p_ahiaudio.o
+$CC $CFLAGS $INC -I$SRC/Program $TREMOR -c $SRC/Program/ahiaudio.c -o $OUT/obj/p_ahiaudio.o
 $CC $CFLAGS $INC -I$SRC/Program -c $SRC/port/dopustrace.c  -o $OUT/obj/port_dopustrace.o
 $CC $CFLAGS $INC -I$SRC/Program -c $SRC/port/trace.c       -o $OUT/obj/port_trace.o
 $CC $CFLAGS $INC -I$SRC/Program -c $SRC/port/diagmark.c     -o $OUT/obj/port_diagmark.o
@@ -197,10 +199,14 @@ $CC $CFLAGS $INC -I$SRC/DOpus_Vamp -I$SRC/Program -c $SRC/DOpus_Vamp/do_vamp_aud
 $CC $CFLAGS $INC -I$SRC/DOpus_Vamp -I$SRC/Program -c $SRC/DOpus_Vamp/do_vamp_img.c -o $OUT/obj/vm_img.o
 $CC $CFLAGS $INC -I$SRC/DOpus_Vamp -I$SRC/Program -I$SRC/port -c $SRC/DOpus_Vamp/ammx.c -o $OUT/obj/vm_ammx.o   # PORT 1.1: pagina AMMX
 $CC $CFLAGS $INC -I$SRC/DOpus_Vamp -I$SRC/Program -c $SRC/port/chunky.c      -o $OUT/obj/vm_chunky.o
-$CC $CFLAGS $INC -I$SRC/Program -DAHIMODULE -c $SRC/Program/ahiaudio.c -o $OUT/obj/ag_ahiaudio.o
+$CC $CFLAGS $INC -I$SRC/Program -DAHIMODULE $TREMOR -c $SRC/Program/ahiaudio.c -o $OUT/obj/ag_ahiaudio.o
 $VASM $ASMFLAGS -o $OUT/obj/vm_asm.o $SRC/DOpus_Vamp/vampaudio.asm
 # PORT (11/11/26): v0.4 senza MUI, requester in stile 1992 su port/gui1992.c
 $CC -m68020 -o $OUT/DOpus_Vamp $OUT/obj/vm_main.o $OUT/obj/gui1992.o $OUT/obj/port_vloc.o $OUT/obj/vm_mis.o $OUT/obj/vm_aud.o $OUT/obj/vm_img.o $OUT/obj/vm_asm.o $OUT/obj/vm_chunky.o $OUT/obj/vm_ammx.o $OUT/obj/a_ammx080.o $OUT/obj/port_ammx_uso.o $OUT/obj/ag_ahiaudio.o $OUT/obj/port_arnecanali.o $OUT/obj/port_trace.o $OUT/obj/port_dopustrace.o $OUT/obj/port_amigent.o -lamiga
+
+echo "== DOpus_Play (mini player in sottofondo, 1.1.2)"
+$CC $CFLAGS $INC -c $SRC/DOpus_Play/DOpus_Play.c -o $OUT/obj/pl_main.o
+$CC -m68020 -o $OUT/DOpus_Play $OUT/obj/pl_main.o $OUT/obj/ag_ahiaudio.o $OUT/obj/port_arnecanali.o $OUT/obj/port_ammx_uso.o $OUT/obj/a_ammx080.o $OUT/obj/port_trace.o $OUT/obj/port_dopustrace.o $OUT/obj/port_vloc.o -lamiga
 
 echo "== link eseguibile"
 $CC -m68020 -o $OUT/DirectoryOpus $OUT/obj/p_*.o $OUT/obj/port_*.o \

@@ -323,6 +323,12 @@ void closedisplay()
         sch=MainScreen;
         MainScreen=NULL;
         Permit();
+        /* PORT 1.1.2: la finestrella del player va sul Workbench */
+        if (play_lascia(sch))
+            for (a=0;a<25 && sch;a++) {
+                if (CloseScreen(sch)) sch=NULL;
+                else Delay(2);
+            }
         /* PORT 1.1.2: CloseScreen() rifiuta se un altro programma ha ancora una
            finestra qui, e lo schermo restava orfano. Lo si mostra, cosi'
            l'utente la chiude, e si riprova per 30 secondi. */
