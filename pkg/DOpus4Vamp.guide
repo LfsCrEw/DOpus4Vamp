@@ -53,9 +53,8 @@
   * The last drawers are saved while you work, not only when you quit: a
     reset with DOpus open no longer loses them.
   * Vampire Center, new Miscellaneous page, "Start drawers": the ones set
-    in Config
-    (as before) or always the last ones used. A drawer that no longer
-    exists is replaced by its parent.
+    in Config (as before) or always the last ones used. A drawer that no
+    longer exists is replaced by its parent.
 
 @{b}Copy and paste@{ub}
   * Also in the fields of the Disk, Icon and Print windows.

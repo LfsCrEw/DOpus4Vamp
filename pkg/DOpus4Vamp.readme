@@ -57,9 +57,8 @@ Last drawers
   * The last drawers are saved while you work, not only when you quit: a
     reset with DOpus open no longer loses them.
   * Vampire Center, new Miscellaneous page, "Start drawers": the ones set
-    in Config
-    (as before) or always the last ones used. A drawer that no longer
-    exists is replaced by its parent.
+    in Config (as before) or always the last ones used. A drawer that no
+    longer exists is replaced by its parent.
 
 Copy and paste
   * Also in the fields of the Disk, Icon and Print windows.
@@ -515,9 +514,8 @@ Ultime cartelle
   * Le ultime cartelle si salvano mentre lavori, non solo uscendo: un
     reset con DOpus aperto non le perde piu'.
   * Vampire Center, nuova pagina Miste, "Cartelle all'avvio": quelle della
-    Config
-    (come prima) o sempre le ultime usate. Se una cartella non c'e' piu'
-    si apre quella che la conteneva.
+    Config (come prima) o sempre le ultime usate. Se una cartella non c'e'
+    piu' si apre quella che la conteneva.
 
 Copia e incolla
   * Anche nei campi delle finestre Disk, Icon e Print.

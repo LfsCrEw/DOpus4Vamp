@@ -53,9 +53,8 @@
   * Le ultime cartelle si salvano mentre lavori, non solo uscendo: un
     reset con DOpus aperto non le perde piu'.
   * Vampire Center, nuova pagina Miste, "Cartelle all'avvio": quelle della
-    Config
-    (come prima) o sempre le ultime usate. Se una cartella non c'e' piu'
-    si apre quella che la conteneva.
+    Config (come prima) o sempre le ultime usate. Se una cartella non c'e'
+    piu' si apre quella che la conteneva.
 
 @{b}Copia e incolla@{ub}
   * Anche nei campi delle finestre Disk, Icon e Print.
