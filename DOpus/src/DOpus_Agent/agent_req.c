@@ -35,6 +35,7 @@ static const char vamp_ver[] __attribute__((used)) = "$VER: DOpus_AgenteIA 1.1.1
 
 struct Library *AslBase = NULL;
 
+#include "../port/busporta.h"
 static char *ag_porta = NULL;
 static int   ag_agente = 1, ag_async = 1, ag_trace = 0;
 static int   ag_scroll = 0;
@@ -110,7 +111,7 @@ static int bus_chiedi(int comando, APTR dati)
     int esito = 0;
 
     if (ag_porta && ag_porta[0]) { strncpy(nome, ag_porta, 31); nome[31] = 0; }
-    else strcpy(nome, "DOPUS.1");
+    else if (bus_trova_porta(nome) != 1) return 0;   /* PORT 1.1.2: mai alla cieca */
 
     if (!(risposta = CreateMsgPort())) return 0;
 

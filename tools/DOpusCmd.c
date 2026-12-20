@@ -58,7 +58,7 @@ struct Library *KeymapBase = NULL;
 #include <dopus/dopusmessage.h>
 #include <dopus/agent.h>
 /* PORT 1.1 (26/11/26): numero di versione per il comando Version */
-static const char vamp_ver[] __attribute__((used)) = "$VER: DOpusCmd 1.1 (26.11.2026)";
+static const char vamp_ver[] __attribute__((used)) = "$VER: DOpusCmd 1.2 (20.12.2026)";
 
 
 #define MAXARGS 8
@@ -120,7 +120,8 @@ static void read_args(void)
 /* PORT (11/11/26): la porta si cerca e si usa DENTRO Forbid(). Prima si
    teneva il puntatore preso all'avvio: se DOpus usciva nel frattempo, il
    messaggio finiva su una porta gia' liberata (crash). */
-static const char *g_portname = "DOPUS.1";
+#include "../DOpus/src/port/busporta.h"
+static const char *g_portname = "";
 
 static int ask(struct MsgPort *port, int command, APTR data)
 {
@@ -720,7 +721,8 @@ static void do_copymove(int sposta, const char *src, const char *dst0, const cha
 int main(void)
 {
     struct MsgPort *port;
-    char *portname = (char *)"DOPUS.1";
+    static char trovata[8];
+    char *portname = NULL;         /* PORT 1.1.2: NULL = la cerca da solo */
     char *cmd;
     int win = -1, onlysel = 0;
 
@@ -752,7 +754,7 @@ int main(void)
         return(0);
     }
     if (strcmp(cmd, "help") == 0 || strcmp(cmd, "caps") == 0) {
-        put("DOpusCmd 1.1 bus=2\ncommands=status list select func cd active waitidle closeviewers "
+        put("DOpusCmd 1.2 bus=2\ncommands=status list select func cd active waitidle closeviewers "
             "windows gadgets click key waitwin amigent inuse copy move help\n");
         return(0);
     }
@@ -803,6 +805,16 @@ int main(void)
     }
     if (nargs > 2 && args[2] && strcmp(args[2], "sel") == 0) onlysel = 1;
 
+    if (!portname) {
+        int r = bus_trova_porta(trovata);
+
+        if (r != 1) {
+            put((r < 0) ? "a DOPUS port is there, but it is not DOpus4 Vampire 1.1.2 or newer (DOpus 5?): use -p PORT\n"
+                        : "DOpus4 Vampire is not running\n");
+            return(10);
+        }
+        portname = trovata;
+    }
     g_portname = portname;
     if (!(port = FindPort((CONST_STRPTR)portname))) {
         put("port not found: "); put(portname); put("\n");

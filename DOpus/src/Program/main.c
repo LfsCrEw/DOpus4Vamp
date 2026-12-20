@@ -31,6 +31,9 @@ the existing commercial status of Directory Opus 5.
 #include "dopus.h"
 #include "trace.h"        /* PORT: traccia unica, spenta di default */
 #include "vloc.h"         /* PORT (13/11/26): testi del menu ordinamento */
+#include "../port/busporta.h"
+extern struct MsgPort *segnaposto_port;  /* main20.c */
+extern int dopus_avviato;
 struct Hook *appunti_hook_campi(void);   /* PORT 1.1: port/appunti.c */
 
 static int resta_dietro = 0;   /* PORT (13/11/26): BEHINDWB / -B */
@@ -432,6 +435,12 @@ kprintF("beepwave: %lx\n",beepwave);
 
     rexx_signalbit=1<<arexx_port->mp_SigBit;
 
+    /* PORT 1.1.2: porta segnaposto, vedi port/busporta.h (DOpus 5 aperto) */
+    if ((segnaposto_port=CreateMsgPort())) {
+        segnaposto_port->mp_Node.ln_Name=DOPUS4_SEGNAPOSTO;
+        AddPort(segnaposto_port);
+    }
+
     if (!(snm_port = LCreatePort(NULL,0)))
         quit();
 
@@ -655,6 +664,7 @@ kprintF("beepwave: %lx\n",beepwave);
             fixhorizprop(a);
         }
     }
+    dopus_avviato=1;      /* PORT 1.1.2: da qui quit() salva le ultime cartelle */
     if (!iconstart) unbusy();
 
 /* Add some test big files to the tree */

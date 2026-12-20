@@ -471,7 +471,7 @@ char *argv[];
         stringex.ActivePens[a]=vis->vi_activestringcol[a];
     }
     stringex.InitialModes=0;
-    stringex.EditHook=NULL;
+    { extern struct Hook *appunti_hook_campi(void); stringex.EditHook=appunti_hook_campi(); }  /* PORT 1.1.2: copia/incolla */
     stringex.WorkBuffer=NULL;
     for (a=0;a<4;a++) stringex.Reserved[a]=0;
 

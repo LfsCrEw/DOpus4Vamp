@@ -95,8 +95,22 @@ int flags;
     arbiter_msg.data=data;
     arbiter_msg.flags=flags;
     PutMsg(arbiter_msg_port,(struct Message *)&arbiter_msg);
-    WaitPort(&command_port);
-    GetMsg(&command_port);
+    /* PORT 1.1.2: aspettando il modulo Disk, la sua finestra non deve restare
+       nascosta dietro a DOpus (vedi modulo_davanti in launchexternal.c) */
+    if (command==ARBITER_LAUNCH && (flags&ARB_WAIT) && FindTask(NULL)==(struct Task *)main_proc) {
+        extern ULONG bit_finestra(void);
+        extern void modulo_davanti(struct MsgPort *),fine_modulo(void);
+        extern struct MsgPort *volatile modulo_disco;
+        ULONG fin=bit_finestra();
+
+        while (!GetMsg(&command_port))
+            if (Wait(1L<<command_port.mp_SigBit|fin)&fin) modulo_davanti(modulo_disco);
+        fine_modulo();
+    }
+    else {
+        WaitPort(&command_port);
+        GetMsg(&command_port);
+    }
 
     return(arbiter_msg.command);
 }

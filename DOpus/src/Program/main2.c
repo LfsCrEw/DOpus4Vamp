@@ -685,6 +685,10 @@ int win;
         }
         dopus_curwin[win]->oldoff=dopus_curwin[win]->offset;
         dopus_curwin[win]->oldhoff=dopus_curwin[win]->hoffset;
+        /* PORT 1.1.2: scorrendo di lato la riga del cursore si ridisegna a
+           pezzi, ma la cornice e' larga tutta la riga e si inverte: senza
+           rifarla intera restava il "salsicciotto" */
+        if (pw!=scrdata_dispwin_nchars[win]) cursore_rifai_riga(win);
 }
 
 void display_entry(entry,win,x,y)

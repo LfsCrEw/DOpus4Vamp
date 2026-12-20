@@ -176,6 +176,7 @@ char *argv[];
     else mntrace("icon: catalogo NON letto -> esco");  /* PORT: traccia */
     FreeStringFile(&stringdata);
 
+    { extern void appunti_ferma(void); appunti_ferma(); }   /* PORT 1.1.2 */
     CloseLibrary(IconBase);
     CloseLibrary((struct Library *)DOpusBase);
     return(0);

@@ -33,6 +33,60 @@ the existing commercial status of Directory Opus 5.
 #include <dos/dostags.h>
 #include "trace.h"        /* PORT: traccia unica, spenta di default */
 
+/* PORT 1.1.2 (20/12/26): mentre un modulo e' aperto DOpus aspetta che si
+   chiuda. Se un clic su DOpus ne portava la finestra davanti (ClickToFront),
+   quella del modulo restava coperta e DOpus sembrava morto: "le .info non si
+   aprono". Ora, se l'utente attiva DOpus, la finestra del modulo torna davanti. */
+ULONG bit_finestra(void)
+{
+    return((Window && Window->UserPort)?1L<<Window->UserPort->mp_SigBit:0);
+}
+
+/* PROC = sm_Process del modulo. Si confronta soltanto, non si legge. Da
+   chiamare solo dal processo principale: la finestra e il segnale sono suoi. */
+void modulo_davanti(struct MsgPort *proc)
+{
+    struct Window *w;
+    struct Task *task;
+    ULONG chiave;
+
+    if (!proc || !Window || !(Window->Flags&WFLG_WINDOWACTIVE)) return;
+    task=(struct Task *)((char *)proc-sizeof(struct Task));
+    Forbid();      /* il modulo non puo' chiudere la finestra qui in mezzo */
+    chiave=LockIBase(0);
+    for (w=Window->WScreen->FirstWindow;w;w=w->NextWindow)
+        if (w!=Window && w->UserPort && w->UserPort->mp_SigTask==(void *)task) break;
+    UnlockIBase(chiave);
+    if (w) {
+        WindowToFront(w);
+        ActivateWindow(w);
+    }
+    Permit();
+}
+
+/* Wait() su BITS e sulla finestra di DOpus. I messaggi restano in coda. */
+static ULONG aspetta_modulo(struct dopus_func_start *func,ULONG bits)
+{
+    ULONG fin=bit_finestra(),segn;
+
+    segn=Wait(bits|fin);
+    if (segn&fin) modulo_davanti(func->startup.wbstartup.sm_Process);
+    return(segn);
+}
+
+/* a modulo chiuso: il segnale consumato sopra si rialza, i messaggi
+   arrivati nel frattempo li legge il ciclo principale */
+void fine_modulo(void)
+{
+    ULONG fin=bit_finestra();
+
+    if (fin) SetSignal(fin,fin);
+}
+
+/* Il modulo Disk lo lancia un processo a parte (launch_diskop) e DOpus lo
+   aspetta in arbiter_command(): qui chi e', mentre e' aperto. */
+struct MsgPort *volatile modulo_disco=NULL;
+
 start_external(func)
 struct dopus_func_start *func;
 {
@@ -517,6 +571,7 @@ void __saveds launch_diskop()
             struct DOpusRemember *memory=NULL;
 //            int newscreen=0;
 
+            if (!disk_data->background) modulo_disco=disk_func.startup.wbstartup.sm_Process;
             screen=NULL;
 /*
             if (disk_data->background && MainScreen &&
@@ -557,6 +612,7 @@ void __saveds launch_diskop()
                 }
                 Wait(1<<disk_func.replyport->mp_SigBit|1<<control_port->mp_SigBit);
             }
+            if (!disk_data->background) modulo_disco=NULL;
 //            if (newscreen) CloseScreen(screen);
             LFreeRemember(&memory);
         }
@@ -656,7 +712,8 @@ struct ViewData *vdata;
     FOREVER {
         ULONG sigws;
 
-        sigws=Wait(waitbits);
+        /* dal visore (vdata) questo e' un altro processo: Wait normale */
+        sigws=(vdata)?Wait(waitbits):aspetta_modulo(&print_func,waitbits);
         if (!vdata && (sigws&rexx_signalbit))
             dtrace("print: richiesta dal modulo sulla porta\n");
         /* PORT (12/11/26): niente "continue" dopo rexx_dispatch. Se il segnale
@@ -692,6 +749,7 @@ struct ViewData *vdata;
         if (GetMsg(print_func.replyport)) break;
     }
 
+    if (!vdata) fine_modulo();
     dtrace("print: modulo uscito\n");
     close_external(&print_func,0);
     external_mod_segment[SEG_PRINT]=print_func.segment;
@@ -748,10 +806,11 @@ char *filename;
        arrivato insieme a quello ARexx andava perso e DOpus restava bloccato. */
     FOREVER {
         if (GetMsg(icon_func.replyport)) break;
-        if ((Wait(1<<icon_func.replyport->mp_SigBit|rexx_signalbit))&rexx_signalbit)
+        if (aspetta_modulo(&icon_func,1<<icon_func.replyport->mp_SigBit|rexx_signalbit)&rexx_signalbit)
             rexx_dispatch(0);
     }
 
+    fine_modulo();
     a=close_external(&icon_func,0);
     external_mod_segment[SEG_ICON]=icon_func.segment;
     return(a);
@@ -824,10 +883,11 @@ void dopus_vampire(void)
        arrivato insieme a quello ARexx andava perso e DOpus restava bloccato. */
     FOREVER {
         if (GetMsg(vamp_func.replyport)) break;
-        if ((Wait(1<<vamp_func.replyport->mp_SigBit|rexx_signalbit))&rexx_signalbit)
+        if (aspetta_modulo(&vamp_func,1<<vamp_func.replyport->mp_SigBit|rexx_signalbit)&rexx_signalbit)
             rexx_dispatch(0);
     }
 
+    fine_modulo();
     close_external(&vamp_func,0);   /* il segmento e' gia' di exec */
     dtrace("VAMP: chiuso\n");
 }
@@ -887,10 +947,11 @@ void dopus_agent(void)
        arrivato insieme a quello ARexx andava perso e DOpus restava bloccato. */
     FOREVER {
         if (GetMsg(agent_func.replyport)) break;
-        if ((Wait(1<<agent_func.replyport->mp_SigBit|rexx_signalbit))&rexx_signalbit)
+        if (aspetta_modulo(&agent_func,1<<agent_func.replyport->mp_SigBit|rexx_signalbit)&rexx_signalbit)
             rexx_dispatch(0);
     }
 
+    fine_modulo();
     close_external(&agent_func,0);   /* il segmento e' gia' di exec */
     dtrace("AGENT: chiuso\n");
 }

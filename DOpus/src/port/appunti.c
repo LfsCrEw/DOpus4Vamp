@@ -174,7 +174,9 @@ static void app_avvia(void)
     app_padre = FindTask(NULL);
     SetSignal(0, SIGBREAKF_CTRL_F);
     if (CreateNewProcTags(NP_Entry, (ULONG)app_processo, NP_Name, (ULONG)"DOpus_appunti",
-                          NP_StackSize, 8192, NP_Priority, 1, TAG_DONE))
+                          NP_StackSize, 8192, NP_Priority, 1,
+                          NP_WindowPtr, (ULONG)-1,   /* 1.1.2: non ereditare la finestra, si puo' chiudere */
+                          TAG_DONE))
         Wait(SIGBREAKF_CTRL_F);
 }
 

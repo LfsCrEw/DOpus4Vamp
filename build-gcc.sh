@@ -156,21 +156,21 @@ for f in $SRC/DOpus_Disk/*.c; do
   $CC $CFLAGS $INC -I$SRC/DOpus_Disk -I$SRC/Program -c "$f" -o $OUT/obj/dk_$(basename $f .c).o
 done
 $VASM $ASMFLAGS -I$SRC/DOpus_Disk -o $OUT/obj/dk_lsprintf.o $SRC/DOpus_Disk/lsprintf.asm
-$CC -m68020 -o $OUT/DOpus_Disk $OUT/obj/dk_*.o $OUT/obj/port_trace.o -lamiga
+$CC -m68020 -o $OUT/DOpus_Disk $OUT/obj/dk_*.o $OUT/obj/port_trace.o $OUT/obj/port_appunti.o -lamiga
 
 echo "== DOpus_Icon"
 for f in $SRC/DOpus_Icon/*.c; do
   $CC $CFLAGS $INC -I$SRC/DOpus_Icon -I$SRC/Program -c "$f" -o $OUT/obj/ic_$(basename $f .c).o
 done
 $VASM $ASMFLAGS -I$SRC/DOpus_Icon -o $OUT/obj/ic_lsprintf.o $SRC/DOpus_Icon/lsprintf.asm
-$CC -m68020 -o $OUT/DOpus_Icon $OUT/obj/ic_*.o $OUT/obj/port_trace.o -lamiga
+$CC -m68020 -o $OUT/DOpus_Icon $OUT/obj/ic_*.o $OUT/obj/port_trace.o $OUT/obj/port_appunti.o -lamiga
 
 echo "== DOpus_Print"
 for f in $SRC/DOpus_Print/*.c; do
   $CC $CFLAGS $INC -I$SRC/DOpus_Print -I$SRC/Program -c "$f" -o $OUT/obj/pr_$(basename $f .c).o
 done
 $VASM $ASMFLAGS -I$SRC/DOpus_Print -o $OUT/obj/pr_lsprintf.o $SRC/DOpus_Print/lsprintf.asm
-$CC -m68020 -o $OUT/DOpus_Print $OUT/obj/pr_*.o $OUT/obj/port_trace.o -lamiga
+$CC -m68020 -o $OUT/DOpus_Print $OUT/obj/pr_*.o $OUT/obj/port_trace.o $OUT/obj/port_appunti.o -lamiga
 
 # PORT 1.1: port/amigent.c = collegamento facoltativo con amigentd 1.5.0
 # (AgenteIA, DOpusCmd, Vampire Center)

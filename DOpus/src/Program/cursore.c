@@ -40,6 +40,7 @@
  *   profile = amiga            ; o commander (Shift+cursore seleziona, PagSu/PagGiu')
  *   find.timeout = 1500        ; ms fra due lettere della ricerca
  *   cursor.acts.on.commands = yes
+ *   cursor.frame = always      ; cornice: always | keys (solo usando i tasti) | never
  *   cursor.pen = 0             ; penna della cornice (0 = invertita)
  *   letter.jump = all          ; all | files (vecchia regola: minuscola = solo file)
  *   path.esc = cancel          ; Esc nel campo percorso: cancel | leave | apply
@@ -59,6 +60,8 @@
 int kb_opt_trova_ms = 1500;
 int kb_opt_cursore_comandi = 1;
 int kb_opt_penna = 0;
+static int kb_opt_cornice = 0;  /* cursor.frame: 0 always, 1 keys, 2 never */
+static int kb_da_tasti;         /* l'ultimo spostamento e' stato con la tastiera */
 int kb_opt_solo_file = 0;
 int kb_opt_path_esc = 0;        /* 0 annulla 1 lascia 2 applica */
 int kb_opt_visore_colori = 1;
@@ -262,6 +265,12 @@ static void opzione(char *k,char *v,int riga)
         else kb_errore(riga,"find.timeout fuori misura (200-10000):",v);
     }
     else if (!Stricmp((STRPTR)k,(STRPTR)"cursor.acts.on.commands")) kb_opt_cursore_comandi=si_no(v);
+    else if (!Stricmp((STRPTR)k,(STRPTR)"cursor.frame")) {
+        if (!Stricmp((STRPTR)v,(STRPTR)"always")) kb_opt_cornice=0;
+        else if (!Stricmp((STRPTR)v,(STRPTR)"keys")) kb_opt_cornice=1;
+        else if (!Stricmp((STRPTR)v,(STRPTR)"never")) kb_opt_cornice=2;
+        else kb_errore(riga,"cursor.frame always|keys|never:",v);
+    }
     else if (!Stricmp((STRPTR)k,(STRPTR)"cursor.pen")) {
         n=atoi(v);
         if (n>=0 && n<=15) kb_opt_penna=n; else kb_errore(riga,"cursor.pen 0..15:",v);
@@ -289,6 +298,7 @@ void kb_init(void)
 
     kb_msg[0]=0;
     kb_opt_trova_ms=1500; kb_opt_cursore_comandi=1; kb_opt_penna=0; kb_opt_solo_file=0;
+    kb_opt_cornice=0;
     kb_opt_path_esc=0; kb_opt_visore_colori=1; kb_opt_utf8=0;
     profilo_commander=0; nregole=0;
     for (i=0;file[i] && !fh;i++) fh=Open((STRPTR)file[i],MODE_OLDFILE);
@@ -365,13 +375,18 @@ static struct Directory *kb_ancora[2];       /* inizio della selezione a interva
 static struct Directory *kb_ancora_est[2];   /* inizio dell'estensione stile Shift+cursore */
 static int trova_len;
 
+static int cornice_visibile(void)
+{
+    return kb_opt_cornice==0 || (kb_opt_cornice==1 && kb_da_tasti);
+}
+
 /* chiamata da entry_text(): disegna la cornice se ENTRY e' il cursore di
    questa lista e la lista e' quella attiva. Y e' la linea di base del testo. */
 void cursore_cornice_se(struct RastPort *rp,struct Directory *entry,int y)
 {
     int win,x0,x1,top,y1;
 
-    if (!entry || status_iconified) return;
+    if (!entry || status_iconified || !cornice_visibile()) return;
     if (rp==&dir_rp[0]) win=0;
     else if (rp==&dir_rp[1]) win=1;
     else return;
@@ -478,6 +493,21 @@ static void ridisegna(int win,struct Directory *e,int idx)
         scrdata_font_baseline+(scrdata_font_ysize*o)+scrdata_dirwin_ypos[win]);
 }
 
+/* da displaydir(), dopo uno scorrimento laterale parziale */
+void cursore_rifai_riga(int win)
+{
+    if (win<0 || win>1 || win!=data_active_window || !cornice_visibile()) return;
+    ridisegna(win,kb_cursore[win],indice_di(win,kb_cursore[win]));
+}
+
+/* tastiera (1) o mouse (0): con cursor.frame=keys la cornice appare o sparisce */
+static void cornice_modo(int tasti)
+{
+    if (kb_da_tasti==tasti) return;
+    kb_da_tasti=tasti;
+    if (kb_opt_cornice==1) cursore_ridisegna_tutti();
+}
+
 /* ridisegna la riga del cursore delle due liste (cambio di lista attiva) */
 void cursore_ridisegna_tutti(void)
 {
@@ -513,6 +543,7 @@ static int cursore_fissa(int win)
 
     cursore_valida(win);
     if (d->total<1) return -1;
+    cornice_modo(1);      /* qui si passa solo dalla tastiera */
     idx=vecchio=indice_di(win,kb_cursore[win]);
     if (idx<0) idx=d->offset;
     if (idx<d->offset) idx=d->offset;
@@ -581,6 +612,7 @@ void cursor_set(int win,struct Directory *entry)
 
     if (win<0 || win>1 || !entry) return;
     cursore_valida(win);
+    cornice_modo(0);
     oe=kb_cursore[win];
     if (oe==entry) return;
     vecchio=indice_di(win,oe);
@@ -931,7 +963,8 @@ char *cursore_bersaglio(char *func,int win)
 {
     struct Directory *e;
 
-    if (!kb_opt_cursore_comandi || !func || win<0 || win>1 || status_iconified ||
+    /* cornice nascosta: niente comandi su una riga che l'utente non vede */
+    if (!kb_opt_cursore_comandi || !cornice_visibile() || !func || win<0 || win>1 || status_iconified ||
         dopus_curwin[win]->total<1) return NULL;
     cursore_valida(win);
     e=kb_cursore[win];

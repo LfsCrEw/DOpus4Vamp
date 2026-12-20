@@ -210,7 +210,7 @@ struct MenuItem
         (APTR)&skip_text,NULL,'K',NULL,0xffff},
     cancel_item={
         &skip_item,0,22,100+COMMWIDTH,10,ITEMTEXT|ITEMENABLED|HIGHCOMP|COMMSEQ,0,
-        (APTR)&cancel_text,NULL,'C',NULL,0xffff};
+        (APTR)&cancel_text,NULL,'Q',NULL,0xffff};
 
 struct Menu
     icon_menu={NULL,8,0,100,0,MENUENABLED,NULL,&cancel_item};
@@ -241,7 +241,7 @@ char *name;
     struct Image *image1,*image2,*im;
     struct DOpusListView *view;
     char
-        buf[256],namebuf[256],inamebuf[33],*ptr,date[11],time[11],*olddeftool,
+        buf[256],namebuf[256],inamebuf[256],*ptr,date[11],time[11],*olddeftool,
         **ttarray,**oldtooltypes,**tttemp;
     struct DOpusDateTime datetime;
     ULONG class;
@@ -394,7 +394,7 @@ char *name;
         stringex.ActivePens[a]=vis->vi_activestringcol[a];
     }
     stringex.InitialModes=0;
-    stringex.EditHook=NULL;
+    { extern struct Hook *appunti_hook_campi(void); stringex.EditHook=appunti_hook_campi(); }  /* PORT 1.1.2: copia/incolla */
     stringex.WorkBuffer=NULL;
     for (a=0;a<4;a++) stringex.Reserved[a]=0;
 
@@ -909,6 +909,56 @@ endreq:
     return(ret);
 }
 
+/* PORT 1.1.2: icona piu' grande del riquadro (le PNG sono 64x64, 96x96...):
+   si rimpicciolisce tutta, in proporzione, e si centra. Prima si vedeva solo
+   il pezzo in alto. Ritorna 0 se manca la memoria (chi chiama la ritaglia). */
+static int disegna_ridotta(struct Window *window,struct Image *image,struct Rectangle *rect)
+{
+    struct BitMap *grande,*piccola,*amico=window->RPort->BitMap;
+    struct RastPort rp;
+    struct BitScaleArgs bsa;
+    int w,h,nw,nh,iw=image->Width,ih=image->Height,prof,ok=0;
+
+    if (GfxBase->LibNode.lib_Version<39) return(0);
+    w=rect->MaxX-rect->MinX+1;
+    h=rect->MaxY-rect->MinY+1;
+    if (iw<1 || ih<1 || iw>1024 || ih>1024) return(0);
+    nw=w; nh=(ih*w)/iw;
+    if (nh>h) { nh=h; nw=(iw*h)/ih; }
+    if (nw<1) nw=1;
+    if (nh<1) nh=1;
+
+    prof=GetBitMapAttr(amico,BMA_DEPTH);
+    grande=AllocBitMap(iw,ih,prof,BMF_MINPLANES,amico);
+    piccola=AllocBitMap(nw,nh,prof,BMF_MINPLANES,amico);
+    if (grande && piccola) {
+        InitRastPort(&rp);
+        rp.BitMap=grande;
+        SetAPen(&rp,0);
+        RectFill(&rp,0,0,iw-1,ih-1);
+        DrawImage(&rp,image,-image->LeftEdge,-image->TopEdge);
+        WaitBlit();
+
+        memset(&bsa,0,sizeof(bsa));
+        bsa.bsa_SrcWidth=iw;       bsa.bsa_SrcHeight=ih;
+        bsa.bsa_XSrcFactor=iw;     bsa.bsa_YSrcFactor=ih;
+        bsa.bsa_XDestFactor=nw;    bsa.bsa_YDestFactor=nh;
+        bsa.bsa_SrcBitMap=grande;  bsa.bsa_DestBitMap=piccola;
+        BitMapScale(&bsa);
+        WaitBlit();
+
+        drawrecaround(window->RPort,rect->MinX,rect->MinY,
+            (w-nw)/2,(h-nh)/2,(w-nw)/2+nw,(h-nh)/2+nh,w,h);
+        BltBitMapRastPort(piccola,0,0,window->RPort,
+            rect->MinX+(w-nw)/2,rect->MinY+(h-nh)/2,nw,nh,0xC0);
+        WaitBlit();
+        ok=1;
+    }
+    if (piccola) FreeBitMap(piccola);
+    if (grande) FreeBitMap(grande);
+    return(ok);
+}
+
 void drawicon(window,image,rect)
 struct Window *window;
 struct Image *image;
@@ -917,6 +967,7 @@ struct Rectangle *rect;
     struct Region *reg,*oldreg;
     int x,y;
 
+    if (!image) return;
     x=((rect->MaxX-rect->MinX+1)-image->Width)/2;
     y=((rect->MaxY-rect->MinY+1)-image->Height)/2;
 
@@ -930,6 +981,7 @@ struct Rectangle *rect;
             (rect->MaxX-rect->MinX+1),(rect->MaxY-rect->MinY+1));
         DrawImage(window->RPort,image,x+rect->MinX,y+rect->MinY);
     }
+    else if (disegna_ridotta(window,image,rect)) return;
     else if (reg=NewRegion()) {
         OrRectRegion(reg,rect);
         oldreg=InstallClipRegion(window->WLayer,reg);

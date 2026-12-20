@@ -314,6 +314,9 @@ int fn;
     return(0);
 }
 
+/* PORT 1.1.2: 1 = il file in esame e' un'icona (.info) in formato PNG */
+static int icona_png=0;
+
 struct dopusfiletype *checkfiletype(fullname,ftype,funconly)
 char *fullname;
 int ftype,funconly;
@@ -324,6 +327,16 @@ int ftype,funconly;
 
     if (!(lockandexamine(fullname,&info))) return(NULL);
     if (!(file=Open(fullname,MODE_OLDFILE))) return(NULL);
+
+    /* PORT 1.1.2: le icone PNG (OS 3.2, icon.library 51) cominciano con
+       $89504E47 e non con $E310: la classe "Icon" le rifiutava, finivano in
+       "Picture, PNG" -> *Show, che salta i .info: il doppio clic non faceva
+       niente. checktypechars() le presenta come icone classiche. */
+    icona_png=0;
+    if (isicon(fullname)) {
+        ULONG firma=0;
+        if (Read(file,(char *)&firma,4)==4 && firma==0x89504E47) icona_png=1;
+    }
 
     type=dopus_firsttype;
     while (type) {
@@ -475,7 +488,7 @@ unsigned char *match;
 int nocase;
 {
     unsigned char matchbuf[258],c1,c2;
-    int len,clen,a,first=1,m,val,bpos;
+    int len,clen,a,first=1,m,val,bpos,inizio;
 
     len=strlen(match);
 
@@ -491,7 +504,9 @@ int nocase;
             break;
     }
     if (clen>256) clen=256;
+    inizio=(icona_png && Seek(file,0,OFFSET_CURRENT)==0);
     if ((Read(file,matchbuf,clen))!=clen) return(0);
+    if (inizio) { matchbuf[0]=0xE3; matchbuf[1]=0x10; }   /* PORT 1.1.2: vedi checkfiletype */
     m=0; bpos=0;
     switch (match[0]) {
         case '$':

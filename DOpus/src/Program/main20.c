@@ -36,6 +36,9 @@ the existing commercial status of Directory Opus 5.
 #include <proto/sysinfo.h>
 #include <proto/locale.h>
 
+struct MsgPort *segnaposto_port=NULL;   /* PORT 1.1.2: vedi port/busporta.h */
+int dopus_avviato=0;                    /* PORT 1.1.2: 1 = avvio finito (main.c) */
+
 /* PORT: ricorda le ultime cartelle usate (ENV + ENVARC), cosi' all'avvio
    successivo si riparte da li' SE esistono ancora. Non si tocca il .CFG:
    la configurazione dell'utente resta com'e'. */
@@ -76,7 +79,14 @@ void quit()
     int a;
 
     dtrace("QUIT: inizio\n");   /* PORT 1.1: dove si ferma l'uscita */
-    salva_ultime_cartelle();
+    /* PORT 1.1.2: uscendo durante l'avvio ("gia' in memoria" -> Annulla) i
+       pannelli non hanno ancora una cartella: non toccare quelle salvate */
+    if (dopus_avviato) salva_ultime_cartelle();
+    if (segnaposto_port) {
+        RemPort(segnaposto_port);
+        DeleteMsgPort(segnaposto_port);
+        segnaposto_port=NULL;
+    }
 
     { extern void appunti_ferma(void); appunti_ferma(); }   /* PORT 1.1: processo DOpus_appunti */
     dtrace("QUIT: orologio\n");   /* PORT 1.1: dove si ferma l'uscita */
@@ -292,6 +302,9 @@ int flag;
 
 void closedisplay()
 {
+    struct Screen *sch;
+    int a;
+
     if (status_iconified) cleanupiconify();
     else {
         if (MainScreen) ScreenToBack(MainScreen);
@@ -307,10 +320,19 @@ void closedisplay()
             CloseWindow(Window);
             Window=NULL;
         }
-        if (MainScreen) {
-            CloseScreen(MainScreen);
-            MainScreen=NULL;
-        }
+        sch=MainScreen;
+        MainScreen=NULL;
         Permit();
+        /* PORT 1.1.2: CloseScreen() rifiuta se un altro programma ha ancora una
+           finestra qui, e lo schermo restava orfano. Lo si mostra, cosi'
+           l'utente la chiude, e si riprova per 30 secondi. */
+        if (sch && !CloseScreen(sch)) {
+            ScreenToFront(sch);
+            DisplayBeep(sch);
+            for (a=0;a<60;a++) {
+                Delay(25);
+                if (CloseScreen(sch)) break;
+            }
+        }
     }
 }

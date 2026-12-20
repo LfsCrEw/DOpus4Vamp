@@ -52,6 +52,8 @@ static struct { int col, riga; char txt[48]; } gui_sez[GUI_MAX_SEZ];
 static int gui_nsez = 0;
 
 /* ---------------------------------------------------------------- il bus */
+#include "busporta.h"
+
 static int gui_bus_vis(char *porta, struct VisInfo *vis)
 {
     struct DOpusMessage msg;
@@ -141,7 +143,7 @@ int gui_apri(const char *titolo, int larg_car, int alt_car, const char *porta)
     GfxBase = DOpusBase->GfxBase;
 
     if (porta && porta[0]) { strncpy(nomeporta, porta, 31); nomeporta[31] = 0; }
-    else strcpy(nomeporta, "DOPUS.1");
+    else bus_trova_porta(nomeporta);     /* PORT 1.1.2: non trovata = "" */
 
     gui_vis_info(&gui_vis, nomeporta);
 

@@ -121,6 +121,7 @@ char *argv[];
         if (WorkbenchBase) CloseLibrary(WorkbenchBase);
 // JRZ        if (PPBase) CloseLibrary(PPBase);
     }
+    { extern void appunti_ferma(void); appunti_ferma(); }   /* PORT 1.1.2 */
     LFreeRemember(&memkey);
     CloseLibrary((struct Library *)DOpusBase);
 #ifdef __SASC_60

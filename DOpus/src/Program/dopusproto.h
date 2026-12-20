@@ -356,6 +356,7 @@ int  kb_colore_nome(char *);
 void cursore_cornice_se(struct RastPort *,struct Directory *,int);
 void cursore_dimentica(struct Directory *);
 void cursore_valida(int);
+void cursore_rifai_riga(int);
 void cursore_ridisegna_tutti(void);
 void cursore_ricorda_parent(int);
 void cursor_set(int,struct Directory *);
