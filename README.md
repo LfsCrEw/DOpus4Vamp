@@ -106,6 +106,14 @@ Free software under the **GNU General Public License version 2** (see [`LICENSE`
 - Picture in the screenshot: Fairfax (Torkel Berntsen) / Andromeda
 - Vampire Edition: **SkIzZoLFs / LfsCrew**, with the Vampire community: <https://apollo-vampire-lair.com/>
 
+### Thanks to
+
+- Andreas Wendorf, author of Amigent: DOpusCmd writing to the port of Directory Opus 5, and the settings left behind after removing the beta.
+- One B: the cursor frame, now optional, and with it the pieces it left while scrolling a lister sideways.
+- The French beta tester: the freeze at start-up of 1.0, with patient traces, and the order of the start-up drawers.
+- The beta testers who reported the shifted selection in the ConfigOpus hex viewer and the Installer looked for only in C:.
+- tommysammy (DOpus Ultimate) and the authors of Directory Opus 4.17 and 4.20, for their work and their ideas.
+
 Directory Opus, DOpus and Opus are trademarks of GPSoftware.
 
 ---
@@ -160,5 +168,13 @@ Software libero sotto **GNU General Public License versione 2** (vedi [`LICENSE`
 - Header XAD: Dirk Stoecker. Header di tremor e libogg: Xiph.Org (BSD)
 - Immagine nella schermata: Fairfax (Torkel Berntsen) / Andromeda
 - Vampire Edition: **SkIzZoLFs / LfsCrew**, con la comunità Vampire: <https://apollo-vampire-lair.com/>
+
+### Grazie a
+
+- Andreas Wendorf, autore di Amigent: DOpusCmd che scriveva alla porta di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la beta.
+- One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che lasciava scorrendo un pannello di lato.
+- Il beta tester francese: il blocco all'avvio della 1.0, con tracce mandate con pazienza, e l'ordine delle cartelle d'avvio.
+- I beta tester che hanno segnalato la selezione spostata nel visore esadecimale di ConfigOpus e l'Installer cercato solo in C:.
+- tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e 4.20, per il loro lavoro e le loro idee.
 
 Directory Opus, DOpus e Opus sono marchi di GPSoftware.

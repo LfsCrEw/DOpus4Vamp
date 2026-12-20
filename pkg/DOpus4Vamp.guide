@@ -592,4 +592,19 @@ unofficial, free, GPL derived version, as the license allows.
                                 his DOpus Ultimate (only the idea: no code
                                 was taken)
   LfsCrew, SkIzZoLFs            Vampire Edition
+
+@{b}Thanks to@{ub}
+Reports and ideas that made this program better:
+
+  * Andreas Wendorf, author of Amigent: DOpusCmd writing to the port of
+    Directory Opus 5, and the settings left behind after removing the
+    beta.
+  * One B: the cursor frame, now optional, and with it the pieces it left
+    while scrolling a lister sideways.
+  * The French beta tester: the freeze at start-up of 1.0, with patient
+    traces, and the order of the start-up drawers.
+  * The beta testers who reported the shifted selection in the ConfigOpus
+    hex viewer and the Installer looked for only in C:.
+  * tommysammy (DOpus Ultimate) and the authors of Directory Opus 4.17 and
+    4.20, for their work and their ideas.
 @endnode

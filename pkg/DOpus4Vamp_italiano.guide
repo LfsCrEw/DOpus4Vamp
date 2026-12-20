@@ -611,4 +611,19 @@ permette.
                                 dal suo DOpus Ultimate (solo l'idea: nessun
                                 codice preso)
   LfsCrew, SkIzZoLFs            Vampire Edition
+
+@{b}Grazie a@{ub}
+Segnalazioni e idee che hanno migliorato il programma:
+
+  * Andreas Wendorf, autore di Amigent: DOpusCmd che scriveva alla porta
+    di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la
+    beta.
+  * One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che
+    lasciava scorrendo un pannello di lato.
+  * Il beta tester francese: il blocco all'avvio della 1.0, con tracce
+    mandate con pazienza, e l'ordine delle cartelle d'avvio.
+  * I beta tester che hanno segnalato la selezione spostata nel visore
+    esadecimale di ConfigOpus e l'Installer cercato solo in C:.
+  * tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e
+    4.20, per il loro lavoro e le loro idee.
 @endnode
