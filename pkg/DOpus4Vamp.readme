@@ -4,7 +4,7 @@ Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
 Version:      1.1.1
 Architecture: m68k-amigaos >= 3.0.0
-Requires:     68020+, OS 3.0+ ; opt: AHI, P96, xadmaster, datatypes, mpega, flacdec
+Requires:     68020+, OS 3.0+; opt: AHI P96 xadmaster datatypes mpega flacdec
 Distribution: Aminet
 Kurz:         DOpus 4 Vampire Edition 1.1.1 (68020+)
 
