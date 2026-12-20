@@ -362,6 +362,7 @@ if you used the function; delete them from both places:
     DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
     DOpusMP3 DOpusAMMX DOpusSchermoImmagini DOpusAgent DOpusAsync
     DOpusToolAIPath DOpusTrace DOpusTracePath
+    DOpusVampDir
 
 Do not use a pattern such as DOpus#?: another Opus keeps its own
 settings in ENVARC: too.
@@ -765,6 +766,7 @@ solo se hai usato la funzione; cancellali da tutti e due i posti:
     DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
     DOpusMP3 DOpusAMMX DOpusSchermoImmagini DOpusAgent DOpusAsync
     DOpusToolAIPath DOpusTrace DOpusTracePath
+    DOpusVampDir
 
 Non usare un modello come DOpus#?: anche un altro Opus tiene
 le sue impostazioni in ENVARC:.
