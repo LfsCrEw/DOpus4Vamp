@@ -273,7 +273,7 @@ VS_AX_DIFF	ANDERS
 VS_AX_NOMEM	kein Speicher
 VS_BUSY_AMMX	Teste AMMX...
 VS_P_AMMX3	68k = CopyMem beim Kopieren, C-Routinen von DOpus beim Rest. Gewinn = Zeit 68k / Zeit AMMX. Eine ANDERE Aufgabe bleibt bei 68k.
-VS_AX_AMINET	In der Aminet-Ausgabe nicht verfügbar.
+VS_AX_LIBERO	Nicht verfügbar.
 VS_AX_SWAP	WAV 16 Bit tauschen
 VS_AX_SIGN8	WAV 8 Bit Vorzeichen
 VS_L_AX_AUDIO	WAV-Audio:

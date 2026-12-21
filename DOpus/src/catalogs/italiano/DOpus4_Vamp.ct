@@ -1394,9 +1394,9 @@ VS_P_AMMX3
 68k = CopyMem per la copia, routine C di DOpus per il resto. Guadagno = tempo 68k / tempo AMMX. Un lavoro DIVERSO resta in 68k.
 ;68k = CopyMem for the copy, DOpus C routines for the rest. Gain = 68k time / AMMX time. A DIFFERENT job stays in 68k.
 ;
-VS_AX_AMINET
-Non disponibile nell'edizione Aminet.
-;Not available in the Aminet edition.
+VS_AX_LIBERO
+Non disponibile.
+;Not available.
 ;
 VS_AX_SWAP
 WAV 16 bit scambio

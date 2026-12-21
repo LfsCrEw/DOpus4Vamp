@@ -3,6 +3,7 @@ Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
 Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
 Version:      1.1.2
+Replaces:     util/dopus/DOpus4Vamp.lha
 Architecture: m68k-amigaos >= 3.0.0
 Requires:     68020+, OS 3.0+; opt: AHI P96 xadmaster mpega flacdec tremor
 Distribution: Aminet

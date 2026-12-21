@@ -112,6 +112,8 @@ rm -rf "$S/DOpus/attic"
 cp "$ROOT/build-gcc.sh" "$ROOT/build-catalogs.sh" "$S/"
 cp "$ROOT"/tools/*.c "$S/tools/"
 cp -R "$ROOT/tools/pkg" "$ROOT/pkg" "$S/tools/"
+# PORT 1.1.2 (21/12/26): le copie di riserva locali non vanno nei sorgenti
+rm -rf "$S"/tools/pkg/_vecchio "$S"/tools/pkg/backup-*
 cp "$ROOT/pkg/DOpus4Vamp-src.readme" "$S/"
 find "$S" -name '.DS_Store' -delete
 # PORT 1.1.1 (30/11/26): niente percorsi privati nei sorgenti pubblicati

@@ -21,4 +21,3 @@
 *.o
 *.bak*
 __pycache__/
-/pkg/DOpus4Vamp-Aminet.readme

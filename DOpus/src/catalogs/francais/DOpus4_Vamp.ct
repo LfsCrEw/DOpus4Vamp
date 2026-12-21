@@ -827,8 +827,8 @@ Test de l'AMMX...
 VS_P_AMMX3
 68k = CopyMem pour la copie, routines C de DOpus pour le reste. Gain = temps 68k / temps AMMX. Une tâche DIFFÉRENTE reste en 68k.
 ;
-VS_AX_AMINET
-Indisponible dans l'édition Aminet.
+VS_AX_LIBERO
+Indisponible.
 ;
 VS_AX_SWAP
 WAV 16 bits inversion
