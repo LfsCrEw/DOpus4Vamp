@@ -27,9 +27,9 @@ name "4 Vampire Edition" instead of a 4.1x number.
 It installs next to any other Opus: it uses its own library,
 dopus4vamp.library, and never touches dopus.library.
 
-This is version 1.1.2. There is ONE package, the same on Aminet and on the
-Apollo Vampire Lair: it runs on every 68020+ Amiga and finds out by itself
-whether a Vampire (68080, AMMX, SAGA, Arne) is there.
+This is version 1.1.2. There is ONE package: it runs on every 68020+
+Amiga and finds out by itself whether a Vampire (68080, AMMX, SAGA, Arne)
+is there.
 
 
 NEW IN 1.1.2
@@ -465,7 +465,7 @@ Reports and ideas that made this program better:
 BUG REPORTS
 -----------
 
-Please report bugs on the Apollo Vampire Lair (apollo-vampire-lair.com).
+Please report bugs by email, to the Uploader address above.
 Vampire Center, Diagnostics: switch the trace on, repeat the problem and
 attach the dopus*.trace files.
 
@@ -502,9 +502,8 @@ si chiama "4 Vampire Edition" invece di un numero 4.1x.
 Si installa accanto a qualsiasi altro Opus: usa una sua libreria,
 dopus4vamp.library, e non tocca mai dopus.library.
 
-Questa e' la versione 1.1.2. Il pacchetto e' UNO SOLO, uguale su Aminet e
-sull'Apollo Vampire Lair: gira su ogni Amiga 68020+ e riconosce da solo se
-c'e' un Vampire (68080, AMMX, SAGA, Arne).
+Questa e' la versione 1.1.2. Il pacchetto e' UNO SOLO: gira su ogni
+Amiga 68020+ e riconosce da solo se c'e' un Vampire (68080, AMMX, SAGA, Arne).
 
 
 NOVITA' DELLA 1.1.2
@@ -951,7 +950,7 @@ Segnalazioni e idee che hanno migliorato il programma:
 SEGNALAZIONI
 ------------
 
-I difetti si segnalano sull'Apollo Vampire Lair (apollo-vampire-lair.com).
+I difetti si segnalano per email, all'indirizzo Uploader in alto.
 Vampire Center, Diagnostica: accendi la traccia, ripeti il problema e
 allega i file dopus*.trace.
 

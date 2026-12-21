@@ -804,21 +804,13 @@ static void ammx_num(char *b, ULONG dms, ULONG r)
 
 static int ammx_acceso(int bit)
 {
-#ifdef DOPUS_AMINET
-    (void)bit; return 0;
-#else
     return ammx_c_e() && (ammx_flussi_impostati() & bit);
-#endif
 }
 
 static const char *ammx_stato(int bit)
 {
     if (!ammx_c_e()) return S(VS_AX_NO080);
-#ifdef DOPUS_AMINET
-    return S(VS_AX_OFF);
-#else
     return (ammx_flussi_impostati() & bit) ? S(VS_AX_ON) : S(VS_AX_OFF);
-#endif
 }
 
 /* PORT 1.1 (25/11/26): righe distanziate, valori brevi (richiesta utente:
@@ -847,10 +839,6 @@ static void pagina_ammx(void)
     /* riquadro 2: la prova di velocita', sempre 68k contro AMMX */
     gui_cornice(VG_COL_ETICH - 1, VX_RIQ2, VX_LARG_RIQ, VG_RIGA_SEZ + VG_ALT_SEZ - 1 - VX_RIQ2, S(VS_AX_SEZ_PROVA));
 
-#ifdef DOPUS_AMINET
-    paragrafo_da(VG_COL_ETICH, VX_RIGA_AZ + 2, S(VS_AX_AMINET), 2);
-    return;
-#endif
     r = VX_RIGA_AZ + 2;
     if (!ammx_fatto) {
         if (ammx_presente()) paragrafo_da(VG_COL_ETICH, r, S(VS_P_AMMX2), 2);
@@ -900,14 +888,12 @@ static void ammx_cambia(int bit)
 
 static void ammx_prova_gui(void)
 {
-#ifndef DOPUS_AMINET
     if (!ammx_presente()) return;
     gui_occupato(S(VS_BUSY_AMMX));
     amigent_pausa(30);
     ammx_prova_tutto();
     amigent_pausa(0);
     gui_occupato(NULL);
-#endif
 }
 
 static void disegna_pagina(void)
@@ -1237,9 +1223,7 @@ int main(int argc, char *argv[])
                         disegna_pagina();
                     }
                     else if (ev.id == VX_AUDIO || ev.id == VX_VISORE) {
-#ifndef DOPUS_AMINET
                         if (ammx_c_e()) ammx_cambia(ev.id == VX_AUDIO ? AMMX_AUDIO : AMMX_VISORE);
-#endif
                         disegna_pagina();
                     }
                     else if (ev.id == VO_MISURA) {

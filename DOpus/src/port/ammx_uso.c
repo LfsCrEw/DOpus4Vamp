@@ -39,11 +39,7 @@ int ammx_flussi_impostati(void)
 
 int ammx_flussi(void)
 {
-#ifdef DOPUS_AMINET
-    return 0;                    /* edizione Aminet: AMMX spento */
-#else
     return ammx_c_e() ? ammx_flussi_impostati() : 0;
-#endif
 }
 
 void ammx_scambia16(const UBYTE *s, UBYTE *d, ULONG nbyte)

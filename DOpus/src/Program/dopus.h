@@ -101,19 +101,9 @@ the existing commercial status of Directory Opus 5.
    propria, "Directory Opus 4 Vampire Edition", basata sulla 4.16 GPL con
    correzioni e funzioni della 4.17 (dopus4-os3). I numeri interni 4.16
    (str_version_string per ARexx/agente, formato .CFG) NON cambiano. */
-#ifdef DOPUS_AMINET
-/* PORT (13/11/26): Aminet Edition (build-gcc.sh con EDIZIONE=AMINET, vedi aminet.c) */
-#define DOPUS_NOME_VERSIONE "4 Vampire Edition 1.1.2 - AMINET"
-#define DOPUS_TITOLO        "OPUS 4 VAMPIRE 1.1.2 - AMINET"
-void aminet_avvio(void);
-void aminet_controlla(void);
-/* pannello Version: il valore ha 24 colonne (STR_VERSION_CONTENTS, %24s) */
-#define DOPUS_NOME_CORTO    "4 Vamp Ed.1.1.2 - AMINET"
-#else
 #define DOPUS_NOME_VERSIONE "4 Vampire Edition 1.1.2"
 #define DOPUS_TITOLO        "OPUS 4 VAMPIRE 1.1.2"
 #define DOPUS_NOME_CORTO    DOPUS_NOME_VERSIONE
-#endif
 
 #define DOPUS_REVISION DOPUS_REV
 

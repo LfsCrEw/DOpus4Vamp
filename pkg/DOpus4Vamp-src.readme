@@ -22,8 +22,7 @@ the 4.16 GPL sources, the fixes and features taken from Directory Opus
 Every change is marked in the code with a "PORT" comment (in Italian)
 that says what was changed and why.
 
-Since 1.1.2 there is ONE program package, the same on Aminet (util/dopus)
-and on the Apollo Vampire Lair.
+Since 1.1.2 there is ONE program package for every 68020+ Amiga.
 
 
 ARCHIVE CONTENTS
@@ -72,17 +71,6 @@ Cross compilation on macOS or Linux:
 Edit the TC= line at the top of build-gcc.sh to point to your toolchain.
 There are no makefiles: the two scripts are the whole build.
 
-Two editions from the same sources:
-  ./build-gcc.sh                     the program and its modules
-  EDIZIONE=AMINET ./build-gcc.sh     old Aminet Edition (no longer released):
-                                     only the program (-DDOPUS_AMINET) in
-                                     build/aminet/DirectoryOpus
-The Aminet Edition shows a requester pointing to the Apollo Vampire Lair
-at start-up and then every 10 minutes, only while DOpus is idle and its
-window is active; a button opens the site through openurl.library. Text,
-address and interval are in DOpus/src/Program/aminet.c. Nothing else
-changes: library, ConfigOpus and modules are the same.
-
 Notes for whoever takes code from here:
   * GCC without -mregparm passes arguments on the stack: the assembly
     routines read them from the stack (see DOpus_Vamp/vampaudio.asm).
@@ -120,8 +108,7 @@ Opus 4.17 (dopus4-os3, SourceForge - grazie!) e il lavoro di questa
 edizione. Ogni modifica e' segnata nel codice con un commento "PORT" che
 dice cosa e' stato cambiato e perche'.
 
-Dalla 1.1.2 il pacchetto del programma e' UNO SOLO, uguale su Aminet
-(util/dopus) e sull'Apollo Vampire Lair.
+Dalla 1.1.2 il pacchetto del programma e' UNO SOLO per ogni Amiga 68020+.
 
 
 CONTENUTO
@@ -169,17 +156,6 @@ Compilazione incrociata da macOS o Linux:
 
 Modificare la riga TC= in cima a build-gcc.sh per indicare la propria
 toolchain. Non ci sono makefile: i due script sono tutta la compilazione.
-
-Due edizioni dagli stessi sorgenti:
-  ./build-gcc.sh                     il programma e i moduli
-  EDIZIONE=AMINET ./build-gcc.sh     vecchia Aminet Edition (non piu' usata):
-                                     solo il programma (-DDOPUS_AMINET) in
-                                     build/aminet/DirectoryOpus
-L'Aminet Edition mostra un requester che rimanda all'Apollo Vampire Lair
-all'avvio e poi ogni 10 minuti, solo con DOpus fermo e la sua finestra
-attiva; un pulsante apre il sito tramite openurl.library. Testo, indirizzo
-e intervallo sono in DOpus/src/Program/aminet.c. Nient'altro cambia:
-libreria, ConfigOpus e moduli sono gli stessi.
 
 Note per chi prende codice da qui:
   * GCC senza -mregparm passa gli argomenti sullo stack: le routine assembly

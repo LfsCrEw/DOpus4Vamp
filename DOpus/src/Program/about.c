@@ -37,11 +37,7 @@ the existing commercial status of Directory Opus 5.
    riga dell'About sotto. */
 /* PORT (13/11/26): forma "nome versione.revisione (data)" che C:Version e
    l'Installer sanno leggere (prima stampava solo "DirectoryOpus 4") */
-#ifdef DOPUS_AMINET
-char *version="$VER: DirectoryOpus4Vampire-Aminet 1.1.2 (20.12.2026)";
-#else
 char *version="$VER: DirectoryOpus4Vampire 1.1.2 (20.12.2026)";
-#endif
 
 void about()
 {
@@ -53,11 +49,7 @@ void about()
        finestra). */
     /* PORT 1.1 (25/11/26): firma con il nickname (scelta di SkIzZoLFs);
        "LfsCrew" una volta sola. */
-#ifdef DOPUS_AMINET
-#define FIRMA "\n\nLfsCrew Vampire Version - Aminet\nSkIzZoLFs"
-#else
 #define FIRMA "\n\nLfsCrew Vampire Version\nSkIzZoLFs"
-#endif
     if (strlen(buf)+sizeof(FIRMA) < 1024) strcat(buf,FIRMA);
     simplerequest(buf,globstring[STR_CONTINUE],NULL);
 }
@@ -69,7 +61,7 @@ void give_version_info()
 {
     char buf[700];
     char
-        prog_ver_buf[48],  /* PORT (13/11/26): era 20, "4 Vampire Edition 1.0 - Aminet Edition" non ci stava */
+        prog_ver_buf[48],  /* PORT (13/11/26): era 20, i nomi lunghi non ci stavano */
         lib_ver_buf[20],
         kick_ver_buf[20],
         wb_ver_buf[20],

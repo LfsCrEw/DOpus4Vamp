@@ -16,9 +16,6 @@
 #
 # Prima ricompila tutto e rigenera i cataloghi: il pacchetto non puo'
 # contenere un binario vecchio.
-# PORT (13/11/26): EDIZIONE=AMINET tools/pkg/make-package.sh crea l'Aminet
-# Edition in dist-aminet/ (DOpus4VampAminet.lha + readme + sorgenti) e non
-# tocca dist/ della Full Edition.
 set -e
 ROOT=$(pwd)
 SRC=$ROOT/DOpus/src
@@ -27,18 +24,11 @@ OUT=$ROOT/dist
 PROG=$B/DirectoryOpus
 README=$ROOT/pkg/DOpus4Vamp.readme
 ARC=DOpus4Vamp
-if [ "$EDIZIONE" = "AMINET" ]; then
-    OUT=$ROOT/dist-aminet
-    PROG=$B/aminet/DirectoryOpus
-    README=$ROOT/pkg/DOpus4Vamp-Aminet.readme
-    ARC=DOpus4VampAminet
-fi
 P=$OUT/DOpus4Vamp
 ICO="python3 -I $ROOT/tools/pkg/mkicon.py"
 MV="SYS:Utilities/MultiView"
 
 ./build-gcc.sh > /dev/null
-[ "$EDIZIONE" = "AMINET" ] && EDIZIONE=AMINET ./build-gcc.sh > /dev/null
 ./build-catalogs.sh > /dev/null
 
 rm -rf "$OUT"
@@ -96,10 +86,10 @@ cp "$ROOT/pkg/Bonus.info" "$P/"
 # un piccolo testo lo tiene in vita
 printf 'Drawer to try the 64x64 drawer icon.\nCassetto per provare l icona 64x64 del cassetto.\n' > "$P/Bonus/Icone64x64/Casetto/ReadMe.txt"
 
-# --- icone: PORT 1.1 (26/11/26) le 23 icone della LAIR 1.0.1 (pkg/icons/lair,
-# copiate da Projects/DOpusVamp/04_1.0.1/LAIR-Portal): MAI
+# --- icone: PORT 1.1 (26/11/26) le 23 icone della 1.0.1 (pkg/icons/pacchetto,
+# copiate dal pacchetto 1.0.1): MAI
 # rigenerarle (regola dell'utente). Il vecchio mkicon.py resta solo per file nuovi.
-( cd "$ROOT/pkg/icons/lair" && find . -name '*.info' | while read f; do
+( cd "$ROOT/pkg/icons/pacchetto" && find . -name '*.info' | while read f; do
     d=$(dirname "$f")
     case "$d" in
       .) cp "$f" "$OUT/" ;;

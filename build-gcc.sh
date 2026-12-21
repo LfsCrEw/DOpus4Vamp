@@ -16,35 +16,8 @@ INC="-I$SRC/include -I$SRC/port"
 # PORT 1.1.2: intestazioni di tremor.library, servono solo ad ahiaudio.c
 TREMOR="-I$SRC/port/tremor_sdk"
 
-# PORT (13/11/26): EDIZIONE=AMINET ./build-gcc.sh compila SOLO il programma
-# con -DDOPUS_AMINET (requester verso l'Apollo Vampire Lair, vedi
-# Program/aminet.c) in build/aminet/DirectoryOpus. Libreria, ConfigOpus e
-# moduli sono identici nelle due edizioni. Senza EDIZIONE: Full Edition.
-if [ "$EDIZIONE" = "AMINET" ]; then
-  CC=$TC/bin/m68k-amigaos-gcc
-  A=$OUT/aminet; mkdir -p $A/obj
-  CFLAGS="-m68020 -O2 -fno-strict-aliasing -Wno-pointer-sign -DDOPUS_AMINET"
-  echo "== Program (Aminet Edition)"
-  for f in $SRC/Program/*.c; do
-    case "$f" in *assembly.c) continue;; esac
-    $CC $CFLAGS $INC -I$SRC/Program -c "$f" -o $A/obj/p_$(basename $f .c).o
-  done
-  for f in stubs dopustrace trace diagmark faststr sortdir chunky pip ammx_uso appunti arnecanali; do
-    $CC $CFLAGS $INC -I$SRC/Program -c $SRC/port/$f.c -o $A/obj/port_$f.o
-  done
-  $CC $CFLAGS $INC -I$SRC/port -c $SRC/port/vloc.c -o $A/obj/port_vloc.o
-  $VASM $ASMFLAGS -o $A/obj/a_chipimage.o $SRC/Program/chipimage.asm
-  $VASM $ASMFLAGS -o $A/obj/a_assembly.o  $SRC/Program/assembly.asm
-  $CC $CFLAGS $INC -c $SRC/port/pila.c -o $A/obj/port_pila.o
-  $VASM $ASMFLAGS -o $A/obj/a_pila.o $SRC/port/pila_asm.asm
-  $VASM -Fhunk -m68080 -o $A/obj/a_ammx080.o $SRC/port/ammx080.asm
-  $CC -m68020 -o $A/DirectoryOpus $A/obj/p_*.o $A/obj/port_*.o \
-      $A/obj/a_chipimage.o $A/obj/a_assembly.o $A/obj/a_pila.o $A/obj/a_ammx080.o -lamiga
-  echo "OK: $A/DirectoryOpus (Aminet Edition)"
-  exit 0
-fi
 # PORT (14/11/26): EDIZIONE=DIAG ./build-gcc.sh compila SOLO il programma
-# (Full Edition) con -DDOpus_DIAG in build/diag/DirectoryOpus: build
+# con -DDOpus_DIAG in build/diag/DirectoryOpus: build
 # diagnostica per i blocchi di sistema (titolo M:/C:/H: e trace su disco,
 # vedi port/diagmark.c). Non e' per la distribuzione.
 if [ "$EDIZIONE" = "DIAG" ]; then

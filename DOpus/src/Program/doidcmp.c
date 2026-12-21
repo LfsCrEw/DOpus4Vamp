@@ -113,14 +113,6 @@ foreverloop:
 #endif
         if (Window && !(Window->IDCMPFlags&IDCMP_INTUITICKS))
             ModifyIDCMP(Window,Window->IDCMPFlags|IDCMP_INTUITICKS);
-#ifdef DOPUS_AMINET
-        /* PORT (13/11/26): Aminet Edition. Qui DOpus e' fermo (nessuna
-           operazione in corso); solo a finestra attiva, cosi' il requester
-           non salta fuori mentre si lavora in un altro programma. I battiti
-           di Intuition ci fanno passare di qui ~10 volte al secondo. */
-        if (Window && (Window->Flags&WFLG_WINDOWACTIVE) && !Window->FirstRequest)
-            aminet_controlla();
-#endif
 #ifdef DOpus_DIAG
         diagvis("attendo");
 #endif

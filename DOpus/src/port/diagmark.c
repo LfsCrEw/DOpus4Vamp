@@ -96,8 +96,8 @@ void diaghk(const char *s)
 #else
 
 /* diagclk()/diaghk() esistono solo nella build diagnostica: i loro punti di
-   chiamata sono tutti dentro #ifdef DOpus_DIAG, cosi' la Full e l'Aminet
-   restano identiche a prima. */
+   chiamata sono tutti dentro #ifdef DOpus_DIAG, cosi' l'edizione normale
+   resta identica a prima. */
 void diagmark(const char *s)
 {
     (void)s;

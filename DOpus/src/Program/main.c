@@ -732,9 +732,6 @@ kprintF("beepwave: %lx\n",beepwave);
 #ifdef DOpus_DIAG
     diagmark("avvio finito");   /* PORT (14/11/26): build diagnostica */
 #endif
-#ifdef DOPUS_AMINET
-    aminet_avvio();   /* PORT (13/11/26): Aminet Edition */
-#endif
     doidcmp();
 }
 
