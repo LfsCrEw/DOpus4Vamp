@@ -1,0 +1,44 @@
+Directory Opus 4 Vampire Edition
+================================
+
+Free software under the GNU General Public License version 2 (see LICENSE).
+It comes WITHOUT ANY WARRANTY.
+
+Copyright
+---------
+Directory Opus 4           Copyright 1993-2000 Jonathan Potter
+4.13 - 4.17                Jacek Rzeuski and the contributors and translators
+                           of the dopus4-os3 project
+Code from 4.20             the authors of Directory Opus 4.20 (GPL):
+                             Split, Combine, Checksum and Hilite, and the
+                             display of UTF-8 names (utf8.c), nearly as they
+                             wrote them;
+                             parts of the keyboard cursor (cursore.c), and a
+                             few lines of the reader and of the selection
+XAD headers                Dirk Stoecker
+tremor, libogg headers     Xiph.Org Foundation (BSD), Amiga, Inc. and
+                           Matthias Muench
+i64                        Douglas W. Sauder
+pchg.lib                   Sebastiano Vigna (public domain)
+Vampire Edition changes    Copyright (C) 2026 SkIzZoLFs / LfsCrew
+
+Please keep all these notices in copies and modified versions.
+
+A kind request
+--------------
+If you use code or ideas of the Vampire Edition in your own program, please
+mention it in your documentation or About window, for example:
+
+    Based on Directory Opus 4 Vampire Edition by SkIzZoLFs / LfsCrew
+
+This is a request, not a condition: it adds nothing to the GPL.
+
+------------------------------------------------------------------------
+
+Per favore conserva tutte queste note nelle copie e nelle versioni
+modificate.
+
+Una richiesta gentile: se usi codice o idee della Vampire Edition nel tuo
+programma, citala nella documentazione o nella finestra About, per esempio
+con la riga qui sopra. E' una richiesta, non una condizione: non aggiunge
+niente alla GPL.

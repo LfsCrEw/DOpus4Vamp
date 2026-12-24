@@ -148,9 +148,10 @@
   * Modulo AgenteIA: un LED accanto a ogni interruttore.
   * ConfigOpus: all'elenco dei comandi mancava l'ultima voce (Version).
 
-  Alcune idee (cursore da tastiera, il file .opts, gli strumenti in C/)
-  vengono da Directory Opus 4.20: grazie! Solo le idee: il codice e'
-  nostro.
+  Da Directory Opus 4.20 (GPL), grazie! Gli strumenti in C/ (Split,
+  Combine, Checksum, Hilite) e i nomi UTF-8 a video sono codice loro, con
+  pochissime modifiche. Il cursore da tastiera e' partito dal loro ed e'
+  stato in gran parte riscritto. Il file .opts e' una loro idea.
 
 @endnode
 
@@ -610,7 +611,14 @@ permette.
   tommysammy                    l'idea degli archivi come cassetti viene
                                 dal suo DOpus Ultimate (solo l'idea: nessun
                                 codice preso)
+  autori della 4.20             Split, Combine, Checksum, Hilite, nomi
+                                UTF-8, parti del cursore da tastiera
   LfsCrew, SkIzZoLFs            Vampire Edition
+
+Modifiche della Vampire Edition: Copyright (C) 2026 SkIzZoLFs / LfsCrew.
+Se usi codice o idee della Vampire Edition, per favore citala nella
+documentazione o nella finestra About: e' una richiesta gentile, non una
+condizione. Tutti i crediti sono in NOTICE.
 
 @{b}Grazie a@{ub}
 Segnalazioni e idee che hanno migliorato il programma:
@@ -625,5 +633,5 @@ Segnalazioni e idee che hanno migliorato il programma:
     pazienza, e l'ordine delle cartelle d'avvio.
   * DanyPPC: l'Installer cercato solo in C:.
   * tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e
-    4.20, per il loro lavoro e le loro idee.
+    4.20, per il loro lavoro, il loro codice e le loro idee.
 @endnode

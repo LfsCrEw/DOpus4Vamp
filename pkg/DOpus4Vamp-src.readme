@@ -17,8 +17,10 @@ Directory Opus 4 Vampire Edition 1.1.2 - Complete Source Code
 This archive contains the complete C and assembly source code, build
 scripts and localisation files of Directory Opus 4 Vampire Edition 1.1.2:
 the 4.16 GPL sources, the fixes and features taken from Directory Opus
-4.17 (dopus4-os3, SourceForge - thank you!), ideas from Directory Opus
-4.20 rewritten in our own way, and the work of this edition.
+4.17 (dopus4-os3, SourceForge - thank you!), code and ideas from
+Directory Opus 4.20 (GPL - thank you!) and the work of this edition.
+From 4.20: Split, Combine, Checksum, Hilite and utf8.c, nearly unchanged,
+and parts of cursore.c.
 Every change is marked in the code with a "PORT" comment (in Italian)
 that says what was changed and why.
 
@@ -94,6 +96,11 @@ Directory Opus 4 is free software released under the GNU General Public
 License version 2. Directory Opus, DOpus and Opus are trademarks of
 GPSoftware. The XAD headers are by Dirk Stoecker (xadmaster.library).
 
+Vampire Edition changes: Copyright (C) 2026 SkIzZoLFs / LfsCrew.
+If you use code or ideas of the Vampire Edition, please mention it in your
+documentation or About window: a kind request, not a condition. All the
+credits are in the file NOTICE.
+
 ========================================================================
 
 [ITALIANO]
@@ -105,7 +112,9 @@ Questo archivio contiene tutti i sorgenti C e assembly, gli script di
 compilazione e i file di localizzazione di Directory Opus 4 Vampire Edition
 1.1.2: i sorgenti GPL della 4.16, le correzioni e funzioni prese da Directory
 Opus 4.17 (dopus4-os3, SourceForge - grazie!) e il lavoro di questa
-edizione. Ogni modifica e' segnata nel codice con un commento "PORT" che
+edizione. Dalla 4.20 (GPL, grazie!) vengono Split, Combine, Checksum,
+Hilite e utf8.c, quasi identici, e parti di cursore.c.
+Ogni modifica e' segnata nel codice con un commento "PORT" che
 dice cosa e' stato cambiato e perche'.
 
 Dalla 1.1.2 il pacchetto del programma e' UNO SOLO per ogni Amiga 68020+.
@@ -180,3 +189,8 @@ LICENZA
 Directory Opus 4 e' software libero sotto licenza GNU General Public
 License versione 2. Directory Opus, DOpus e Opus sono marchi di GPSoftware.
 Gli header XAD sono di Dirk Stoecker (xadmaster.library).
+
+Modifiche della Vampire Edition: Copyright (C) 2026 SkIzZoLFs / LfsCrew.
+Se usi codice o idee della Vampire Edition, per favore citala nella
+documentazione o nella finestra About: e' una richiesta gentile, non una
+condizione. Tutti i crediti sono in NOTICE.

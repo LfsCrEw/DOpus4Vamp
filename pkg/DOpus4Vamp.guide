@@ -145,9 +145,10 @@
   * AgenteIA module: a LED next to each switch.
   * ConfigOpus: the command list missed its last entry (Version).
 
-  Some ideas (keyboard cursor, the .opts file, the tools in C/) come
-  from Directory Opus 4.20: thank you! Only the ideas: the code is our
-  own.
+  From Directory Opus 4.20 (GPL), thank you! The tools in C/ (Split,
+  Combine, Checksum, Hilite) and the display of UTF-8 names are their
+  code, with very few changes. The keyboard cursor started from theirs
+  and was largely rewritten. The .opts file is their idea.
 
 @endnode
 
@@ -591,7 +592,14 @@ unofficial, free, GPL derived version, as the license allows.
   tommysammy                    the idea of archives as drawers comes from
                                 his DOpus Ultimate (only the idea: no code
                                 was taken)
+  authors of 4.20               Split, Combine, Checksum, Hilite, UTF-8
+                                names, parts of the keyboard cursor
   LfsCrew, SkIzZoLFs            Vampire Edition
+
+Vampire Edition changes: Copyright (C) 2026 SkIzZoLFs / LfsCrew.
+If you use code or ideas of the Vampire Edition, please mention it in your
+documentation or About window: a kind request, not a condition. All the
+credits are in the file NOTICE.
 
 @{b}Thanks to@{ub}
 Reports and ideas that made this program better:
@@ -606,5 +614,5 @@ Reports and ideas that made this program better:
     the order of the start-up drawers.
   * DanyPPC: the Installer looked for only in C:.
   * tommysammy (DOpus Ultimate) and the authors of Directory Opus 4.17 and
-    4.20, for their work and their ideas.
+    4.20, for their work, their code and their ideas.
 @endnode

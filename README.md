@@ -100,13 +100,16 @@ Every change to the original sources is marked with a `PORT` comment, in Italian
 
 ## License and credits
 
-Free software under the **GNU General Public License version 2** (see [`LICENSE`](LICENSE)).
+Free software under the **GNU General Public License version 2** (see [`LICENSE`](LICENSE)). All the credits are in [`NOTICE`](NOTICE).
 
 - Directory Opus 4: **Jonathan Potter**; GPL release and 4.16/4.17 (`dopus4-os3`): **Jacek Rzeuski** and the contributors and translators of that project
-- Ideas from Directory Opus 4.20 and from DOpus Ultimate by tommysammy, with code of our own
+- Directory Opus 4.20 (GPL): the Split, Combine, Checksum and Hilite tools and the display of UTF-8 names are their code, nearly unchanged; the keyboard cursor started from theirs and was largely rewritten; the `.opts` file is their idea
+- Archives as drawers: idea from DOpus Ultimate by tommysammy, with code of our own
 - XAD headers: Dirk Stoecker. tremor and libogg headers: Xiph.Org (BSD)
 - Picture in the screenshot: Fairfax (Torkel Berntsen) / Andromeda
-- Vampire Edition: **SkIzZoLFs / LfsCrew**, with the Vampire community: <https://apollo-vampire-lair.com/>
+- Vampire Edition: Copyright (C) 2026 **SkIzZoLFs / LfsCrew**, with the Vampire community: <https://apollo-vampire-lair.com/>
+
+**A kind request:** if you use code or ideas of the Vampire Edition, please mention it in your documentation or About window, for example *Based on Directory Opus 4 Vampire Edition by SkIzZoLFs / LfsCrew*. It is a request, not a condition: it adds nothing to the GPL.
 
 ### Thanks to
 
@@ -114,7 +117,7 @@ Free software under the **GNU General Public License version 2** (see [`LICENSE`
 - One B: the cursor frame, now optional, and with it the pieces it left while scrolling a lister sideways; the shifted selection in the ConfigOpus hex viewer.
 - Michael_1260: the freeze at start-up of 1.0, with patient traces, and the order of the start-up drawers.
 - DanyPPC: the Installer looked for only in C:.
-- tommysammy (DOpus Ultimate) and the authors of Directory Opus 4.17 and 4.20, for their work and their ideas.
+- tommysammy (DOpus Ultimate) and the authors of Directory Opus 4.17 and 4.20, for their work, their code and their ideas.
 
 Directory Opus, DOpus and Opus are trademarks of GPSoftware.
 
@@ -166,13 +169,16 @@ Ogni modifica ai sorgenti originali è segnata con un commento `PORT`, in italia
 
 ### Licenza e ringraziamenti
 
-Software libero sotto **GNU General Public License versione 2** (vedi [`LICENSE`](LICENSE)).
+Software libero sotto **GNU General Public License versione 2** (vedi [`LICENSE`](LICENSE)). Tutti i crediti sono in [`NOTICE`](NOTICE).
 
 - Directory Opus 4: **Jonathan Potter**; rilascio GPL e 4.16/4.17 (`dopus4-os3`): **Jacek Rzeuski**, chi ha contribuito a quel progetto e i suoi traduttori
-- Spunti da Directory Opus 4.20 e da DOpus Ultimate di tommysammy, con codice nostro
+- Directory Opus 4.20 (GPL): gli strumenti Split, Combine, Checksum e Hilite e i nomi UTF-8 a video sono codice loro, quasi identico; il cursore da tastiera è partito dal loro ed è stato in gran parte riscritto; il file `.opts` è una loro idea
+- Archivi come cassetti: idea di DOpus Ultimate di tommysammy, con codice nostro
 - Header XAD: Dirk Stoecker. Header di tremor e libogg: Xiph.Org (BSD)
 - Immagine nella schermata: Fairfax (Torkel Berntsen) / Andromeda
-- Vampire Edition: **SkIzZoLFs / LfsCrew**, con la comunità Vampire: <https://apollo-vampire-lair.com/>
+- Vampire Edition: Copyright (C) 2026 **SkIzZoLFs / LfsCrew**, con la comunità Vampire: <https://apollo-vampire-lair.com/>
+
+**Una richiesta gentile:** se usi codice o idee della Vampire Edition, per favore citala nella documentazione o nella finestra About, per esempio *Based on Directory Opus 4 Vampire Edition by SkIzZoLFs / LfsCrew*. È una richiesta, non una condizione: non aggiunge niente alla GPL.
 
 ### Grazie a
 
@@ -180,6 +186,6 @@ Software libero sotto **GNU General Public License versione 2** (vedi [`LICENSE`
 - One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che lasciava scorrendo un pannello di lato; la selezione spostata nel visore esadecimale di ConfigOpus.
 - Michael_1260: il blocco all'avvio della 1.0, con tracce mandate con pazienza, e l'ordine delle cartelle d'avvio.
 - DanyPPC: l'Installer cercato solo in C:.
-- tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e 4.20, per il loro lavoro e le loro idee.
+- tommysammy (DOpus Ultimate) e gli autori di Directory Opus 4.17 e 4.20, per il loro lavoro, il loro codice e le loro idee.
 
 Directory Opus, DOpus e Opus sono marchi di GPSoftware.
