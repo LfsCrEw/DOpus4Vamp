@@ -1052,3 +1052,21 @@ Di_vers
 VS_T_MISC
 Divers
 ;
+VS_L_USCITA
+Fenêtres des commandes :
+;
+VS_USCITA_WB
+sur le Workbench
+;
+VS_USCITA_DOPUS
+sur l'écran de DOpus
+;
+VS_G_USCITAWB
+_Workbench
+;
+VS_G_USCITADOPUS
+DOpu_s
+;
+VS_P_USCITA
+Pour les boutons lancés en asynchrone et pour NewCLI. Un bouton avec Workbench au premier plan va toujours sur le Workbench.
+;

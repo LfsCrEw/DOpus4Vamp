@@ -1,14 +1,15 @@
 @database DOpus4Vamp.guide
-@$VER: DOpus4Vamp.guide 1.1.2 (20.12.2026)
+@$VER: DOpus4Vamp.guide 1.1.4 (24.12.2026)
 @author "Vampire port by LfsCrew"
 @wordwrap
 
 @node Main "Directory Opus 4 Vampire Edition"
 
-                 @{b}Directory Opus 4 - Vampire Edition 1.1.2@{ub}
+                 @{b}Directory Opus 4 - Vampire Edition 1.1.4@{ub}
 
     @{" Introduction       " link Intro}  what this version is
     @{" Installation       " link Install}  Installer and manual install
+    @{" What is new in 1.1.4" link New114}  A6000, balloons, command windows...
     @{" What is new in 1.1.2" link New112}  mini player, FLAC, OGG...
     @{" What is new in 1.1.1" link New111}  streaming, MP3, keyboard...
     @{" What is new in 1.1 " link New11}  archives, Undo, copy and paste...
@@ -26,6 +27,52 @@
     @{" Files              " link Files}  what goes where
     @{" License, credits   " link License}
 
+@endnode
+
+@node New114 "What is new in 1.1.4"
+@{b}What is new in 1.1.4@{ub}
+
+@{b}Vampire models@{ub}
+  * The Apollo A6000 (V4 UniCorn) and any later Vampire are recognised:
+    1.1.2 took them for a machine without Vampire. Arne sound, AMMX and the
+    machine page of the Vampire Center work there too.
+
+@{b}Command windows@{ub}
+  * Vampire Center, Miscellaneous page, "Command windows": the windows of
+    buttons that run asynchronously and of NewCLI open on the Workbench (as
+    before) or on the DOpus screen. A button with Workbench to front always
+    goes to the Workbench.
+
+@{b}Balloons@{ub}
+  * "Info balloon on files" could not be switched off when "Double-click
+    archive: list it" was on: since 1.1 the two boxes drove the same
+    setting. They are separate now; check both once.
+  * ConfigOpus, Operation, General, new option "No balloon on cut names":
+    switches off the balloon with the full name. "Info balloon on files" is
+    separate, as before.
+  * A balloon closes by itself after about 8 seconds and opens again only
+    when the pointer moves. Before, one could open by itself on an
+    unattended Amiga, about 100 seconds after the last click, and stay
+    open.
+  * With utf8.names = yes the balloon shows the name with the same letters
+    as the lister.
+
+@{b}Configuration@{ub}
+  * ConfigOpus: Save and then Cancel keeps what was saved. Before, the file
+    was right but DOpus went on with the old values.
+
+@{b}Keyboard cursor@{ub}
+  * The cursor frame now shows only while you use the keyboard.
+    cursor.frame = always in DirectoryOpus.opts brings the old behaviour
+    back.
+
+@{b}Text viewer@{ub}
+  * Back on its own screen after a view in a window; its window opens in
+    the right place and always inside the screen.
+
+@{b}Trace@{ub}
+  * Lines written at the same moment by DOpus and by a viewer no longer
+    cover each other.
 @endnode
 
 @node New112 "What is new in 1.1.2"
@@ -327,7 +374,7 @@ they run on other hardware.
   - whether to copy DOpusCmd and DOpusRT to C:.
 
 dopus4vamp.library is always copied to LIBS: (the Installer keeps a newer
-one if you already have it). @{b}Version 1.1.2 needs library 22.20@{ub}.
+one if you already have it). @{b}Version 1.1.4 needs library 22.20@{ub}.
 Your configuration file S:DirectoryOpus.CFG is never touched: the
 default configuration is installed only when you have none.
 
@@ -607,6 +654,9 @@ Reports and ideas that made this program better:
   * Andreas Wendorf, author of Amigent: DOpusCmd writing to the port of
     Directory Opus 5, and the settings left behind after removing the
     beta.
+  * Realstar: the A6000 not recognised, the command windows, Save and then
+    Cancel in ConfigOpus and the balloons, with traces, photos and tests on
+    the real machine.
   * One B: the cursor frame, now optional, and with it the pieces it left
     while scrolling a lister sideways; the shifted selection in the
     ConfigOpus hex viewer.

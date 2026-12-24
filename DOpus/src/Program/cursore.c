@@ -40,7 +40,7 @@
  *   profile = amiga            ; o commander (Shift+cursore seleziona, PagSu/PagGiu')
  *   find.timeout = 1500        ; ms fra due lettere della ricerca
  *   cursor.acts.on.commands = yes
- *   cursor.frame = always      ; cornice: always | keys (solo usando i tasti) | never
+ *   cursor.frame = keys        ; cornice: always | keys (solo usando i tasti) | never
  *   cursor.pen = 0             ; penna della cornice (0 = invertita)
  *   letter.jump = all          ; all | files (vecchia regola: minuscola = solo file)
  *   path.esc = cancel          ; Esc nel campo percorso: cancel | leave | apply
@@ -60,7 +60,7 @@
 int kb_opt_trova_ms = 1500;
 int kb_opt_cursore_comandi = 1;
 int kb_opt_penna = 0;
-static int kb_opt_cornice = 0;  /* cursor.frame: 0 always, 1 keys, 2 never */
+static int kb_opt_cornice = 1;  /* cursor.frame: 0 always, 1 keys, 2 never */
 static int kb_da_tasti;         /* l'ultimo spostamento e' stato con la tastiera */
 int kb_opt_solo_file = 0;
 int kb_opt_path_esc = 0;        /* 0 annulla 1 lascia 2 applica */
@@ -298,7 +298,7 @@ void kb_init(void)
 
     kb_msg[0]=0;
     kb_opt_trova_ms=1500; kb_opt_cursore_comandi=1; kb_opt_penna=0; kb_opt_solo_file=0;
-    kb_opt_cornice=0;
+    kb_opt_cornice=1;   /* PORT 1.1.3: solo coi tasti, col mouse sembrava un resto di disegno */
     kb_opt_path_esc=0; kb_opt_visore_colori=1; kb_opt_utf8=0;
     profilo_commander=0; nregole=0;
     for (i=0;file[i] && !fh;i++) fh=Open((STRPTR)file[i],MODE_OLDFILE);

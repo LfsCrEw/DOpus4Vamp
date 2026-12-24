@@ -50,6 +50,7 @@ struct ConfigUndo *makeundo(int);
 void copygadgets(struct dopusgadgetbanks *,struct dopusgadgetbanks *,struct DOpusRemember **);
 void copyfiletypes(struct dopusfiletype *,struct dopusfiletype **,struct DOpusRemember **);
 void doundo(struct ConfigUndo *,int);
+void undo_salvato(void);     /* PORT 1.1.4 */
 void freegadgets(struct dopusgadgetbanks *);
 void freegadgetbank(struct dopusgadgetbanks *,int);
 void freefunction(struct dopusfunction *);

@@ -117,7 +117,7 @@ struct ConfigGadget
         {CTYPE_GAD,0,STR_OP_ERROR_OPUSREQ,247,100,-1,-1,2,0},
         {0,0,-1}},
     op_generalgadgets[]={
-        {CTYPE_TEXT,0,STR_MISC_FLAGS,-1,-1},
+        {CTYPE_TEXT,1,STR_MISC_FLAGS,-1,38},     /* PORT 1.1.4: piu' in alto, le righe sono dieci */
         {CTYPE_GAD,0,STR_OP_GENERAL_DRAG,247,-1,-1,-1,128,0},
         {CTYPE_GAD,0,STR_OP_GENERAL_DISPLAYINFO,247,-1,-1,-1,2,0},
         {CTYPE_GAD,0,STR_OP_GENERAL_DOUBLECLICK,247,-1,-1,-1,8,0},
@@ -128,8 +128,13 @@ struct ConfigGadget
         {CTYPE_GAD,0,STR_OP_GENERAL_MMBSELECTS,247,-1,-1,-1,GENERAL_MMBSELECTS,0},
         /* PORT 1.1 (25/11/26) */
         {CTYPE_GAD,0,STR_OP_GENERAL_INFOBALLOON,247,-1,-1,-1,GENERAL_INFOBALLOON,0},
-        /* PORT 1.1 (26/11/26): in generalflags2 (flag2) */
-        {CTYPE_GAD,0,STR_OP_GENERAL_ARCLIST,247,-1,-1,-1,GENERAL2_ARCLIST,1},
+        /* PORT 1.1 (26/11/26): in generalflags2 (flag2).
+           PORT 1.1.4 (24/12/26): il gruppo (1 = flag2) e' il SECONDO campo;
+           era scritto nell'ultimo (mutualex), quindi la voce comandava il bit
+           1 di generalflags, lo stesso del fumetto informazioni: spento uno,
+           l'altra casella lo riaccendeva (Realstar, e l'utente dal vivo). */
+        {CTYPE_GAD,1,STR_OP_GENERAL_ARCLIST,247,-1,-1,-1,GENERAL2_ARCLIST,0},
+        {CTYPE_GAD,1,STR_OP_GENERAL_NONAMEBALLOON,247,-1,-1,-1,GENERAL2_NONAMEBALLOON,0}, /* PORT 1.1.4 */
         {0,0,-1}},
     op_icongadgets[]={
         {CTYPE_TEXT,0,STR_MISC_FLAGS,169,83},

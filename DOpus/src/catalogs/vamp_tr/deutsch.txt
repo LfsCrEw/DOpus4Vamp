@@ -348,3 +348,9 @@ VS_G_AVVIOULT	_Letzte
 VS_P_AVVIO	Konfig: die Verzeichnisse aus Config, System, Startup; wo keines steht, das zuletzt benutzte. Letzte: immer die zuletzt offenen.
 VS_G_MISC	Versc_hiedenes
 VS_T_MISC	Verschiedenes
+VS_L_USCITA	Befehlsfenster:
+VS_USCITA_WB	auf der Workbench
+VS_USCITA_DOPUS	auf dem DOpus-Schirm
+VS_G_USCITAWB	_Workbench
+VS_G_USCITADOPUS	DOpu_s
+VS_P_USCITA	Für Knöpfe, die asynchron laufen, und für NewCLI. Ein Knopf mit Workbench nach vorn geht immer auf die Workbench.

@@ -1,0 +1,29 @@
+; DirectoryOpus.opts - esempio (DOpus4 Vampire 1.1.4)
+; Per usarlo: rinominalo in DirectoryOpus.opts accanto a DirectoryOpus
+; (oppure in S:). Senza il file valgono i valori qui sotto.
+; Le righe che cominciano con ; sono commenti.
+
+[options]
+profile = amiga                 ; amiga | commander (Shift+cursore seleziona, PagSu/PagGiu)
+find.timeout = 1500             ; millisecondi fra due lettere della ricerca nella lista
+cursor.acts.on.commands = yes   ; senza selezione, Read/Copy/Rename... lavorano sulla riga del cursore (Delete mai)
+cursor.frame = keys             ; cornice del cursore: always | keys (solo usando i tasti) | never
+cursor.pen = 0                  ; penna della cornice del cursore, 0 = invertita
+letter.jump = all               ; all = file e cartelle | files = solo file (vecchia regola)
+path.esc = cancel               ; Esc nel campo percorso: cancel | leave | apply
+viewer.highlight = yes          ; il visore mostra a colori sorgenti, script, ARexx, Markdown
+utf8.names = no                 ; yes = nomi UTF-8 (rete, Linux, FAT) mostrati con le lettere giuste
+
+[keys]
+; azione = tasti separati da virgola, "none" = nessun tasto
+; tasti: up down left right return enter space tab backspace esc del help insert
+;        pageup pagedown home end f1..f10 kp0..kp9, con ctrl+ shift+ alt+
+;cursor.pagedown = shift+down, pagedown, kp3
+;select.toggle = space
+;lister.switch = tab
+
+[colours]
+; nome (con * e ?) = penna 1..15, solo per i file non selezionati
+;*.lha = 6
+;*.mod = 7
+;*.c = 5

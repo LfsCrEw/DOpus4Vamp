@@ -2508,3 +2508,7 @@ CommentRec    -  Kommentar auch innen
 STR_FUNCTIONLIST_MP3
 MP3           -  MP3-Wiedergabe an/aus
 ;MP3           -  Switch MP3 playing on/off
+;
+STR_OP_GENERAL_NONAMEBALLOON
+Keine Blase bei gekürzten Namen
+;No balloon on cut names

@@ -1,6 +1,6 @@
 #!/bin/sh
 # make-package.sh - PORT ADDITION (11/11/26, aggiornato 13/11/26 per la 1.0)
-# Pacchetto di Directory Opus 4 Vampire Edition 1.1.1 (30/11/26).
+# Pacchetto di Directory Opus 4 Vampire Edition 1.1.4 (24/12/26).
 #
 #   tools/pkg/make-package.sh            (dalla cartella DOpus4-GCC)
 #
@@ -37,14 +37,19 @@ mkdir -p "$P/Program/Libs" "$P/Program/Modules" "$P/Program/C" "$P/Program/S" \
 
 # --- programma
 cp "$PROG"                   "$P/Program/"
-cp "$B/dopus4vamp.library"   "$P/Program/Libs/"
+# PORT 1.1.4 (24/12/26): la libreria resta la 22.20 provata della 1.1.2, lo stesso
+# file (l'Installer comunque non sostituisce una 22.20 con un'altra 22.20).
+# Se manca la copia (sorgenti scaricati) si usa quella appena compilata.
+LIB=$ROOT/build/libreria-22.20/dopus4vamp.library
+[ -f "$LIB" ] || LIB=$B/dopus4vamp.library
+cp "$LIB"                    "$P/Program/Libs/dopus4vamp.library"
 for m in ConfigOpus DOpus_Disk DOpus_Icon DOpus_Print DOpus_Vamp DOpus_AgenteIA DOpus_Play; do
     cp "$B/$m" "$P/Program/Modules/"
 done
 for c in DOpusRT DOpusCmd WavPlay; do cp "$B/$c" "$P/Program/C/"; done
 # PORT 1.1.1: strumenti Split/Combine/Checksum/Hilite e file di opzioni d'esempio
 for c in Split Combine Checksum Hilite; do cp "$B/strumenti/$c" "$P/Program/C/"; done
-cp "$B/DirectoryOpus.opts.esempio" "$P/Program/"
+cp "$ROOT/pkg/DirectoryOpus.opts.esempio" "$P/Program/"
 
 # --- aiuto (S/ della cartella del programma)
 cp "$SRC/Program/DirectoryOpus_English.hlp" "$P/Program/S/DirectoryOpus.HLP"
@@ -72,6 +77,7 @@ done
 cp "$ROOT/pkg/DOpus4Vamp.guide"          "$P/Program/Docs/"
 cp "$ROOT/pkg/DOpus4Vamp_italiano.guide" "$P/Program/Docs/"
 cp "$ROOT/DOpus/README.txt"              "$P/Program/Docs/COPYING"
+cp "$ROOT/NOTICE"                        "$P/Program/Docs/NOTICE"
 cp "$README"                            "$P/DOpus4Vamp.readme"
 cp "$ROOT/pkg/Install"                   "$P/"
 # configurazione predefinita (MakeDefCfg: drive standard, menu "Vampire Mods");
@@ -115,6 +121,7 @@ cp -R "$ROOT/tools/pkg" "$ROOT/pkg" "$S/tools/"
 # PORT 1.1.2 (21/12/26): le copie di riserva locali non vanno nei sorgenti
 rm -rf "$S"/tools/pkg/_vecchio "$S"/tools/pkg/backup-*
 cp "$ROOT/pkg/DOpus4Vamp-src.readme" "$S/"
+cp "$ROOT/NOTICE" "$ROOT/LICENSE" "$S/"
 find "$S" -name '.DS_Store' -delete
 # PORT 1.1.1 (30/11/26): niente percorsi privati nei sorgenti pubblicati
 # (cartella del compilatore sul Mac, volumi dell'Amiga di sviluppo).

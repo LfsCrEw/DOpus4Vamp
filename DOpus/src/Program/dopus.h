@@ -101,8 +101,8 @@ the existing commercial status of Directory Opus 5.
    propria, "Directory Opus 4 Vampire Edition", basata sulla 4.16 GPL con
    correzioni e funzioni della 4.17 (dopus4-os3). I numeri interni 4.16
    (str_version_string per ARexx/agente, formato .CFG) NON cambiano. */
-#define DOPUS_NOME_VERSIONE "4 Vampire Edition 1.1.2"
-#define DOPUS_TITOLO        "OPUS 4 VAMPIRE 1.1.2"
+#define DOPUS_NOME_VERSIONE "4 Vampire Edition 1.1.4"
+#define DOPUS_TITOLO        "OPUS 4 VAMPIRE 1.1.4"
 #define DOPUS_NOME_CORTO    DOPUS_NOME_VERSIONE
 
 #define DOPUS_REVISION DOPUS_REV

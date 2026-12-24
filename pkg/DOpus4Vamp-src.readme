@@ -1,21 +1,21 @@
-Short:        DOpus 4 Vampire Ed. 1.1.2 (Sources)
+Short:        DOpus 4 Vampire Ed. 1.1.4 (Sources)
 Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
 Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
-Version:      1.1.2
+Version:      1.1.4
 Replaces:     util/dopus/DOpus4Vamp-src.lha
 Architecture: generic
 Requires:     GCC 6.5 m68k-amigaos cross compiler, vasm, AmigaOS 3.x NDK
 Distribution: Aminet
-Kurz:         DOpus 4 Vampire Ed. 1.1.2 (Quelltext)
+Kurz:         DOpus 4 Vampire Ed. 1.1.4 (Quelltext)
 
 [ENGLISH]
 
-Directory Opus 4 Vampire Edition 1.1.2 - Complete Source Code
+Directory Opus 4 Vampire Edition 1.1.4 - Complete Source Code
 ===========================================================
 
 This archive contains the complete C and assembly source code, build
-scripts and localisation files of Directory Opus 4 Vampire Edition 1.1.2:
+scripts and localisation files of Directory Opus 4 Vampire Edition 1.1.4:
 the 4.16 GPL sources, the fixes and features taken from Directory Opus
 4.17 (dopus4-os3, SourceForge - thank you!), code and ideas from
 Directory Opus 4.20 (GPL - thank you!) and the work of this edition.
@@ -49,7 +49,7 @@ ARCHIVE CONTENTS
                             and from 4.17 Catalan, Spanish, French, Turkish,
                             Czech; align_cd.py, make_vamp_cd.py, filtra_ct.py,
                             applica_tr.py and vamp_tr/ (German and French
-                            texts up to 1.1.2, ID<TAB>text).
+                            texts up to 1.1.4, ID<TAB>text).
   * tools/                  DOpusCmd and test tools, MakeDefCfg (writes the
                             default configuration with standard drives only),
                             pkg/ (package script, GlowIcon maker, icons).
@@ -105,12 +105,12 @@ credits are in the file NOTICE.
 
 [ITALIANO]
 
-Directory Opus 4 Vampire Edition 1.1.2 - Sorgenti completi
+Directory Opus 4 Vampire Edition 1.1.4 - Sorgenti completi
 ========================================================
 
 Questo archivio contiene tutti i sorgenti C e assembly, gli script di
 compilazione e i file di localizzazione di Directory Opus 4 Vampire Edition
-1.1.2: i sorgenti GPL della 4.16, le correzioni e funzioni prese da Directory
+1.1.4: i sorgenti GPL della 4.16, le correzioni e funzioni prese da Directory
 Opus 4.17 (dopus4-os3, SourceForge - grazie!) e il lavoro di questa
 edizione. Dalla 4.20 (GPL, grazie!) vengono Split, Combine, Checksum,
 Hilite e utf8.c, quasi identici, e parti di cursore.c.
@@ -141,7 +141,7 @@ CONTENUTO
                             francese, turco, ceco; align_cd.py,
                             make_vamp_cd.py, filtra_ct.py, applica_tr.py e
                             vamp_tr/ (testi tedeschi e francesi fino
-                            alla 1.1.2, ID<TAB>testo).
+                            alla 1.1.4, ID<TAB>testo).
   * tools/                  DOpusCmd e strumenti di prova, MakeDefCfg (scrive
                             la configurazione predefinita con soli drive
                             standard), pkg/ (script del pacchetto, generatore

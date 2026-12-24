@@ -102,6 +102,7 @@ struct ViewData {
     short view_colour_table[8];
     struct VisInfo view_vis_info;
 
+    int view_inwindow;      /* PORT 1.1.3: 1 = finestra, 0 = schermo suo */
 };
 
 enum {

@@ -89,7 +89,10 @@ trysave:
         lsprintf(buf,cfg_string[STR_SAVE_FAILED],IoErr());
         if (request(buf)) goto trysave;
     }
-    else lchanged=changed=0;
+    else {
+        lchanged=changed=0;
+        undo_salvato();     /* PORT 1.1.4: main.c */
+    }
     unbusy();
 }
 

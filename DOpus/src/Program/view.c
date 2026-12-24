@@ -256,12 +256,15 @@ D(bug("internal vdata: %lX (%ld bytes)\n",vdata,sizeof(struct ViewData)));
                    solo interruttore toglie di mezzo gli schermi dedicati
                    (che su questa macchina possono anche mandare il monitor
                    fuori sincronismo). */
-                if (ifwin_finestra_preferita())
-                    config->viewbits |= VIEWBITS_INWINDOW;
-                dtrace((config->viewbits&VIEWBITS_INWINDOW) ? "view: modo FINESTRA\n"
+                /* PORT 1.1.3: la scelta sta in questo visore, non piu' in
+                   config->viewbits: li' restava accesa anche tornando allo
+                   schermo dedicato (e due visori aperti si disturbavano). */
+                vdata->view_inwindow=(ifwin_finestra_preferita() ||
+                                      (config->viewbits&VIEWBITS_INWINDOW)) ? 1 : 0;
+                dtrace(vdata->view_inwindow ? "view: modo FINESTRA\n"
                                                              : "view: modo SCHERMO\n");
 
-                if ( !( config->viewbits & VIEWBITS_INWINDOW ) ) if (!(vdata->view_screen= //HUX
+                if ( !( vdata->view_inwindow ) ) if (!(vdata->view_screen= //HUX
                         open_subprocess_screen(globstring[STR_TEXT_VIEWER_TITLE],
                                  scr_font[FONT_TEXT],&vdata->view_memory,
                                 /*(system_version2)?*/NULL/*:scr_pens*/)) ||
@@ -270,7 +273,7 @@ D(bug("internal vdata: %lX (%ld bytes)\n",vdata,sizeof(struct ViewData)));
                         goto view_end;
                 }
 
-                if ( config->viewbits & VIEWBITS_INWINDOW ) //HUX
+                if ( vdata->view_inwindow ) //HUX
                  {
                   vdata->view_font = scr_font[FONT_TEXT];
 
@@ -283,19 +286,6 @@ D(bug("internal vdata: %lX (%ld bytes)\n",vdata,sizeof(struct ViewData)));
                   vdata->view_colour_table[PEN_SHINE]=1;
                   vdata->view_colour_table[PEN_SHADOW]=0;
 // HUX: begin
-                  if ( config->viewtext_topleftx < 0 ) viewwin.LeftEdge = 0;
-                  else viewwin.LeftEdge = config->viewtext_topleftx;
-                  if ( config->viewtext_topleftx == 0 && config->viewtext_toplefty == 0 ) {
-                      /* PORT: nessuna posizione salvata -> al centro */
-                      viewwin.LeftEdge = (Window->WScreen->Width - viewwin.Width) / 2;
-                      viewwin.TopEdge  = (Window->WScreen->Height - viewwin.Height) / 2 - 20;
-                      if (viewwin.LeftEdge < 0) viewwin.LeftEdge = 0;
-                      if (viewwin.TopEdge < 0) viewwin.TopEdge = 0;
-                  }
-
-                  if ( config->viewtext_toplefty < 0 ) viewwin.TopEdge = 0;
-                  else viewwin.TopEdge = config->viewtext_toplefty;
-
                   /* PORT: con 0 la finestra era grande come lo schermo: brutta
                      e inutile. Tre quarti, con un tetto comodo. */
                   if ( config->viewtext_width == 0 ) {
@@ -313,6 +303,23 @@ D(bug("internal vdata: %lX (%ld bytes)\n",vdata,sizeof(struct ViewData)));
                   else if ( config->viewtext_height < 0 ) viewwin.Height = Window->WScreen->Height + config->viewtext_height; // The value is negative //MainScreen->Height
                   else viewwin.Height = config->viewtext_height;
                   if ( viewwin.Height < 50 ) viewwin.Height = 50;
+                  /* PORT 1.1.3: posizione DOPO le misure (prima il centro si
+                     calcolava con la larghezza del visore precedente, 0 al primo,
+                     e TopEdge tornava subito a 0), e sempre dentro lo schermo. */
+                  if ( config->viewtext_topleftx == 0 && config->viewtext_toplefty == 0 ) {
+                      viewwin.LeftEdge = (Window->WScreen->Width - viewwin.Width) / 2;
+                      viewwin.TopEdge  = (Window->WScreen->Height - viewwin.Height) / 2 - 20;
+                  }
+                  else {
+                      viewwin.LeftEdge = config->viewtext_topleftx;
+                      viewwin.TopEdge  = config->viewtext_toplefty;
+                  }
+                  if ( viewwin.LeftEdge + viewwin.Width > Window->WScreen->Width )
+                      viewwin.LeftEdge = Window->WScreen->Width - viewwin.Width;
+                  if ( viewwin.TopEdge + viewwin.Height > Window->WScreen->Height )
+                      viewwin.TopEdge = Window->WScreen->Height - viewwin.Height;
+                  if ( viewwin.LeftEdge < 0 ) viewwin.LeftEdge = 0;
+                  if ( viewwin.TopEdge < 0 ) viewwin.TopEdge = 0;
 // HUX: end
                   /* PORT: niente WFLG_NOCAREREFRESH: su uno schermo suo la
                      finestra era un fondale e il refresh non serviva, ma sul
@@ -334,6 +341,7 @@ D(bug("internal vdata: %lX (%ld bytes)\n",vdata,sizeof(struct ViewData)));
                                         IDCMP_INACTIVEWINDOW | IDCMP_ACTIVEWINDOW |
                                         IDCMP_MOUSEMOVE;
 // HUX: end
+                  viewwin.LeftEdge=0;   /* PORT 1.1.3: restava quello del visore in finestra */
                   viewwin.TopEdge=vdata->view_screen->BarHeight+2;
                   viewwin.Width=vdata->view_screen->Width;
                   viewwin.Height=vdata->view_screen->Height-(vdata->view_screen->BarHeight+2);
@@ -364,7 +372,7 @@ D(bug("internal vdata: %lX (%ld bytes)\n",vdata,sizeof(struct ViewData)));
                 if (!vdata->view_gadgets || !vdata->view_window) {
 //                        if (viewonwb) /*if (!(vdata->view_vis_info.vi_flags&VISF_WINDOW))*/ UnlockPubScreen(NULL,viewwin.Screen);
 //                        else CloseScreen(vdata->view_screen);
-                        if ( !( config->viewbits & VIEWBITS_INWINDOW ) ) CloseScreen(vdata->view_screen); //HUX
+                        if ( !( vdata->view_inwindow ) ) CloseScreen(vdata->view_screen); //HUX
                         LFreeRemember(&vdata->view_memory);
                         if (!viewdata) FreeMem(vdata,sizeof(struct ViewData));
                         dtrace("view: OpenWindow FALLITA\n");
@@ -377,7 +385,7 @@ D(bug("view gads: %lX (%ld bytes)\n",vdata->view_gadgets,sizeof(struct Gadget)*V
                 vdata->view_screen = vdata->view_window->WScreen;
                 vdata->view_rastport=vdata->view_window->RPort;
 
-                if ( config->viewbits & VIEWBITS_INWINDOW ) //HUX
+                if ( vdata->view_inwindow ) //HUX
                  {
 //                  UnlockPubScreen(NULL,vdata->view_screen);
                   SetFont(vdata->view_rastport,vdata->view_font);
@@ -424,14 +432,14 @@ D(bug("view userdata: %lX (%ld bytes)\n",vdata->view_window->UserData,SEARCH_COL
                 vdata->view_vis_info.vi_language=config->language;
 
                 vdata->view_status_bar_ypos=vdata->view_window->Height-(vdata->view_font->tf_YSize+1);
-                if ( config->viewbits & VIEWBITS_INWINDOW ) vdata->view_status_bar_ypos -= vdata->view_window->BorderBottom; //HUX
+                if ( vdata->view_inwindow ) vdata->view_status_bar_ypos -= vdata->view_window->BorderBottom; //HUX
 
                 if ((config->viewbits&VIEWBITS_TEXTBORDERS) /*|| viewonwb*/) {
 
                         vdata->view_display_left = 2;
                         vdata->view_display_top  = 2;
                         vdata->view_display_right = vdata->view_window->Width-20;
-                        if ( config->viewbits & VIEWBITS_INWINDOW ) //HUX
+                        if ( vdata->view_inwindow ) //HUX
                          {
                           vdata->view_display_left  += vdata->view_window->BorderLeft;
                           vdata->view_display_top   += vdata->view_window->BorderTop;
@@ -479,7 +487,7 @@ D(bug("view userdata: %lX (%ld bytes)\n",vdata->view_window->UserData,SEARCH_COL
                 else {
                         vdata->view_display_left = vdata->view_display_top = 0;
                         vdata->view_display_right = vdata->view_window->Width-1;
-                        if ( config->viewbits & VIEWBITS_INWINDOW ) //HUX
+                        if ( vdata->view_inwindow ) //HUX
                          {
                           vdata->view_display_left  += vdata->view_window->BorderLeft;
                           vdata->view_display_top   += vdata->view_window->BorderTop;
@@ -504,7 +512,7 @@ D(bug("view userdata: %lX (%ld bytes)\n",vdata->view_window->UserData,SEARCH_COL
                 }
 
                 vdata->view_gadgets[VIEW_JUMPTOLINE].NextGadget=&vdata->view_gadgets[VIEW_JUMPTOPERCENT];
-                a = vdata->view_window->Width-( ( config->viewbits & VIEWBITS_INWINDOW )?vdata->view_window->BorderRight:0); //HUX
+                a = vdata->view_window->Width-( ( vdata->view_inwindow )?vdata->view_window->BorderRight:0); //HUX
                 vdata->view_gadgets[VIEW_JUMPTOLINE].LeftEdge=a-((vdata->view_font->tf_XSize*49)+14);
                 vdata->view_gadgets[VIEW_JUMPTOPERCENT].LeftEdge=a-((vdata->view_font->tf_XSize*22)+14);
 
@@ -797,7 +805,7 @@ readnormal:
                 ansiread_win.Width=vdata->view_char_width*vdata->view_font->tf_XSize;
                 ansiread_win.Height=vdata->view_font->tf_YSize*6; //HUX was 3
 /*
-                if ( config->viewbits & VIEWBITS_INWINDOW ) //HUX
+                if ( vdata->view_inwindow ) //HUX
                  {
                   ansiread_win.Flags |= WFLG_DRAGBAR | WFLG_DEPTHGADGET | WFLG_CLOSEGADGET | WFLG_NOCAREREFRESH;
                   ansiread_win.Flags &= ~(WFLG_BORDERLESS | WFLG_RMBTRAP);
@@ -855,10 +863,10 @@ readnormal:
         }
 
         lsprintf(titlebuf,"%s - \"%s\"",globstring[STR_FILE],vdata->view_path_name);
-        if ( config->viewbits & VIEWBITS_INWINDOW ) SetWindowTitles(vdata->view_window,titlebuf,"Directory Opus Reader"); //HUX
+        if ( vdata->view_inwindow ) SetWindowTitles(vdata->view_window,titlebuf,"Directory Opus Reader"); //HUX
         else SetWindowTitles(vdata->view_window,(char *)-1,titlebuf);
 
-        if ( !( config->viewbits & VIEWBITS_INWINDOW ) ) vdata->view_window->WLayer->Flags|=LAYERBACKDROP; //HUX
+        if ( !( vdata->view_inwindow ) ) vdata->view_window->WLayer->Flags|=LAYERBACKDROP; //HUX
 
         view_unbusy(vdata);
 
@@ -1276,7 +1284,7 @@ cleanup:
         }
         else {
                 SetBusyPointer(vdata->view_window);
-                if ( !( config->viewbits & VIEWBITS_INWINDOW ) ) vdata->view_window->WLayer->Flags&=~LAYERBACKDROP; //HUX
+                if ( !( vdata->view_inwindow ) ) vdata->view_window->WLayer->Flags&=~LAYERBACKDROP; //HUX
         }
 
 view_end:
@@ -1302,7 +1310,7 @@ void cleanupviewfile(vdata)
 struct ViewData *vdata;
 {
         vsel_libera(vdata);   /* PORT 1.1: posto nella tabella delle selezioni */
-        if ( config->viewbits & VIEWBITS_INWINDOW ) //HUX
+        if ( vdata->view_inwindow ) //HUX
          {
           if (vdata->view_window)
            {
@@ -1538,7 +1546,7 @@ struct ViewData *vdata;
 
         view_pensrp(vdata);
         Move(vdata->view_rastport,
-                vdata->view_window->Width-((config->viewbits & VIEWBITS_INWINDOW)?vdata->view_window->BorderRight:0)-((vdata->view_font->tf_XSize*49)+14), //HUX
+                vdata->view_window->Width-((vdata->view_inwindow)?vdata->view_window->BorderRight:0)-((vdata->view_font->tf_XSize*49)+14), //HUX
                 vdata->view_status_bar_ypos+vdata->view_font->tf_Baseline);
 
         if (vdata->view_line_count<=vdata->view_lines_per_screen)
@@ -1883,8 +1891,8 @@ char *str;
         RectFill(vdata->view_rastport,
                 vdata->view_display_left,
                 vdata->view_status_bar_ypos,
-                vdata->view_window->Width-((config->viewbits & VIEWBITS_INWINDOW)?vdata->view_window->BorderRight:0)-((vdata->view_font->tf_XSize*18)+3), //HUX
-                vdata->view_window->Height-2-((config->viewbits & VIEWBITS_INWINDOW) ? vdata->view_window->BorderBottom : 0)); //HUX
+                vdata->view_window->Width-((vdata->view_inwindow)?vdata->view_window->BorderRight:0)-((vdata->view_font->tf_XSize*18)+3), //HUX
+                vdata->view_window->Height-2-((vdata->view_inwindow) ? vdata->view_window->BorderBottom : 0)); //HUX
 
         view_pensrp(vdata);
 
@@ -2049,7 +2057,7 @@ struct ViewData *vdata;
 {
         int a,width;
 
-        width = vdata->view_window->Width-((config->viewbits & VIEWBITS_INWINDOW)?vdata->view_window->BorderRight:0); //HUX
+        width = vdata->view_window->Width-((vdata->view_inwindow)?vdata->view_window->BorderRight:0); //HUX
         SetAPen(vdata->view_rastport,vdata->view_colour_table[PEN_TEXTBACKGROUND]);
         RectFill(vdata->view_rastport,
                 vdata->view_display_left,

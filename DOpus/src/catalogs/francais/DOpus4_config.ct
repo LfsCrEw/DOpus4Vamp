@@ -2294,3 +2294,6 @@ MakeLink      -             Créer un lien
 STR_OP_GENERAL_MMBSELECTS
 Clic milieu sélectionne la liste
 ;
+STR_OP_GENERAL_NONAMEBALLOON
+Pas de bulle sur les noms coupés
+;

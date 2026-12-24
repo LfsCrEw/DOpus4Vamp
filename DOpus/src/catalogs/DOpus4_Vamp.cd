@@ -1270,3 +1270,21 @@ Misce_llaneous
 VS_T_MISC (422//)
 Miscellaneous
 ;
+VS_L_USCITA (423//)
+Command windows:
+;
+VS_USCITA_WB (424//)
+on the Workbench
+;
+VS_USCITA_DOPUS (425//)
+on the DOpus screen
+;
+VS_G_USCITAWB (426//)
+_Workbench
+;
+VS_G_USCITADOPUS (427//)
+DOpus scr_een
+;
+VS_P_USCITA (428//)
+For buttons that run asynchronously and for NewCLI. A button with Workbench to front always goes to the Workbench.
+;

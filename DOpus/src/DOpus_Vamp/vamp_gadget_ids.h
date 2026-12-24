@@ -260,19 +260,24 @@ static const char *vx_testi[VX_NUM];
  * 20/12/26 (utente): le scelte generali che non c'entrano con le altre
  * pagine. La prima: da quali cartelle parte DOpus (era in Diagnostica). */
 #define VT_RIGA_AVVIO VG_RIGA_TESTO
+#define VT_RIGA_USCITA (VT_RIGA_AVVIO + 11)   /* PORT 1.1.3 */
 enum {
     VT_AVVIOCFG = 70,
     VT_AVVIOULT,
+    VT_USCITAWB,        /* PORT 1.1.3: finestre dei comandi */
+    VT_USCITADOPUS,
     VT_FINE
 };
 #define VT_NUM (VT_FINE - VT_AVVIOCFG)
 
 static struct TagItem
     vt_avviocfg[] = { VG_AZIONE_R(VT_AVVIOCFG, 0, VT_RIGA_AVVIO + 2) },
-    vt_avvioult[] = { VG_AZIONE_R(VT_AVVIOULT, 1, VT_RIGA_AVVIO + 2) };
+    vt_avvioult[] = { VG_AZIONE_R(VT_AVVIOULT, 1, VT_RIGA_AVVIO + 2) },
+    vt_uscitawb[] = { VG_AZIONE_R(VT_USCITAWB, 0, VT_RIGA_USCITA + 2) },
+    vt_uscitadopus[] = { VG_AZIONE_R(VT_USCITADOPUS, 1, VT_RIGA_USCITA + 2) };
 
-static struct TagItem *vt_tags[VT_NUM] = { vt_avviocfg, vt_avvioult };
-static const int   vt_ids[VT_NUM]   = { VS_G_AVVIOCFG, VS_G_AVVIOULT };
+static struct TagItem *vt_tags[VT_NUM] = { vt_avviocfg, vt_avvioult, vt_uscitawb, vt_uscitadopus };
+static const int   vt_ids[VT_NUM]   = { VS_G_AVVIOCFG, VS_G_AVVIOULT, VS_G_USCITAWB, VS_G_USCITADOPUS };
 static const char *vt_testi[VT_NUM];
 
 static const int vg_titoli_ids[VG_NUM_PAGINE] = {

@@ -670,6 +670,7 @@ int ahi_play_wait(int loop);
 int ahi_wav_play(UBYTE *, ULONG);
 int ahi_wav_play_file(const char *, int);
 void ahi_mp3_interruttore(void);   /* PORT 1.1.1 (30/11/26) */
+int uscita_su_dopus(void);  /* PORT 1.1.3: custom.c */
 int play_fuori(char *path,int loop,int primo);  /* PORT 1.1.2: playfuori.c */
 int play_lascia();    /* (struct Screen *): col prototipo completo questo gcc cade su hilite_prog.c */
 int ahi_e_suono(const char *path);  /* PORT 1.1.2 (20/12/26) */

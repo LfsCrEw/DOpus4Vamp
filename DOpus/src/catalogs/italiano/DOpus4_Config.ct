@@ -1897,3 +1897,7 @@ CommentRec    -  Commento anche dentro
 STR_FUNCTIONLIST_MP3
 MP3           -  Accende/spegne gli MP3
 ;MP3           -  Switch MP3 playing on/off
+;
+STR_OP_GENERAL_NONAMEBALLOON
+Niente fumetto sui nomi tagliati
+;No balloon on cut names

@@ -43,12 +43,23 @@ char *name;
 
 void newcli()
 {
-    char buf[200];
+    char buf[200],pubname[140];
+    int suo=uscita_su_dopus(),modi=0,ok;     /* PORT 1.1.3: vedi custom.c */
 
     lsprintf(buf,"%s \"%s\"",config->outputcmd,config->output);
-    if (!(Execute(buf,0,nil_file_handle))) doerror(IoErr());
-    else {
-        WBenchToFront();
+    if (suo) {
+        modi=SetPubScreenModes(SHANGHAI);
+        GetDefaultPubScreen(pubname);
+        SetDefaultPubScreen((UBYTE *)str_arexx_portname);
+    }
+    ok=Execute(buf,0,nil_file_handle);
+    if (!ok) doerror(IoErr());
+    if (suo) {
+        SetDefaultPubScreen(pubname);
+        SetPubScreenModes(modi);
+    }
+    if (ok) {
+        if (!suo) WBenchToFront();
         okay();
     }
 }

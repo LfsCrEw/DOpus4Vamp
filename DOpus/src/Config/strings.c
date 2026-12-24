@@ -1894,6 +1894,7 @@ struct DefaultString
         {STR_OP_GENERAL_ARCLIST,"Double-click archive: list it"},
         {STR_FUNCTIONLIST_COMMENTREC,"CommentRec    -  Comment also inside dirs"},  /* PORT 1.1.1 */
         {STR_FUNCTIONLIST_MP3,"MP3           -  Switch MP3 playing on/off"},  /* PORT 1.1.1 */
+        {STR_OP_GENERAL_NONAMEBALLOON,"No balloon on cut names"},  /* PORT 1.1.4 */
 
         {STR_STRING_COUNT,NULL}};
 

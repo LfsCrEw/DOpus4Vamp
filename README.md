@@ -65,7 +65,7 @@ The complete list of changes is in [`pkg/DOpus4Vamp.readme`](pkg/DOpus4Vamp.read
 | FLAC | `flacdec.library` |
 | OGG | `tremor.library` (Vorbis), `opusfile.library` (Opus) |
 
-Tested on a Vampire V4 Standalone with AmigaOS 3.2.3 and 3.9. Reports from other machines are welcome.
+Tested on a Vampire V4 Standalone with AmigaOS 3.2.3 and 3.9; the 1.1.3 test version also on an Apollo A6000. Reports from other machines are welcome.
 
 ## Download and install
 
@@ -114,6 +114,7 @@ Free software under the **GNU General Public License version 2** (see [`LICENSE`
 ### Thanks to
 
 - Andreas Wendorf, author of Amigent: DOpusCmd writing to the port of Directory Opus 5, and the settings left behind after removing the beta.
+- Realstar: the A6000 not recognised, the command windows, Save and then Cancel in ConfigOpus and the balloons, with traces, photos and tests on the real machine.
 - One B: the cursor frame, now optional, and with it the pieces it left while scrolling a lister sideways; the shifted selection in the ConfigOpus hex viewer.
 - Michael_1260: the freeze at start-up of 1.0, with patient traces, and the order of the start-up drawers.
 - DanyPPC: the Installer looked for only in C:.
@@ -150,7 +151,7 @@ Inglese incorporato; italiano, tedesco e francese completi, altre lingue in part
 
 68020 o superiore, AmigaOS 3.0 o successivo (consigliato il 3.2). Facoltativi: AHI per il suono, Picasso96 con un Workbench a 15 bit o più per le immagini in finestra o a schermo pieno, i datatype per PNG/JPEG/GIF, `xadmaster.library` per gli archivi, `mpega.library` per gli MP3, `flacdec.library` per i FLAC, `tremor.library` e `opusfile.library` per gli OGG.
 
-Provato su Vampire V4 Standalone con AmigaOS 3.2.3 e 3.9. Le segnalazioni da altre macchine sono benvenute.
+Provato su Vampire V4 Standalone con AmigaOS 3.2.3 e 3.9; la 1.1.3 di prova anche su una Apollo A6000. Le segnalazioni da altre macchine sono benvenute.
 
 ### Scaricare e installare
 
@@ -183,6 +184,7 @@ Software libero sotto **GNU General Public License versione 2** (vedi [`LICENSE`
 ### Grazie a
 
 - Andreas Wendorf, autore di Amigent: DOpusCmd che scriveva alla porta di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la beta.
+- Realstar: l'A6000 non riconosciuta, le finestre dei comandi, Salva e poi Annulla in ConfigOpus e i fumetti, con tracce, foto e prove sulla macchina vera.
 - One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che lasciava scorrendo un pannello di lato; la selezione spostata nel visore esadecimale di ConfigOpus.
 - Michael_1260: il blocco all'avvio della 1.0, con tracce mandate con pazienza, e l'ordine delle cartelle d'avvio.
 - DanyPPC: l'Installer cercato solo in C:.

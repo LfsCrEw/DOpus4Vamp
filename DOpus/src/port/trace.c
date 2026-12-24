@@ -21,6 +21,7 @@
 #include <proto/dos.h>
 #include <exec/execbase.h>
 #include <exec/ports.h>
+#include <exec/semaphores.h>
 #include "trace.h"
 
 extern struct ExecBase *SysBase;
@@ -199,6 +200,11 @@ static void gua_write(const char *msg, long n)
     } while (n > 0 && pezzo < 8);
 }
 
+/* PORT 1.1.3 (23/12/26): DOpus e i processi dei visori scrivono nello stesso
+   file: senza turno due Seek alla stessa fine e una riga copriva l'altra. */
+static struct SignalSemaphore turno;
+static int turno_pronto;
+
 /* una riga grezza: apri, vai in fondo, scrivi, scarica, chiudi */
 static void raw_write(const char *msg, long n)
 {
@@ -212,15 +218,28 @@ static void raw_write(const char *msg, long n)
        pr_WindowPtr e non puo' usare Open) */
     if (((struct Task *)FindTask(NULL))->tc_Node.ln_Type != NT_PROCESS) return;
 
+    ObtainSemaphore(&turno);
     f = apri_senza_requester(tfile, MODE_READWRITE);
-    if (!f) {
-        if (!(f = apri_senza_requester(tfile, MODE_NEWFILE))) return;
+    if (f) Seek(f, 0, OFFSET_END);
+    else f = apri_senza_requester(tfile, MODE_NEWFILE);
+    if (f) {
+        FWrite(f, (APTR)msg, n, 1);
+        Flush(f);
+        Close(f);
     }
-    else Seek(f, 0, OFFSET_END);
+    ReleaseSemaphore(&turno);
+}
 
-    FWrite(f, (APTR)msg, n, 1);
-    Flush(f);
-    Close(f);
+/* testo + a capo in una scrittura sola (se ci sta) */
+static void riga_write(const char *msg)
+{
+    char tb[256];
+    long i, n = slen(msg);
+
+    if (n >= (long)sizeof(tb)) { raw_write(msg, n); raw_write("\n", 1); return; }
+    for (i = 0; i < n; i++) tb[i] = msg[i];
+    tb[n] = '\n';
+    raw_write(tb, n + 1);
 }
 
 /* prima riga di ogni file: chi legge un rapporto sa subito cosa sta girando */
@@ -263,6 +282,7 @@ void TraceInit(const char *name)
 
     level = 0;
     tfile[0] = 0;
+    if (!turno_pronto) { InitSemaphore(&turno); turno_pronto = 1; }
 
     k = 0;
     while (name[k] && k < 32) { tname[k] = name[k]; k++; }
@@ -322,8 +342,7 @@ const char *TraceFileName(void)
 void TraceLine(const char *msg)
 {
     if (level <= 0) return;
-    raw_write(msg, slen(msg));
-    raw_write("\n", 1);
+    riga_write(msg);
 }
 
 void TraceRaw(const char *msg)
@@ -335,8 +354,7 @@ void TraceRaw(const char *msg)
 void TraceVerboseLine(const char *msg)
 {
     if (level < 2) return;
-    raw_write(msg, slen(msg));
-    raw_write("\n", 1);
+    riga_write(msg);
 }
 
 void TraceReset(void)
@@ -365,7 +383,6 @@ void TraceHex(const char *label, unsigned long v)
     for (shift = 28; shift >= 0; shift -= 4)
         tb[p++] = hex[(v >> shift) & 15];
 
-    tb[p] = 0;
+    tb[p++] = '\n';
     raw_write(tb, p);
-    raw_write("\n", 1);
 }

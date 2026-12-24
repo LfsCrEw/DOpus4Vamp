@@ -1052,3 +1052,21 @@ Versc_hiedenes
 VS_T_MISC
 Verschiedenes
 ;
+VS_L_USCITA
+Befehlsfenster:
+;
+VS_USCITA_WB
+auf der Workbench
+;
+VS_USCITA_DOPUS
+auf dem DOpus-Schirm
+;
+VS_G_USCITAWB
+_Workbench
+;
+VS_G_USCITADOPUS
+DOpu_s
+;
+VS_P_USCITA
+Für Knöpfe, die asynchron laufen, und für NewCLI. Ein Knopf mit Workbench nach vorn geht immer auf die Workbench.
+;

@@ -37,7 +37,7 @@ the existing commercial status of Directory Opus 5.
    riga dell'About sotto. */
 /* PORT (13/11/26): forma "nome versione.revisione (data)" che C:Version e
    l'Installer sanno leggere (prima stampava solo "DirectoryOpus 4") */
-char *version="$VER: DirectoryOpus4Vampire 1.1.2 (20.12.2026)";
+char *version="$VER: DirectoryOpus4Vampire 1.1.4 (24.12.2026)";
 
 void about()
 {
@@ -129,17 +129,15 @@ void give_version_info()
        riconoscerlo si usano i registri Apollo documentati nell'indice SAGA
        (InfoProgrammazione/C/Vampire/SAGA-doc, pagina VAMP VERSION):
          $DFF3FC  VAMPIRE VERSION : 8 bit card version | 8 bit clock multiplier
-                  1=V600 2=V500 3=V4 4=V4-1200 5=V4SA 6=V1200 7=V4-600
+                  vedi vamp_nome_scheda()
          $DFF3EA  CORE REVISION   (0x310C su questa macchina)
-       Se la card e' 1..7 siamo su Vampire: processore 68080 e, accanto, il
+       Se c'e' una card siamo su Vampire: processore 68080 e, accanto, il
        modello e il moltiplicatore di clock. Su un 68040/68060 vero le card
        non e' in quell'intervallo e resta "68040"/"68060". */
     /* PORT (13/11/26): controllo unico port/vampid.h (bit 68080 di AttnFlags
        PRIMA di leggere $DFF3FC): su PiStorm/acceleratrici quell'indirizzo da'
        valori a caso e About poteva dire "68080" per sbaglio. */
     if (proc==40 || proc==60) {
-        static const char *cardname[8]={"?","V600","V500","V4","V4-1200",
-                                        "V4SA","V1200","V4-600"};
         UWORD v=0;
         int card,clock;
 
@@ -147,7 +145,7 @@ void give_version_info()
             card=(v>>8)&0xFF;
             clock=v&0xFF;
             proc=80;
-            lsprintf(proc_buf,"68080 %s %ldx",cardname[card],(long)clock);
+            lsprintf(proc_buf,"68080 %s %ldx",vamp_nome_scheda(card),(long)clock);
         }
     }
 

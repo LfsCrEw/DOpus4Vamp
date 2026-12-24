@@ -56,8 +56,8 @@ struct Library *P96Base = NULL;   /* per le inline di Picasso96 */
 #include "vamp_gadget_ids.h"
 #include "asl_pos.h"   /* PORT 1.1: finestre ASL ricordate */
 
-#define VAMP_VERSIONE "1.1.2"
-static const char vamp_ver[] = "$VER: DOpus_Vamp " VAMP_VERSIONE " (20.12.2026)";
+#define VAMP_VERSIONE "1.1.4"
+static const char vamp_ver[] = "$VER: DOpus_Vamp " VAMP_VERSIONE " (24.12.2026)";
 
 /* Registri Apollo (SAGA-doc: "index" -> mappa registri).
    Sono a 16 BIT: leggere un longword a $DFF3FC coinvolge anche $DFF3FE e
@@ -88,7 +88,8 @@ static const char *card_name(ULONG v)
         case 5:  return "V4SA";
         case 6:  return "V1200";
         case 7:  return "V4-600 (Manticore)";
-        default: return S(VS_NOT_APOLLO);
+        case 8:  return "A6000 (V4 UniCorn)";      /* PORT 1.1.3 */
+        default: return "Apollo";                  /* scheda nuova, comunque un 68080 */
     }
 }
 
@@ -149,9 +150,13 @@ static void leggi_macchina(void)
     }
     else sprintf(t_clock, S(VS_CLOCK_UNKNOWN), (unsigned long)v);
 
-    sprintf(t_chipid, "%04lx %04lx %04lx %04lx   SAGA %04lx   $DFF3FC %04lx",
+    sprintf(t_chipid, "%04lx %04lx %04lx %04lx  SAGA %04lx  $DFF3FC %04lx",
             (unsigned long)c0, (unsigned long)c1, (unsigned long)c2,
             (unsigned long)c3, (unsigned long)ctrl, (unsigned long)v);
+    /* PORT 1.1.3: non riconosciuta: i due valori che lo spiegano (bit 10 di
+       AttnFlags = 68080, byte alto di $DFF3FC = scheda) */
+    if (!apollo) sprintf(t_chipid, "AttnFlags %04lx   $DFF3FC %04lx",
+            (unsigned long)SysBase->AttnFlags, (unsigned long)*APOLLO_VAMPIRE);
 
     sprintf(t_chip, S(VS_MEM_FREE),
             (unsigned long)(chip / 1024), (unsigned long)(chiptot / 1024),
@@ -389,6 +394,15 @@ static void pagina_diagnostica(void)
               S(VS_P_TRACE2));
 }
 
+/* PORT 1.1.3 (23/12/26): dove si aprono le finestre dei comandi lanciati in
+   sottofondo e di NewCLI: 1 = schermo di DOpus, altrimenti Workbench */
+static int uscita_dopus(void)
+{
+    char b[4];
+
+    return GetVar((CONST_STRPTR)"DOpusUscita", (STRPTR)b, sizeof(b), 0) > 0 && b[0] == '1';
+}
+
 /* PORT 1.1.2 (20/12/26): pagina Miste: da quali cartelle parte DOpus */
 static void pagina_miste(void)
 {
@@ -398,6 +412,12 @@ static void pagina_miste(void)
     gui_campo_largo(VT_RIGA_AVVIO, VG_COL_ETICH, colv, et[0],
                     avvio_ultime() ? S(VS_AVVIO_ULT) : S(VS_AVVIO_CFG), LARG_VAL(colv));
     paragrafo(VT_RIGA_AVVIO + 5, S(VS_P_AVVIO));
+
+    et[0] = S(VS_L_USCITA);
+    colv = gui_colonna_valori(VG_COL_ETICH, et);
+    gui_campo_largo(VT_RIGA_USCITA, VG_COL_ETICH, colv, et[0],
+                    uscita_dopus() ? S(VS_USCITA_DOPUS) : S(VS_USCITA_WB), LARG_VAL(colv));
+    paragrafo(VT_RIGA_USCITA + 5, S(VS_P_USCITA));
 }
 
 /* ------------------------------------------------------- Ottimizzazioni */
@@ -1237,6 +1257,10 @@ int main(int argc, char *argv[])
                     }
                     else if (ev.id == VT_AVVIOCFG || ev.id == VT_AVVIOULT) {
                         scrivi_var("DOpusAvvio", (ev.id == VT_AVVIOULT) ? "1" : "0");
+                        disegna_pagina();
+                    }
+                    else if (ev.id == VT_USCITAWB || ev.id == VT_USCITADOPUS) {
+                        scrivi_var("DOpusUscita", (ev.id == VT_USCITADOPUS) ? "1" : "0");
                         disegna_pagina();
                     }
                     else if (ev.id == VD_CARTELLA) {

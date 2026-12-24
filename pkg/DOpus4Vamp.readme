@@ -1,17 +1,17 @@
-Short:        DOpus 4 Vampire Edition 1.1.2 (68020+)
+Short:        DOpus 4 Vampire Edition 1.1.4 (68020+)
 Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
 Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
-Version:      1.1.2
+Version:      1.1.4
 Replaces:     util/dopus/DOpus4Vamp.lha
 Architecture: m68k-amigaos >= 3.0.0
 Requires:     68020+, OS 3.0+; opt: AHI P96 xadmaster mpega flacdec tremor
 Distribution: Aminet
-Kurz:         DOpus 4 Vampire Edition 1.1.2 (68020+)
+Kurz:         DOpus 4 Vampire Edition 1.1.4 (68020+)
 
 [ENGLISH]
 
-Directory Opus 4 Vampire Edition 1.1.2
+Directory Opus 4 Vampire Edition 1.1.4
 ======================================
 
 The classic two-panel file manager Directory Opus 4 (GPL sources by
@@ -28,9 +28,55 @@ name "4 Vampire Edition" instead of a 4.1x number.
 It installs next to any other Opus: it uses its own library,
 dopus4vamp.library, and never touches dopus.library.
 
-This is version 1.1.2. There is ONE package: it runs on every 68020+
+This is version 1.1.4. There is ONE package: it runs on every 68020+
 Amiga and finds out by itself whether a Vampire (68080, AMMX, SAGA, Arne)
 is there.
+
+
+NEW IN 1.1.4
+------------
+
+Vampire models
+  * The Apollo A6000 (V4 UniCorn) and any later Vampire are recognised:
+    1.1.2 took them for a machine without Vampire. Arne sound, AMMX and the
+    machine page of the Vampire Center work there too.
+
+Command windows
+  * Vampire Center, Miscellaneous page, "Command windows": the windows of
+    buttons that run asynchronously and of NewCLI open on the Workbench (as
+    before) or on the DOpus screen. A button with Workbench to front always
+    goes to the Workbench.
+
+Balloons
+  * "Info balloon on files" could not be switched off when "Double-click
+    archive: list it" was on: since 1.1 the two boxes drove the same
+    setting. They are separate now; check both once.
+  * ConfigOpus, Operation, General, new option "No balloon on cut names":
+    switches off the balloon with the full name. "Info balloon on files" is
+    separate, as before.
+  * A balloon closes by itself after about 8 seconds and opens again only
+    when the pointer moves. Before, one could open by itself on an
+    unattended Amiga, about 100 seconds after the last click, and stay
+    open.
+  * With utf8.names = yes the balloon shows the name with the same letters
+    as the lister.
+
+Configuration
+  * ConfigOpus: Save and then Cancel keeps what was saved. Before, the file
+    was right but DOpus went on with the old values.
+
+Keyboard cursor
+  * The cursor frame now shows only while you use the keyboard.
+    cursor.frame = always in DirectoryOpus.opts brings the old behaviour
+    back.
+
+Text viewer
+  * Back on its own screen after a view in a window; its window opens in
+    the right place and always inside the screen.
+
+Trace
+  * Lines written at the same moment by DOpus and by a viewer no longer
+    cover each other.
 
 
 NEW IN 1.1.2
@@ -408,7 +454,8 @@ choose, dopus4vamp.library to LIBS:, the catalogs of the languages you
 pick to LOCALE:Catalogs/, the file classes to S: (it asks before
 replacing yours) and optionally DOpusCmd and DOpusRT to C:. An existing
 configuration is never touched; on a first installation the default
-configuration is installed. Version 1.1.2 needs dopus4vamp.library 22.20.
+configuration is installed. Version 1.1.4 needs dopus4vamp.library 22.20,
+the same as 1.1.2.
 
 Manual installation: copy the drawer anywhere, copy
 Libs/dopus4vamp.library to LIBS:, start DirectoryOpus.
@@ -454,6 +501,9 @@ Reports and ideas that made this program better:
   * Andreas Wendorf, author of Amigent: DOpusCmd writing to the port of
     Directory Opus 5, and the settings left behind after removing the
     beta.
+  * Realstar: the A6000 not recognised, the command windows, Save and then
+    Cancel in ConfigOpus and the balloons, with traces, photos and tests on
+    the real machine.
   * One B: the cursor frame, now optional, and with it the pieces it left
     while scrolling a lister sideways; the shifted selection in the
     ConfigOpus hex viewer.
@@ -492,7 +542,7 @@ unofficial, free, GPL derived version, as allowed by the license.
 
 [ITALIANO]
 
-Directory Opus 4 Vampire Edition 1.1.2
+Directory Opus 4 Vampire Edition 1.1.4
 ======================================
 
 Il classico file manager a due pannelli Directory Opus 4 (sorgenti GPL di
@@ -509,8 +559,54 @@ si chiama "4 Vampire Edition" invece di un numero 4.1x.
 Si installa accanto a qualsiasi altro Opus: usa una sua libreria,
 dopus4vamp.library, e non tocca mai dopus.library.
 
-Questa e' la versione 1.1.2. Il pacchetto e' UNO SOLO: gira su ogni
+Questa e' la versione 1.1.4. Il pacchetto e' UNO SOLO: gira su ogni
 Amiga 68020+ e riconosce da solo se c'e' un Vampire (68080, AMMX, SAGA, Arne).
+
+
+NOVITA' DELLA 1.1.4
+-------------------
+
+Modelli di Vampire
+  * L'Apollo A6000 (V4 UniCorn) e ogni Vampire successiva sono
+    riconosciute: la 1.1.2 le prendeva per macchine senza Vampire. Suono
+    Arne, AMMX e pagina della macchina del Vampire Center funzionano anche
+    li'.
+
+Finestre dei comandi
+  * Vampire Center, pagina Miste, "Finestre comandi": le finestre dei
+    pulsanti asincroni e di NewCLI si aprono sul Workbench (come prima) o
+    sullo schermo di DOpus. Un pulsante con Workbench davanti va sempre sul
+    Workbench.
+
+Fumetti
+  * "Fumetto informazioni sui file" non si spegneva se era accesa "Doppio
+    clic archivio: solo lista": dalla 1.1 le due caselle comandavano la
+    stessa impostazione. Ora sono separate; controllale tutte e due una
+    volta.
+  * ConfigOpus, Operazioni, Generale, nuova voce "Niente fumetto sui nomi
+    tagliati": spegne il fumetto con il nome completo. "Fumetto
+    informazioni sui file" resta a parte, come prima.
+  * Il fumetto si chiude da solo dopo circa 8 secondi e si riapre solo
+    muovendo il puntatore. Prima poteva aprirsi da solo ad Amiga
+    incustodita, circa 100 secondi dopo l'ultimo clic, e restare aperto.
+  * Con utf8.names = yes il fumetto mostra il nome con le stesse lettere
+    della lista.
+
+Configurazione
+  * ConfigOpus: Salva e poi Annulla tiene cio' che e' stato salvato. Prima
+    il file era giusto, ma DOpus continuava con i valori vecchi.
+
+Cursore da tastiera
+  * La cornice del cursore si vede solo usando la tastiera. Con
+    cursor.frame = always in DirectoryOpus.opts torna come prima.
+
+Visore di testo
+  * Torna sul suo schermo dopo una lettura in finestra; la finestra si apre
+    al posto giusto e sempre dentro lo schermo.
+
+Traccia
+  * Le righe scritte nello stesso momento da DOpus e da un visore non si
+    coprono piu'.
 
 
 NOVITA' DELLA 1.1.2
@@ -899,7 +995,7 @@ scegli, dopus4vamp.library in LIBS:, i cataloghi delle lingue scelte in
 LOCALE:Catalogs/, le classi di file in S: (chiede prima di sostituire le
 tue) e, a scelta, DOpusCmd e DOpusRT in C:. Una configurazione esistente
 non viene mai toccata; alla prima installazione si installa quella
-predefinita. La 1.1.2 ha bisogno di dopus4vamp.library 22.20.
+predefinita. La 1.1.4 usa dopus4vamp.library 22.20, la stessa della 1.1.2.
 
 Installazione manuale: copia la cartella dove vuoi, copia
 Libs/dopus4vamp.library in LIBS:, avvia DirectoryOpus.
@@ -945,6 +1041,9 @@ Segnalazioni e idee che hanno migliorato il programma:
   * Andreas Wendorf, autore di Amigent: DOpusCmd che scriveva alla porta
     di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la
     beta.
+  * Realstar: l'A6000 non riconosciuta, le finestre dei comandi, Salva e
+    poi Annulla in ConfigOpus e i fumetti, con tracce, foto e prove sulla
+    macchina vera.
   * One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che
     lasciava scorrendo un pannello di lato; la selezione spostata nel
     visore esadecimale di ConfigOpus.

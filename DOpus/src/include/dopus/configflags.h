@@ -69,6 +69,8 @@ the existing commercial status of Directory Opus 5.
 /* PORT 1.1 (26/11/26): config->generalflags2 (era pad4) */
 #define GENERAL2_ARCLIST    1    /* doppio clic su un archivio = azione del tipo di file (lha v), non ci entra */
 
+#define GENERAL2_NONAMEBALLOON 2 /* PORT 1.1.4 (24/12/26): niente fumetto col nome intero sui nomi tagliati */
+
 /* IconFlags */
 
 #define ICONFLAG_MAKEDIRICON   1

@@ -21,7 +21,7 @@ total size and a CRC32 that Combine uses to verify the result.  Combine is also 
 #include "cmdhelp.h"
 
 /* PORT 1.1.1 (30/11/26): da DOpus 4.20 (GPL), compilato per DOpus4 Vampire */
-static const char ver_split[] __attribute__((used)) = "$VER: Split 1.1.2 (20.12.2026) DOpus4 Vampire";
+static const char ver_split[] __attribute__((used)) = "$VER: Split 1.1.4 (24.12.2026) DOpus4 Vampire";
 
 static const char help[] =
     "Split - cut a file into pieces of an exact size (put together again with Combine)\n"

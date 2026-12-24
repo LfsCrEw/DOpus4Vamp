@@ -23,7 +23,7 @@ Return code 0 = fine, 5 = a file was skipped (directory), 10 = a mismatch, an un
 #include <proto/exec.h>
 
 /* PORT 1.1.1 (30/11/26): da DOpus 4.20 (GPL), compilato per DOpus4 Vampire */
-static const char ver_checksum[] __attribute__((used)) = "$VER: Checksum 1.1.2 (20.12.2026) DOpus4 Vampire";
+static const char ver_checksum[] __attribute__((used)) = "$VER: Checksum 1.1.4 (24.12.2026) DOpus4 Vampire";
 #endif
 
 static const char help[] =

@@ -1219,6 +1219,16 @@ struct function_data *funcdata;
     return(1);
 }
 
+/* PORT 1.1.3 (23/12/26): ENV:DOpusUscita = 1 (Vampire Center, Miste): le
+   finestre dei comandi asincroni e di NewCLI sullo schermo di DOpus. Senza, o
+   se DOpus non ha uno schermo suo, sul Workbench come nel 4.16. */
+int uscita_su_dopus(void)
+{
+    char b[4];
+
+    return MainScreen && GetVar((STRPTR)"DOpusUscita",(STRPTR)b,sizeof(b),0)>0 && b[0]=='1';
+}
+
 closescriptfile(par,run,funcdata)
 struct dopusfuncpar *par;
 int run;
@@ -1247,7 +1257,7 @@ struct function_data *funcdata;
                 lsprintf(portname,"dopus_run%ld",system_dopus_runcount);
                 if (!(msgport=LCreatePort(portname,0))) goto freeargs;
             }
-            else wb2f=1;
+            else if (!uscita_su_dopus()) wb2f=1;   /* PORT 1.1.3 */
         }
         else if (flags&FLAG_ASYNC) lsprintf(buf2,"run execute %s",funcdata->scriptname);
         else lsprintf(buf2,"execute %s",funcdata->scriptname);

@@ -1,14 +1,15 @@
 @database DOpus4Vamp_italiano.guide
-@$VER: DOpus4Vamp_italiano.guide 1.1.2 (20.12.2026)
+@$VER: DOpus4Vamp_italiano.guide 1.1.4 (24.12.2026)
 @author "Versione Vampire: LfsCrew"
 @wordwrap
 
 @node Main "Directory Opus 4 Vampire Edition"
 
-             @{b}Directory Opus 4 - Vampire Edition 1.1.2@{ub}
+             @{b}Directory Opus 4 - Vampire Edition 1.1.4@{ub}
 
     @{" Introduzione        " link Intro}  che cos'e' questa versione
     @{" Installazione       " link Install}  con l'Installer o a mano
+    @{" Novita' della 1.1.4" link New114}  A6000, fumetti, finestre comandi...
     @{" Novita' della 1.1.2" link New112}  mini player, FLAC, OGG...
     @{" Novita' della 1.1.1" link New111}  streaming, MP3, tastiera...
     @{" Novita' della 1.1  " link New11}  archivi, Annulla, copia e incolla...
@@ -26,6 +27,52 @@
     @{" File                " link Files}  cosa va dove
     @{" Licenza e crediti   " link License}
 
+@endnode
+
+@node New114 "Novita' della 1.1.4"
+@{b}Novita' della 1.1.4@{ub}
+
+@{b}Modelli di Vampire@{ub}
+  * L'Apollo A6000 (V4 UniCorn) e ogni Vampire successiva sono
+    riconosciute: la 1.1.2 le prendeva per macchine senza Vampire. Suono
+    Arne, AMMX e pagina della macchina del Vampire Center funzionano anche
+    li'.
+
+@{b}Finestre dei comandi@{ub}
+  * Vampire Center, pagina Miste, "Finestre comandi": le finestre dei
+    pulsanti asincroni e di NewCLI si aprono sul Workbench (come prima) o
+    sullo schermo di DOpus. Un pulsante con Workbench davanti va sempre sul
+    Workbench.
+
+@{b}Fumetti@{ub}
+  * "Fumetto informazioni sui file" non si spegneva se era accesa "Doppio
+    clic archivio: solo lista": dalla 1.1 le due caselle comandavano la
+    stessa impostazione. Ora sono separate; controllale tutte e due una
+    volta.
+  * ConfigOpus, Operazioni, Generale, nuova voce "Niente fumetto sui nomi
+    tagliati": spegne il fumetto con il nome completo. "Fumetto
+    informazioni sui file" resta a parte, come prima.
+  * Il fumetto si chiude da solo dopo circa 8 secondi e si riapre solo
+    muovendo il puntatore. Prima poteva aprirsi da solo ad Amiga
+    incustodita, circa 100 secondi dopo l'ultimo clic, e restare aperto.
+  * Con utf8.names = yes il fumetto mostra il nome con le stesse lettere
+    della lista.
+
+@{b}Configurazione@{ub}
+  * ConfigOpus: Salva e poi Annulla tiene cio' che e' stato salvato. Prima
+    il file era giusto, ma DOpus continuava con i valori vecchi.
+
+@{b}Cursore da tastiera@{ub}
+  * La cornice del cursore si vede solo usando la tastiera. Con
+    cursor.frame = always in DirectoryOpus.opts torna come prima.
+
+@{b}Visore di testo@{ub}
+  * Torna sul suo schermo dopo una lettura in finestra; la finestra si apre
+    al posto giusto e sempre dentro lo schermo.
+
+@{b}Traccia@{ub}
+  * Le righe scritte nello stesso momento da DOpus e da un visore non si
+    coprono piu'.
 @endnode
 
 @node New112 "Novita' della 1.1.2"
@@ -339,7 +386,7 @@ dicono quando girano su un'altra macchina.
   - se copiare DOpusCmd e DOpusRT in C:.
 
 dopus4vamp.library viene sempre copiata in LIBS: (se ne hai gia' una piu'
-recente, l'Installer la tiene). @{b}La 1.1.2 ha bisogno della libreria
+recente, l'Installer la tiene). @{b}La 1.1.4 ha bisogno della libreria
 22.20@{ub}. La tua configurazione S:DirectoryOpus.CFG non viene mai
 toccata: quella di base si installa solo se non ne hai nessuna.
 
@@ -626,6 +673,9 @@ Segnalazioni e idee che hanno migliorato il programma:
   * Andreas Wendorf, autore di Amigent: DOpusCmd che scriveva alla porta
     di Directory Opus 5, e le impostazioni rimaste dopo aver tolto la
     beta.
+  * Realstar: l'A6000 non riconosciuta, le finestre dei comandi, Salva e
+    poi Annulla in ConfigOpus e i fumetti, con tracce, foto e prove sulla
+    macchina vera.
   * One B: la cornice del cursore, ora facoltativa, e con lei i pezzi che
     lasciava scorrendo un pannello di lato; la selezione spostata nel
     visore esadecimale di ConfigOpus.

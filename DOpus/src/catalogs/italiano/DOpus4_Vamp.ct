@@ -1694,3 +1694,27 @@ VS_T_MISC
 Miste
 ;Miscellaneous
 ;
+VS_L_USCITA
+Finestre comandi:
+;Command windows:
+;
+VS_USCITA_WB
+sul Workbench
+;on the Workbench
+;
+VS_USCITA_DOPUS
+sullo schermo di DOpus
+;on the DOpus screen
+;
+VS_G_USCITAWB
+_Workbench
+;_Workbench
+;
+VS_G_USCITADOPUS
+DOpu_s
+;DOpus scr_een
+;
+VS_P_USCITA
+Per i pulsanti con Esegui asincrono e per NewCLI. Un pulsante con Workbench in primo piano va sempre sul Workbench.
+;For buttons that run asynchronously and for NewCLI. A button with Workbench to front always goes to the Workbench.
+;

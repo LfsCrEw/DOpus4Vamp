@@ -202,3 +202,4 @@ STR_OP_COPY_COPYARCHIVE	Copier aussi l'attribut archive
 STR_OP_GENERAL_FORCEQUIT	Ne pas demander avant de quitter
 STR_FUNCTIONLIST_MAKELINK	MakeLink      -             Créer un lien
 STR_OP_GENERAL_MMBSELECTS	Clic milieu sélectionne la liste
+STR_OP_GENERAL_NONAMEBALLOON	Pas de bulle sur les noms coupés

@@ -45,6 +45,9 @@ void chkabort(void);
 int  CXBRK(void) { return(0); }  /* Disable Lattice CTRL/C handling */
 void chkabort(void) { return; } 
 
+static struct ConfigUndo *undo_tutto;   /* PORT 1.1.4: era locale a main() */
+static char oldconfigname[256];
+
 main(argc,argv)
 int argc;
 char *argv[];
@@ -56,9 +59,8 @@ char *argv[];
     ULONG class;
     USHORT gadgetid,code;
     int num,a;
-    char portname[50],rportname[50],oldconfigname[256],oldlanguage[30];
+    char portname[50],rportname[50],oldlanguage[30];
     struct WBStartup *wbmsg;
-    struct ConfigUndo *undo;
 
 #ifdef DEBUG
     if (sizeof(struct Config)!=CONFIG_STRUCTURE_SIZE) {
@@ -194,7 +196,7 @@ char *argv[];
 
     open_screen();
 
-    undo=makeundo(UNDO_ALL);
+    undo_tutto=makeundo(UNDO_ALL);
     showconfigscreen(CFG_MAINMENU);
     giveconfig();
 
@@ -280,10 +282,11 @@ char *argv[];
                                     cfg_string[STR_OKAY_TO_QUIT],cfg_string[STR_CANCEL]))
                                 break;
                             if (gadgetid==CFG_CANCEL) {
-                                doundo(undo,UNDO_ALL);
+                                doundo(undo_tutto,UNDO_ALL);
                                 strcpy(configname,oldconfigname);
+                                lchanged=0;     /* PORT 1.1.4: modifiche annullate */
                             }
-                            doundo(undo,0);
+                            doundo(undo_tutto,0);
                             quit();
                 }
                 curoperation=-1;
@@ -943,6 +946,20 @@ int flag,sel,num;
     }
     if (ref) RefreshGList(tickgad,Window,NULL,tickcount);
     return(flag);
+}
+
+/* PORT 1.1.4 (24/12/26, segnalato da Realstar): chiamata da dosave() dopo un
+   salvataggio riuscito, dal pulsante e dal menu. Da qui in poi Cancel torna a
+   cio' che e' stato SALVATO e non ai valori di quando si e' aperto ConfigOpus:
+   prima il file era giusto, ma DOpus continuava con i valori vecchi. */
+void undo_salvato()
+{
+    struct ConfigUndo *nuovo;
+
+    strcpy(oldconfigname,configname);
+    if (!undo_tutto || !(nuovo=makeundo(UNDO_ALL))) return;
+    doundo(undo_tutto,0);
+    undo_tutto=nuovo;
 }
 
 struct ConfigUndo *makeundo(type)

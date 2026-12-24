@@ -19,9 +19,12 @@
 #include "dopus.h"
 #include "vloc.h"
 
+extern void TraceLine(const char *);     /* port/trace.c */
+
 #define FUMETTO_ATTESA 5        /* battiti (~0,5 s) prima di mostrarlo */
 #define INFO_ATTESA    7        /* fumetto informazioni: ~0,7 s */
 #define INFO_RIGHE     6
+#define FUMETTO_DURATA 80       /* PORT 1.1.4: ~8 s, poi si chiude da solo */
 
 /* PORT 1.1 (25/11/26): con GENERAL_INFOBALLOON (ConfigOpus, Operazioni ->
    Generale) il fumetto compare su OGNI file o cassetto e mostra nome,
@@ -31,6 +34,13 @@
 
 static struct Window *fumetto = NULL;
 static int  f_win = -1, f_riga = -1, f_off = -1, f_fermo = 0;
+/* PORT 1.1.4 (24/12/26): f_basta = gia' mostrato (o clic/tasto) su questo
+   punto: non si riapre finche' il puntatore non si muove. Prima dopo un clic
+   si metteva f_fermo = -1000, che pero' SCADEVA dopo circa 100 secondi: il
+   fumetto si apriva da solo ad Amiga incustodita e restava aperto per
+   sempre; e dopo ogni notifica si chiudeva e riapriva da capo. L'utente ha
+   trovato due volte l'Amiga bloccata con un fumetto aperto. */
+static int  f_basta = 0, f_aperto = 0;
 static WORD f_mx = -1, f_my = -1;
 
 /* chiude il fumetto; il conteggio del "puntatore fermo" NON si azzera qui:
@@ -46,6 +56,8 @@ void fumetto_chiudi(void)
 #endif
         CloseWindow(fumetto);
         fumetto = NULL;
+        f_basta = 1;
+        TraceLine("FUMETTO: chiuso");
 #ifdef DOpus_DIAG
         diagmark("fumetto chiuso");
 #endif
@@ -56,7 +68,7 @@ void fumetto_chiudi(void)
 void fumetto_ferma(int azzera)
 {
     fumetto_chiudi();
-    if (azzera) f_fermo = -1000;    /* dopo un clic/tasto: non si riapre li' */
+    if (azzera) f_basta = 1;        /* dopo un clic/tasto: non si riapre li' */
     if (Window && (Window->IDCMPFlags & IDCMP_INTUITICKS))
         ModifyIDCMP(Window, Window->IDCMPFlags & ~IDCMP_INTUITICKS);
 }
@@ -97,7 +109,11 @@ static int info_valore(struct Directory *d, int n, char *buf, int max)
 
     buf[0] = 0;
     switch (n) {
-    case 0: v = d->name; break;
+    case 0:
+        /* PORT 1.1.4: come nella lista, nome UTF-8 mostrato in ISO-8859-1 */
+        if (kb_opt_utf8 && utf8_to_latin1(d->name, buf, max)) return 1;
+        v = d->name;
+        break;
     case 1:
         if (ENTRYTYPE(d->type) == ENTRY_DIRECTORY) {
             if (d->size >= 0) { char t[24]; lsprintf(buf, S(VS_FB_DIRSIZE), num64(t, d->size)); }
@@ -134,8 +150,7 @@ static void apri_fumetto(struct Directory *d, WORD mx, WORD my, int info)
     SetFont(&rp, font);
 
     for (n = 0; n < INFO_RIGHE; n++) {
-        usa[n] = info ? info_valore(d, n, val[n], sizeof(val[n])) : (n == 0);
-        if (!info && n == 0) { strncpy(val[0], d->name, FILEBUF_SIZE); val[0][FILEBUF_SIZE] = 0; }
+        usa[n] = (info || n == 0) ? info_valore(d, n, val[n], sizeof(val[n])) : 0;
         if (!usa[n]) continue;
         righe++;
         lun[n] = strlen(val[n]);
@@ -180,7 +195,9 @@ static void apri_fumetto(struct Directory *d, WORD mx, WORD my, int info)
         WA_NoCareRefresh,TRUE,
         WA_IDCMP,        0,
         TAG_END);
-    if (!fumetto) return;
+    f_aperto = 0;
+    if (!fumetto) { f_basta = 1; return; }      /* PORT 1.1.4: niente tentativi a raffica */
+    TraceLine("FUMETTO: aperto");
 
     {
         struct RastPort *r = fumetto->RPort;
@@ -240,10 +257,17 @@ void fumetto_tick(void)
         f_win = win; f_riga = riga; f_mx = mx; f_my = my;
         f_off = (win >= 0) ? dopus_curwin[win]->offset : -1;
         f_fermo = 0;
+        f_basta = 0;
         return;
     }
 
-    if (fumetto) return;
+    if (fumetto) {
+        if (++f_aperto >= FUMETTO_DURATA) fumetto_chiudi();
+        return;
+    }
+    if (f_basta) return;
+    /* menu aperto (anche con MagicMenu e simili): non si aprono finestre */
+    if (Window->Flags & WFLG_MENUSTATE) return;
     {
         int info = (config->generalflags & GENERAL_INFOBALLOON) != 0;
         struct Directory *d;
@@ -255,8 +279,10 @@ void fumetto_tick(void)
             if (d->name[0] && (ENTRYTYPE(d->type) == ENTRY_FILE ||
                                ENTRYTYPE(d->type) == ENTRY_DIRECTORY))
                 apri_fumetto(d, mx, my, 1);
-            else f_fermo = -1000;
+            else f_basta = 1;
         }
-        else if (nome_tagliato(d, win)) apri_fumetto(d, mx, my, 0);
+        else if (!(config->generalflags2 & GENERAL2_NONAMEBALLOON) && nome_tagliato(d, win))
+            apri_fumetto(d, mx, my, 0);
+        else f_basta = 1;
     }
 }
