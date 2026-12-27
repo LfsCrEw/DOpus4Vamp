@@ -1288,3 +1288,408 @@ DOpus scr_een
 VS_P_USCITA (428//)
 For buttons that run asynchronously and for NewCLI. A button with Workbench to front always goes to the Workbench.
 ;
+VS_MV_TUTTO (429//)
+Your configuration has no menu for the\nfunctions of the Vampire Edition\n(Vampire Center, AgenteIA, Undo,\nEnter archive, Button panel).\n\nAdd a "Vampire Mods" menu?\nNothing else changes. When you quit,\nDOpus asks whether to save it.
+;
+VS_MV_PANNELLO (430//)
+New in 1.1.5: button panels in their own window.\nAdd "Button panel" to the menu\nwhere Vampire Center is?
+;
+VS_MV_SI (431//)
+Add it
+;
+VS_MV_NO (432//)
+No, don't ask again
+;
+VT_NOSALVA (433//)
+Cannot write\n%s
+;
+VT_NODOPUS (434//)
+Directory Opus is not running.
+;
+VT_AMANO (435//)
+This module is started by Directory Opus:\nuse the internal command ButtonPanel.
+;
+VT_NOFIN (436//)
+Cannot open the window\n(screen too small or not enough memory).
+;
+VT_NOLEGGE (437//)
+Cannot open the panel "%s".
+;
+VT_ESISTE (438//)
+A panel "%s" already exists.
+;
+VT_OCCUPATO (439//)
+Directory Opus is busy: try again\nwhen it has finished.
+;
+VT_ESPORTATO (440//)
+"%s" is now a button bank of DOpus.\nWhen you quit, DOpus asks whether to save it.
+;
+VT_MODIFICA (441//)
+edit
+;
+VT_M_PANNELLO (442//)
+Panel
+;
+VT_M_NUOVO (443//)
+New...
+;
+VT_M_APRI (444//)
+Manage the panels...
+;
+VT_M_IMPOSTA (445//)
+Settings...
+;
+VT_M_RIGA (446//)
+Add a row
+;
+VT_M_MODIFICA (447//)
+Edit the buttons
+;
+VT_M_IMPORTA (448//)
+New panel from the DOpus bank
+;
+VT_M_ESPORTA (449//)
+Make a DOpus bank of it
+;
+VT_M_CHIUDI (450//)
+Close
+;
+VT_OK (451//)
+Ok
+;
+VT_ANNULLA (452//)
+Cancel
+;
+VT_COPIA (453//)
+Copy
+;
+VT_INCOLLA (454//)
+Paste
+;
+VT_VUOTA (455//)
+Clear
+;
+VT_T_COMANDI (456//)
+Commands
+;
+VT_T_APRI (457//)
+Open a panel
+;
+VT_T_PULSANTE (458//)
+Button
+;
+VT_T_PROGRAMMA (459//)
+Choose a program
+;
+VT_T_IMPOSTA (460//)
+Panel settings
+;
+VT_T_NUOVO (461//)
+New panel
+;
+VT_NOME (462//)
+Name
+;
+VT_FUNZIONE (463//)
+Function
+;
+VT_TASTO (464//)
+Key
+;
+VT_STACK (465//)
+Stack
+;
+VT_PRI (466//)
+Priority
+;
+VT_RITARDO (467//)
+Delay
+;
+VT_TESTO (468//)
+Text
+;
+VT_SFONDO (469//)
+Background
+;
+VT_SINISTRO (470//)
+Left click
+;
+VT_DESTRO (471//)
+Right click
+;
+VT_COMANDI (472//)
+DOpus commands...
+;
+VT_PROGRAMMA (473//)
+Program...
+;
+VT_TPRENDI (474//)
+Set key
+;
+VT_TTOGLI (475//)
+No key
+;
+VT_PREMI (476//)
+press a key
+;
+VT_GRIGLIA (477//)
+Grid
+;
+VT_LIBERA (478//)
+free
+;
+VT_COLONNE (479//)
+Columns
+;
+VT_RIGHE (480//)
+Rows
+;
+VT_AVVIO (481//)
+Open together with DOpus
+;
+VT_F_ICONA (482//)
+Auto iconify
+;
+VT_F_CDDEST (483//)
+CD destination
+;
+VT_F_CDSORG (484//)
+CD source
+;
+VT_F_DOPUSF (485//)
+DOpus to front
+;
+VT_F_TUTTI (486//)
+Do all files
+;
+VT_F_DOPUSUP (487//)
+Include DOpus-Startup
+;
+VT_F_SHELLUP (488//)
+Include Shell-Startup
+;
+VT_F_NOQUOTE (489//)
+No filename quote
+;
+VT_F_OUTFILE (490//)
+Output to file
+;
+VT_F_OUTWIN (491//)
+Output window
+;
+VT_F_RICORS (492//)
+Recursive directories
+;
+VT_F_RICARICA (493//)
+Reload each file
+;
+VT_F_SCANDEST (494//)
+Rescan destination
+;
+VT_F_SCANSORG (495//)
+Rescan source
+;
+VT_F_ASYNC (496//)
+Run asynchronously
+;
+VT_F_WBF (497//)
+Workbench to front
+;
+VT_M_ICONA (498//)
+Iconify
+;
+VT_FUORI (499//)
+Stay open when DOpus is an icon
+;
+VT_RIDOTTO (500//)
+Iconified as
+;
+VT_R_BARRA (501//)
+title bar
+;
+VT_R_ICONA (502//)
+Workbench icon
+;
+VT_L_USATO (503//)
+The button "%s" is already in use.
+;
+VT_L_SCELTA (504//)
+Replace|Give it the file|Cancel
+;
+VT_E_SICURO (505//)
+Add a new button bank to DOpus\nwith the buttons of "%s"?\n\nYour other banks do not change.
+;
+VT_E_SCELTA (506//)
+Add it|Cancel
+;
+VT_T_PANNELLI (507//)
+Button panels
+;
+VT_G_APRI (508//)
+Open
+;
+VT_G_NUOVO (509//)
+New
+;
+VT_G_CAMBIA (510//)
+Edit
+;
+VT_G_CANCELLA (511//)
+Delete
+;
+VT_G_SICURO (512//)
+Delete the panel "%s"\nand all its buttons?\n\nThis cannot be undone.
+;
+VT_G_SCELTA (513//)
+Delete|Cancel
+;
+VT_G_NOCANC (514//)
+Cannot delete\n%s
+;
+VT_AG_SOST (515//)
+The AI agent wants to replace\nthe button "%s"\nof the panel "%s".
+;
+VT_AG_TOGLI (516//)
+The AI agent wants to remove\nthe button "%s"\nof the panel "%s".
+;
+VT_AG_CANC (517//)
+The AI agent wants to delete\nthe panel "%s"\nand all its buttons.
+;
+VT_AG_SCELTA (518//)
+Allow|No
+;
+VS_PB_T0 (519//)
+6) BUTTON PANELS (DOpus 1.1.5: small windows with the user's buttons)
+;
+VS_PB_T1 (520//)
+   panels                                    all panels and their state
+;
+VS_PB_T2 (521//)
+   panel "<name>"                            its buttons: place, label, function
+;
+VS_PB_T3 (522//)
+   panel "<name>" press <button> [right]     as if the user clicked it
+;
+VS_PB_T4 (523//)
+   panel "<name>" add <path> [label]         a button for a file, drawer or program
+;
+VS_PB_T5 (524//)
+   panel "<name>" set <button|+> <label> <function> [right]   + = first empty place
+;
+VS_PB_T6 (525//)
+   panel "<name>" move <button> <place> | color <button> <text> <back> [right] | clear <button>
+;
+VS_PB_T7 (526//)
+   panel "<name>" new [cols] [rows] | open | close | iconify | rename <new> | delete
+;
+VS_PB_T8 (527//)
+   panel "<name>" option startup|stay on|off  (stay = remains when DOpus is an icon)
+;
+VS_PB_T9 (528//)
+   <button> is its label or #place (1 = top left). Inside quotes write *" for a quote.
+;
+VS_PB_TA (529//)
+   Replacing, clearing and deleting ask the user on the Amiga (DOpusCmd waits for the answer),
+;
+VS_PB_TB (530//)
+   unless the user turned that off (ENV:DOpusAgentAsk 0). The switch is the user's: never change it.
+;
+VS_AG_C_ASK (531//)
+Confirm
+;
+VS_AG_C_ASK_N (532//)
+ask before replacing or deleting buttons
+;
+VS_AG_ASKON (533//)
+buttons: the agent asks you first
+;
+VS_AG_ASKOFF (534//)
+buttons: free hand for the agent, no questions
+;
+VT_CODICI (535//)
+Button commands...
+;
+VT_T_CODICI (536//)
+Button commands
+;
+VT_C_METTI (537//)
+Insert
+;
+VT_C_01 (538//)
+first selected entry, with its path
+;
+VT_C_02 (539//)
+all selected entries, with their paths
+;
+VT_C_03 (540//)
+first selected entry, name only
+;
+VT_C_04 (541//)
+all selected entries, names only
+;
+VT_C_05 (542//)
+like {f}, but it stays selected
+;
+VT_C_06 (543//)
+like {F}, but they stay selected
+;
+VT_C_07 (544//)
+like {o}, but it stays selected
+;
+VT_C_08 (545//)
+like {O}, but they stay selected
+;
+VT_C_09 (546//)
+source drawer (the active list)
+;
+VT_C_10 (547//)
+destination drawer (the other list)
+;
+VT_C_11 (548//)
+source drawer, read again when done
+;
+VT_C_12 (549//)
+destination drawer, read again when done
+;
+VT_C_13 (550//)
+only reads the source again when done
+;
+VT_C_14 (551//)
+only reads the destination again when done
+;
+VT_C_15 (552//)
+asks you for a file
+;
+VT_C_16 (553//)
+asks you for one or more files
+;
+VT_C_17 (554//)
+asks you for a drawer
+;
+VT_C_18 (555//)
+asks you for a font
+;
+VT_C_19 (556//)
+asks you for a text, once
+;
+VT_C_20 (557//)
+asks you for a text, every time
+;
+VT_C_21 (558//)
+a variable: write its name before the }
+;
+VT_C_22 (559//)
+name of the DOpus screen
+;
+VT_C_23 (560//)
+name of the DOpus ARexx port
+;
+VT_C_24 (561//)
+result of the last ARexx command
+;
+VS_PB_TC (562//)
+   In a function {f} is the first selected file, {F} all, {o}/{O} names only, {s} source, {d} destination drawer.
+;
+VT_ANGOLO (563//)
+Corner
+;

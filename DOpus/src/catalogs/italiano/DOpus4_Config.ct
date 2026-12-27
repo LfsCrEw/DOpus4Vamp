@@ -1901,3 +1901,24 @@ MP3           -  Accende/spegne gli MP3
 STR_OP_GENERAL_NONAMEBALLOON
 Niente fumetto sui nomi tagliati
 ;No balloon on cut names
+;
+STR_FUNCTIONLIST_BUTTONPANEL
+ButtonPanel   - Pannello di pulsanti extra
+;ButtonPanel   -    Panel of extra buttons
+;
+STR_FUNCTIONLIST_ENTERARCHIVE
+EnterArchive  -   Entra nell'archivio
+;EnterArchive  -  Enter selected archive
+;
+STR_FUNCTIONLIST_FLAC
+FLAC          -  Accende/spegne i FLAC
+;FLAC          - Switch FLAC playing on/off
+;
+STR_FUNCTIONLIST_UNDO
+Undo          - Annulla l'ultima operazione
+;Undo          -   Undo last operation
+;
+STR_FUNCTIONLIST_OPENFILE
+OpenFile      - Apre un file (doppio clic)
+;OpenFile      - Open a file (double-click)
+;

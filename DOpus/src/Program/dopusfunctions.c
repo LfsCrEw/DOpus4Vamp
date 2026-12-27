@@ -177,6 +177,8 @@ struct CommandList commandlist[]={
     {"Undo",FUNC_UNDO,RCL_NOFILE},         /* PORT 1.1 (26/11/26): annulla.c */
     {"MP3",FUNC_MP3,RCL_NOFILE},           /* PORT 1.1.1 (30/11/26): ahiaudio.c */
     {"FLAC",FUNC_FLAC,RCL_NOFILE},         /* PORT 1.1.2 (20/12/26): ahiaudio.c */
+    {"ButtonPanel",FUNC_BUTTONPANEL,RCL_NOFILE}, /* PORT 1.1.5 (26/12/26): tasti.c */
+    {"OpenFile",FUNC_OPENFILE,RCL_NOFILE}, /* PORT 1.1.5: OpenFile <file>, agent.c */
     {"EnterArchive",FUNC_ENTERARCHIVE,RCL_NOFILE}, /* PORT 1.1 (26/11/26): archive.c */
     {NULL,NULL}};
 

@@ -224,6 +224,18 @@ enddragging:
             RemIBob(&drag_bob,main_rp,ViewPortAddress(Window));
             if (comp>-1) dragcompgad(comp,0);
             dotaskmsg(clockmsg_port,CLOCK_ACTIVE,1,0,NULL,0);
+            /* PORT 1.1.5: lasciato su un pannello di pulsanti. Va guardato per
+               primo: sotto il pannello puo' esserci l'altra lista (copiava) */
+            {
+                struct Window *tw;
+
+                if (drag==2 && (tw=tasti_sotto(x,y))) {
+                    tasti_lascia(tw,x,y,win,multidrag?NULL:selectedentry);
+                    if (!multidrag && selectedentry->selected) unselect(win,selectedentry);
+                    Window->Flags&=~WFLG_REPORTMOUSE;
+                    return;
+                }
+            }
             if (x>=scrdata_dirwin_xpos[1-data_active_window] &&
                 x<=scrdata_dirwin_xpos[1-data_active_window]+scrdata_dirwin_width[1-data_active_window] &&
                 y>=scrdata_dirwin_ypos[1-data_active_window] &&

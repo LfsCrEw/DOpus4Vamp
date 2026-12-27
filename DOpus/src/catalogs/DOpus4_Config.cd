@@ -1266,3 +1266,18 @@ MP3           -  Switch MP3 playing on/off
 STR_OP_GENERAL_NONAMEBALLOON (//)
 No balloon on cut names
 ;
+STR_FUNCTIONLIST_BUTTONPANEL (//)
+ButtonPanel   -    Panel of extra buttons
+;
+STR_FUNCTIONLIST_ENTERARCHIVE (//)
+EnterArchive  -  Enter selected archive
+;
+STR_FUNCTIONLIST_FLAC (//)
+FLAC          - Switch FLAC playing on/off
+;
+STR_FUNCTIONLIST_UNDO (//)
+Undo          -   Undo last operation
+;
+STR_FUNCTIONLIST_OPENFILE (//)
+OpenFile      - Open a file (double-click)
+;

@@ -127,7 +127,9 @@ int louise,buttons,banknum;
     else screennotify = FALSE;
 
     endnotifies();
+    tasti_a_icona(1);           /* PORT 1.1.5: i pannelli "fuori" restano */
     shutthingsdown(louise);
+    tasti_a_icona(0);
 
     status_iconified=1; status_flags&=~STATUS_ISINBUTTONS; cdelay=0;
     GetWBScreen(&scrbuf);
@@ -352,6 +354,8 @@ int louise,buttons,banknum;
         status_flags|=STATUS_DONEREXX;
         rexx_command(config->startupscript,NULL);
     }
+
+    agent_icona(1);             /* PORT 1.1.5: la coda dei comandi va avanti anche da icona */
 
     FOREVER {
         waitbits=0;
@@ -724,6 +728,7 @@ uniconify:
                             }
                         }
                         LFreeRemember(&icon_key);
+                        agent_icona(0);     /* PORT 1.1.5 */
                         return;
                 }
             }

@@ -37,7 +37,7 @@ the existing commercial status of Directory Opus 5.
    riga dell'About sotto. */
 /* PORT (13/11/26): forma "nome versione.revisione (data)" che C:Version e
    l'Installer sanno leggere (prima stampava solo "DirectoryOpus 4") */
-char *version="$VER: DirectoryOpus4Vampire 1.1.4 (24.12.2026)";
+char *version="$VER: DirectoryOpus4Vampire 1.1.5 (26.12.2026)";
 
 void about()
 {

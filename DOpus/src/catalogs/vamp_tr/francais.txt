@@ -354,3 +354,125 @@ VS_USCITA_DOPUS	sur l'écran de DOpus
 VS_G_USCITAWB	_Workbench
 VS_G_USCITADOPUS	DOpu_s
 VS_P_USCITA	Pour les boutons lancés en asynchrone et pour NewCLI. Un bouton avec Workbench au premier plan va toujours sur le Workbench.
+VS_MV_TUTTO	Votre configuration n'a pas de menu pour\nles fonctions de la Vampire Edition\n(Vampire Center, AgenteIA, Undo,\nEnter archive, Button panel).\n\nAjouter un menu "Vampire Mods" ?\nRien d'autre ne change. En quittant,\nDOpus demande s'il faut l'enregistrer.
+VS_MV_PANNELLO	Nouveau dans la 1.1.5 : panneaux de boutons dans\nleur fenêtre. Ajouter "Button panel" au menu\noù se trouve Vampire Center ?
+VS_MV_SI	Ajouter
+VS_MV_NO	Non, ne plus demander
+VT_NOSALVA	Impossible d'écrire\n%s
+VT_NODOPUS	Directory Opus n'est pas lancé.
+VT_AMANO	Ce module est lancé par Directory Opus :\nutilisez la commande interne ButtonPanel.
+VT_NOFIN	Impossible d'ouvrir la fenêtre\n(écran trop petit ou mémoire insuffisante).
+VT_NOLEGGE	Impossible d'ouvrir le panneau "%s".
+VT_ESISTE	Le panneau "%s" existe déjà.
+VT_OCCUPATO	Directory Opus est occupé : réessayez\nquand il aura fini.
+VT_ESPORTATO	"%s" est maintenant une banque de boutons de DOpus.\nEn quittant, DOpus demande s'il faut l'enregistrer.
+VT_MODIFICA	modifier
+VT_M_PANNELLO	Panneau
+VT_M_NUOVO	Nouveau...
+VT_M_APRI	Gérer les panneaux...
+VT_M_IMPOSTA	Réglages...
+VT_M_RIGA	Ajouter une ligne
+VT_M_MODIFICA	Modifier les boutons
+VT_M_IMPORTA	Nouveau panneau depuis la banque DOpus
+VT_M_ESPORTA	En faire une banque DOpus
+VT_M_CHIUDI	Fermer
+VT_OK	Ok
+VT_ANNULLA	Annuler
+VT_COPIA	Copier
+VT_INCOLLA	Coller
+VT_VUOTA	Vider
+VT_T_COMANDI	Commandes
+VT_T_APRI	Ouvrir un panneau
+VT_T_PULSANTE	Bouton
+VT_T_PROGRAMMA	Choisir un programme
+VT_T_IMPOSTA	Réglages du panneau
+VT_T_NUOVO	Nouveau panneau
+VT_NOME	Nom
+VT_FUNZIONE	Fonction
+VT_TASTO	Touche
+VT_STACK	Pile
+VT_PRI	Priorité
+VT_RITARDO	Délai
+VT_TESTO	Texte
+VT_SFONDO	Fond
+VT_SINISTRO	Clic gauche
+VT_DESTRO	Clic droit
+VT_COMANDI	Commandes DOpus...
+VT_PROGRAMMA	Programme...
+VT_TPRENDI	Choisir
+VT_TTOGLI	Aucune
+VT_PREMI	une touche
+VT_GRIGLIA	Grille
+VT_LIBERA	libre
+VT_COLONNE	Colonnes
+VT_RIGHE	Lignes
+VT_AVVIO	Ouvrir avec DOpus
+VT_F_ICONA	Auto iconifier
+VT_F_CDDEST	CD destination
+VT_F_CDSORG	CD source
+VT_F_DOPUSF	DirOpus au premier plan
+VT_F_TUTTI	Appliquer à tous
+VT_F_DOPUSUP	Inclure DOpus-Startup
+VT_F_SHELLUP	Inclure Shell-Startup
+VT_F_NOQUOTE	Pas de guillemets
+VT_F_OUTFILE	Sortie vers un fichier
+VT_F_OUTWIN	Sortie vers une fenêtre
+VT_F_RICORS	Répertoires récursifs
+VT_F_RICARICA	Recharger chaque fichier
+VT_F_SCANDEST	Relire la destination
+VT_F_SCANSORG	Relire la source
+VT_F_ASYNC	Ne pas attendre
+VT_F_WBF	Workbench au premier plan
+VT_M_ICONA	Iconifier
+VT_FUORI	Rester ouvert si DOpus est en icône
+VT_RIDOTTO	Réduit en
+VT_R_BARRA	barre de titre
+VT_R_ICONA	icône du Workbench
+VT_L_USATO	Le bouton "%s" est déjà utilisé.
+VT_L_SCELTA	Remplacer|Lui passer le fichier|Annuler
+VT_E_SICURO	Ajouter à DOpus une nouvelle banque\navec les boutons de "%s" ?\n\nLes autres banques ne changent pas.
+VT_E_SCELTA	Ajouter|Annuler
+VT_T_PANNELLI	Panneaux de boutons
+VT_G_APRI	Ouvrir
+VT_G_NUOVO	Nouveau
+VT_G_CAMBIA	Modifier
+VT_G_CANCELLA	Supprimer
+VT_G_SICURO	Supprimer le panneau "%s"\net tous ses boutons ?\n\nC'est définitif.
+VT_G_SCELTA	Supprimer|Annuler
+VT_G_NOCANC	Impossible de supprimer\n%s
+VT_AG_SOST	L'agent IA veut remplacer\nle bouton "%s"\ndu panneau "%s".
+VT_AG_TOGLI	L'agent IA veut enlever\nle bouton "%s"\ndu panneau "%s".
+VT_AG_CANC	L'agent IA veut supprimer\nle panneau "%s"\net tous ses boutons.
+VT_AG_SCELTA	Autoriser|Non
+VS_AG_C_ASK	Confirmer
+VS_AG_C_ASK_N	demande avant de remplacer ou supprimer
+VS_AG_ASKON	boutons : l'agent vous demande d'abord
+VS_AG_ASKOFF	boutons : l'agent a les mains libres, sans question
+VT_CODICI	Commandes bouton...
+VT_T_CODICI	Commandes bouton
+VT_C_METTI	Insérer
+VT_C_01	première entrée choisie, avec chemin
+VT_C_02	toutes les entrées choisies, avec chemin
+VT_C_03	première entrée choisie, nom seul
+VT_C_04	toutes les entrées choisies, noms seuls
+VT_C_05	comme {f}, mais reste sélectionnée
+VT_C_06	comme {F}, mais restent sélectionnées
+VT_C_07	comme {o}, mais reste sélectionnée
+VT_C_08	comme {O}, mais restent sélectionnées
+VT_C_09	répertoire source (la liste active)
+VT_C_10	répertoire destination (l'autre liste)
+VT_C_11	répertoire source, relu à la fin
+VT_C_12	répertoire destination, relu à la fin
+VT_C_13	relit seulement la source à la fin
+VT_C_14	relit seulement la destination à la fin
+VT_C_15	demande un fichier
+VT_C_16	demande un ou plusieurs fichiers
+VT_C_17	demande un répertoire
+VT_C_18	demande une police
+VT_C_19	demande un texte, une seule fois
+VT_C_20	demande un texte, à chaque fois
+VT_C_21	une variable : écrire son nom avant la }
+VT_C_22	nom de l'écran de DOpus
+VT_C_23	nom du port ARexx de DOpus
+VT_C_24	résultat de la dernière commande ARexx
+VT_ANGOLO	Coin

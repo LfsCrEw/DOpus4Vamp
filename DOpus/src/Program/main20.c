@@ -146,6 +146,8 @@ void quit()
     dtrace("QUIT: chiudo finestra\n");   /* PORT 1.1: dove si ferma l'uscita */
     closedisplay();
 
+    tasti_esci();       /* PORT 1.1.5 */
+
     dtrace("QUIT: arbiter\n");   /* PORT 1.1: dove si ferma l'uscita */
     remove_arbiter();
 
@@ -179,7 +181,21 @@ D(bug("Freeing special dirs\n"));
     if (func_reselection.reselection_list)
         FreeMem(func_reselection.reselection_list,func_reselection.reselection_size);
     if (count_port) LDeletePort(count_port);
-    if (arexx_port) LDeletePort(arexx_port);
+    if (arexx_port) {
+        /* PORT 1.1.5: chi ha appena scritto (DOpusCmd, DOpus_Tasti) aspetta una
+           risposta: prima la porta spariva coi messaggi dentro */
+        struct Message *m;
+
+        Forbid();
+        while ((m=GetMsg(arexx_port))) {
+            if (m->mn_Node.ln_Type==NT_REPLYMSG) continue;
+            if (RexxSysBase && IsRexxMsg((struct RexxMsg *)m))
+                ((struct RexxMsg *)m)->rm_Result1=20;
+            ReplyMsg(m);
+        }
+        LDeletePort(arexx_port);
+        Permit();
+    }
     if (general_port) LDeletePort(general_port);
     if (appmsg_port) LDeletePort(appmsg_port);
 
@@ -354,7 +370,9 @@ void closedisplay()
         MainScreen=NULL;
         Permit();
         /* PORT 1.1.2: la finestrella del player va sul Workbench */
-        if (play_lascia(sch))
+        a=play_lascia(sch);
+        if (tasti_nascondi()) a=1;      /* PORT 1.1.5: i pannelli si nascondono */
+        if (a)
             for (a=0;a<25 && sch;a++) {
                 if (CloseScreen(sch)) sch=NULL;
                 else Delay(2);

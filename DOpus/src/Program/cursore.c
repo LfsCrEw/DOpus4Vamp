@@ -397,7 +397,20 @@ void cursore_cornice_se(struct RastPort *rp,struct Directory *entry,int y)
     y1=top+scrdata_font_ysize-1;
     if (kb_opt_penna>0) { SetDrMd(rp,JAM1); SetAPen(rp,screen_pens[kb_opt_penna].pen); }
     else SetDrMd(rp,COMPLEMENT);
-    Move(rp,x0,top); Draw(rp,x1,top); Draw(rp,x1,y1); Draw(rp,x0,y1); Draw(rp,x0,top+1);
+    if (scrdata_font_ysize<=9) {
+        /* PORT 1.1.5: con un carattere piccolo (topaz 8) le lettere arrivano al
+           bordo della riga e la cornice piena le copriva: sopra e sotto si
+           tratteggia (un punto ogni quattro), i lati restano pieni */
+        SetDrPt(rp,0x1111);
+        Move(rp,x0+1,top); Draw(rp,x1-1,top);
+        Move(rp,x0+1,y1); Draw(rp,x1-1,y1);
+        SetDrPt(rp,0xFFFF);
+        Move(rp,x0,top); Draw(rp,x0,y1);
+        Move(rp,x1,top); Draw(rp,x1,y1);
+    }
+    else {
+        Move(rp,x0,top); Draw(rp,x1,top); Draw(rp,x1,y1); Draw(rp,x0,y1); Draw(rp,x0,top+1);
+    }
     SetDrMd(rp,JAM2);
 }
 

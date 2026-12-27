@@ -24,6 +24,7 @@
 
 enum {
     AG_CHK_AGENTE,
+    AG_CHK_CHIEDI,         /* 1.1.5: conferma prima di sostituire o cancellare pulsanti */
     AG_CHK_ASYNC,
     AG_CHK_TRACE,
     AG_BTN_PATH,
@@ -36,13 +37,14 @@ enum {
 };
 
 #define AG_LARG        80      /* larghezza in caratteri */
-#define AG_ALT         37      /* altezza in caratteri (PORT 1.1: era 32) */
+#define AG_ALT         39      /* altezza in caratteri (PORT 1.1: era 32) */
 #define AG_LARG_SEZ    78      /* riquadri: da 1 a 78    */
 #define AG_COL_VAL     17      /* colonna dei valori     */
 
 #define AG_RIGA_CHK1   16
-#define AG_RIGA_CHK2   18
-#define AG_RIGA_CHK3   20
+#define AG_RIGA_CHKC   18
+#define AG_RIGA_CHK2   20
+#define AG_RIGA_CHK3   22
 
 #define AG_COL_CHK     3
 #define AG_COL_ETICH   7
@@ -51,8 +53,8 @@ enum {
 
 #define AG_RIGA_SEZ1   1
 #define AG_RIGA_SEZ2   14
-#define AG_RIGA_SEZ3   23
-#define AG_RIGA_LOG    24
+#define AG_RIGA_SEZ3   25
+#define AG_RIGA_LOG    26
 #define AG_RIGA_INST   3       /* prima riga dei valori in Installazione */
 
 /* correzioni verticali: spostare un blocco di testo e' un numero solo */
@@ -68,7 +70,7 @@ static struct TagItem
 
     ag_sez_preferenze[] = {
         {RO_Type, OBJECT_BORDER}, {RO_BorderType, BORDER_NORMAL},
-        {RO_Left, 1}, {RO_Top, AG_RIGA_SEZ2}, {RO_Width, AG_LARG_SEZ}, {RO_Height, 9},
+        {RO_Left, 1}, {RO_Top, AG_RIGA_SEZ2}, {RO_Width, AG_LARG_SEZ}, {RO_Height, 11},
         {TAG_END, 0}},
 
     ag_sez_log[] = {
@@ -82,6 +84,12 @@ static struct TagItem
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_CHECK},
         {RO_GadgetID, AG_CHK_AGENTE},
         {RO_Left, AG_COL_CHK}, {RO_Top, AG_RIGA_CHK1}, {RO_BoolOn, TRUE},
+        {TAG_END, 0}},
+
+    ag_chk_chiedi[] = {
+        {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_CHECK},
+        {RO_GadgetID, AG_CHK_CHIEDI},
+        {RO_Left, AG_COL_CHK}, {RO_Top, AG_RIGA_CHKC}, {RO_BoolOn, TRUE},
         {TAG_END, 0}},
 
     ag_chk_async[] = {
@@ -100,7 +108,7 @@ static struct TagItem
     ag_btn_path[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
         {RO_GadgetID, AG_BTN_PATH},
-        {RO_Left, 3}, {RO_Top, 32}, {RO_Width, 17}, {RO_Height, 1},
+        {RO_Left, 3}, {RO_Top, 34}, {RO_Width, 17}, {RO_Height, 1},
         {RO_HeightFine, 4},
         {RO_Text, (ULONG)"Percorso tool AI"},
         {RO_TextPos, TEXTPOS_CENTER}, {RO_HighRecess, TRUE},
@@ -109,7 +117,7 @@ static struct TagItem
     ag_btn_prompt[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
         {RO_GadgetID, AG_BTN_PROMPT},
-        {RO_Left, 22}, {RO_Top, 32}, {RO_Width, 17}, {RO_Height, 1},
+        {RO_Left, 22}, {RO_Top, 34}, {RO_Width, 17}, {RO_Height, 1},
         {RO_HeightFine, 4},
         {RO_Text, (ULONG)"Prompt per l'IA"},
         {RO_TextPos, TEXTPOS_CENTER}, {RO_HighRecess, TRUE},
@@ -118,7 +126,7 @@ static struct TagItem
     ag_btn_visori[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
         {RO_GadgetID, AG_BTN_VISORI},
-        {RO_Left, 41}, {RO_Top, 32}, {RO_Width, 17}, {RO_Height, 1},
+        {RO_Left, 41}, {RO_Top, 34}, {RO_Width, 17}, {RO_Height, 1},
         {RO_HeightFine, 4},
         {RO_Text, (ULONG)"Chiudi visori"},
         {RO_TextPos, TEXTPOS_CENTER}, {RO_HighRecess, TRUE},
@@ -127,7 +135,7 @@ static struct TagItem
     ag_btn_pulisci[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
         {RO_GadgetID, AG_BTN_PULISCI},
-        {RO_Left, 60}, {RO_Top, 32}, {RO_Width, 17}, {RO_Height, 1},
+        {RO_Left, 60}, {RO_Top, 34}, {RO_Width, 17}, {RO_Height, 1},
         {RO_HeightFine, 4},
         {RO_Text, (ULONG)"Pulisci log"},
         {RO_TextPos, TEXTPOS_CENTER}, {RO_HighRecess, TRUE},
@@ -136,7 +144,7 @@ static struct TagItem
     ag_btn_agg[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
         {RO_GadgetID, AG_BTN_AGG},
-        {RO_Left, 3}, {RO_Top, 34}, {RO_Width, 14}, {RO_Height, 1},
+        {RO_Left, 3}, {RO_Top, 36}, {RO_Width, 14}, {RO_Height, 1},
         {RO_HeightFine, 4},
         {RO_Text, (ULONG)"Aggiorna"},
         {RO_TextPos, TEXTPOS_CENTER}, {RO_HighRecess, TRUE},
@@ -145,14 +153,14 @@ static struct TagItem
     ag_btn_chiudi[] = {
         {RO_Type, OBJECT_GADGET}, {RO_GadgetType, GADGET_BOOLEAN},
         {RO_GadgetID, AG_BTN_CHIUDI},
-        {RO_Left, 63}, {RO_Top, 34}, {RO_Width, 14}, {RO_Height, 1},
+        {RO_Left, 63}, {RO_Top, 36}, {RO_Width, 14}, {RO_Height, 1},
         {RO_HeightFine, 4},
         {RO_Text, (ULONG)"Chiudi"},
         {RO_TextPos, TEXTPOS_CENTER}, {RO_HighRecess, TRUE},
         {TAG_END, 0}};
 
 static struct TagItem *ag_tags[AG_NUM_GADGETS] = {
-    ag_chk_agente, ag_chk_async, ag_chk_trace,
+    ag_chk_agente, ag_chk_chiedi, ag_chk_async, ag_chk_trace,
     ag_btn_path, ag_btn_prompt, ag_btn_visori, ag_btn_pulisci,
     ag_btn_agg, ag_btn_chiudi };
 

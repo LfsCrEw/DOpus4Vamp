@@ -56,8 +56,8 @@ struct Library *P96Base = NULL;   /* per le inline di Picasso96 */
 #include "vamp_gadget_ids.h"
 #include "asl_pos.h"   /* PORT 1.1: finestre ASL ricordate */
 
-#define VAMP_VERSIONE "1.1.4"
-static const char vamp_ver[] = "$VER: DOpus_Vamp " VAMP_VERSIONE " (24.12.2026)";
+#define VAMP_VERSIONE "1.1.5"
+static const char vamp_ver[] = "$VER: DOpus_Vamp " VAMP_VERSIONE " (26.12.2026)";
 
 /* Registri Apollo (SAGA-doc: "index" -> mappa registri).
    Sono a 16 BIT: leggere un longword a $DFF3FC coinvolge anche $DFF3FE e

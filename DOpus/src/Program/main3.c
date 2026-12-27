@@ -714,6 +714,7 @@ int state,workbench;
 
 void busy()
 {
+    if (!Window) return;        /* PORT 1.1.5: DOpus ridotto ad AppIcon, comando da fuori */
     if (!(status_flags&STATUS_BUSY)) {
         size_gadgets[0].GadgetType=GTYP_BOOLGADGET;
         size_gadgets[1].GadgetType=GTYP_BOOLGADGET;
@@ -730,6 +731,7 @@ void busy()
 
 void unbusy()
 {
+    if (!Window) return;        /* PORT 1.1.5 */
     if (status_flags&STATUS_BUSY) {
         struct Message *msg;
 

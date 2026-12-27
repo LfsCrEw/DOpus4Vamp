@@ -654,6 +654,7 @@ void agent_do_cd(void *);          /* PORT (12/11/26): bus v2 */
 void agent_do_active(void *);
 void agent_esegui(void);
 void agent_kick(void);
+void agent_icona(int);             /* PORT 1.1.5 */
 int  agent_e_suo(struct dopushotkey *);
 int  agent_close_viewers(void);
 int  agent_enabled(void);
@@ -759,3 +760,20 @@ LONG annulla_commento(char *, char *);
 LONG annulla_protezione(char *, ULONG);
 void annulla_cartella(char *);
 void annulla_esegui(void);
+
+/* PORT 1.1.5 (26/12/26): tasti.c (pannelli di pulsanti), menuvamp.c, playfuori.c */
+struct TastoDati;
+void tasti_apri(char *nome);
+void tasti_avvio(void);
+void tasti_mostra(void);
+int  tasti_nascondi(void);
+void tasti_a_icona(int si);
+struct Window *tasti_sotto(int,int);
+void tasti_lascia(struct Window *,int,int,int,struct Directory *);
+void tasti_esci(void);
+void tasti_bus(void *);
+int  agent_accoda_tasto(struct TastoDati *,char *);
+void agent_accoda_apri(char *);
+int  avvia_modulo_fuori(char *modulo,char *porta,char *arg);
+void nome_schermo(struct Screen *scr,char *out,int max);
+void menuvamp_offri(void);

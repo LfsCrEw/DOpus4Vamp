@@ -20,7 +20,7 @@ static int var_zero(char *nome)
 }
 
 /* nome pubblico dello schermo dove sta DOpus */
-static void nome_schermo(struct Screen *scr,char *out,int max)
+void nome_schermo(struct Screen *scr,char *out,int max)
 {
     struct List *l;
     struct Node *n;
@@ -59,14 +59,16 @@ static struct PlayMsg *nuovo_msg(int cmd)
     return(pm);
 }
 
-static int avvia_player(void)
+/* PORT 1.1.5: anche per DOpus_Tasti. Avvia MODULO in sottofondo e aspetta che
+   apra la sua PORTA. 1 = la porta c'e' */
+int avvia_modulo_fuori(char *modulo,char *porta,char *arg)
 {
     char funcpath[256];
     BPTR seg,in,out;
     int a;
 
-    if (!FindSystemFile("DOpus_Play",funcpath,256,SYSFILE_MODULE)) {
-        dtrace("PLAY: modulo DOpus_Play non trovato\n");
+    if (!FindSystemFile(modulo,funcpath,256,SYSFILE_MODULE)) {
+        dtrace("MODULO non trovato: "); dtrace(modulo); dtrace("\n");
         return(0);
     }
     if (!(seg=LoadSeg((CONST_STRPTR)funcpath))) return(0);
@@ -75,12 +77,12 @@ static int avvia_player(void)
     /* NP_Cli: senza CLI l'avvio del C aspetterebbe il messaggio del Workbench */
     if (!in || !out || !CreateNewProcTags(NP_Seglist,(Tag)seg,
                           NP_FreeSeglist,TRUE,
-                          NP_Name,       (Tag)PLAY_PORTA,
+                          NP_Name,       (Tag)modulo,
                           NP_StackSize,  16384,
                           NP_Priority,   1,
                           NP_Cli,        TRUE,
-                          NP_Arguments,  (Tag)"\n",
-                          NP_CommandName,(Tag)PLAY_PORTA,
+                          NP_Arguments,  (Tag)arg,
+                          NP_CommandName,(Tag)modulo,
                           NP_Input,      (Tag)in,
                           NP_Output,     (Tag)out,
                           NP_WindowPtr,  -1,
@@ -88,17 +90,17 @@ static int avvia_player(void)
         if (in) Close(in);
         if (out) Close(out);
         UnLoadSeg(seg);
-        dtrace("PLAY: CreateNewProc fallita\n");
+        dtrace("MODULO: CreateNewProc fallita\n");
         return(0);
     }
     for (a=0;a<200;a++) {                       /* 4 secondi al massimo */
         struct MsgPort *p;
 
-        Forbid(); p=FindPort((CONST_STRPTR)PLAY_PORTA); Permit();
+        Forbid(); p=FindPort((CONST_STRPTR)porta); Permit();
         if (p) return(1);
         Delay(1);
     }
-    dtrace("PLAY: il player non risponde\n");
+    dtrace("MODULO: non risponde\n");
     return(0);
 }
 
@@ -122,7 +124,7 @@ int play_fuori(char *path,int loop,int primo)
         pm->shine=vis.vi_shine; pm->shadow=vis.vi_shadow;
         pm->penne=1;
     }
-    if (consegna(pm) || (avvia_player() && consegna(pm))) return(1);
+    if (consegna(pm) || (avvia_modulo_fuori("DOpus_Play",PLAY_PORTA,"\n") && consegna(pm))) return(1);
     FreeVec(pm);
     return(0);
 }

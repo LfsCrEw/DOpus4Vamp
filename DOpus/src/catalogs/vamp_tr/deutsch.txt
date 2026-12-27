@@ -354,3 +354,125 @@ VS_USCITA_DOPUS	auf dem DOpus-Schirm
 VS_G_USCITAWB	_Workbench
 VS_G_USCITADOPUS	DOpu_s
 VS_P_USCITA	Für Knöpfe, die asynchron laufen, und für NewCLI. Ein Knopf mit Workbench nach vorn geht immer auf die Workbench.
+VS_MV_TUTTO	Ihre Konfiguration hat kein Menü für die\nFunktionen der Vampire Edition\n(Vampire Center, AgenteIA, Undo,\nEnter archive, Button panel).\n\nEin Menü "Vampire Mods" hinzufügen?\nSonst ändert sich nichts. Beim Beenden\nfragt DOpus, ob es gespeichert wird.
+VS_MV_PANNELLO	Neu in 1.1.5: Knopf-Felder in eigenem Fenster.\n"Button panel" in das Menü einfügen,\nin dem Vampire Center steht?
+VS_MV_SI	Hinzufügen
+VS_MV_NO	Nein, nicht mehr fragen
+VT_NOSALVA	Kann nicht schreiben:\n%s
+VT_NODOPUS	Directory Opus läuft nicht.
+VT_AMANO	Dieses Modul wird von Directory Opus gestartet:\nbenutzen Sie den internen Befehl ButtonPanel.
+VT_NOFIN	Fenster kann nicht geöffnet werden\n(Schirm zu klein oder zu wenig Speicher).
+VT_NOLEGGE	Das Feld "%s" kann nicht geöffnet werden.
+VT_ESISTE	Ein Feld "%s" gibt es schon.
+VT_OCCUPATO	Directory Opus ist beschäftigt: bitte\nspäter noch einmal versuchen.
+VT_ESPORTATO	"%s" ist jetzt eine Knopfbank von DOpus.\nBeim Beenden fragt DOpus, ob sie gespeichert wird.
+VT_MODIFICA	bearbeiten
+VT_M_PANNELLO	Feld
+VT_M_NUOVO	Neu...
+VT_M_APRI	Felder verwalten...
+VT_M_IMPOSTA	Einstellungen...
+VT_M_RIGA	Zeile hinzufügen
+VT_M_MODIFICA	Knöpfe bearbeiten
+VT_M_IMPORTA	Neues Feld aus der DOpus-Bank
+VT_M_ESPORTA	Als DOpus-Bank anlegen
+VT_M_CHIUDI	Schließen
+VT_OK	Ok
+VT_ANNULLA	Abbruch
+VT_COPIA	Kopieren
+VT_INCOLLA	Einfügen
+VT_VUOTA	Leeren
+VT_T_COMANDI	Befehle
+VT_T_APRI	Feld öffnen
+VT_T_PULSANTE	Knopf
+VT_T_PROGRAMMA	Programm wählen
+VT_T_IMPOSTA	Feld-Einstellungen
+VT_T_NUOVO	Neues Feld
+VT_NOME	Name
+VT_FUNZIONE	Funktion
+VT_TASTO	Taste
+VT_STACK	Stack
+VT_PRI	Priorität
+VT_RITARDO	Verzögerung
+VT_TESTO	Text
+VT_SFONDO	Hintergrund
+VT_SINISTRO	Linksklick
+VT_DESTRO	Rechtsklick
+VT_COMANDI	DOpus-Befehle...
+VT_PROGRAMMA	Programm...
+VT_TPRENDI	Taste setzen
+VT_TTOGLI	Keine Taste
+VT_PREMI	Taste drücken
+VT_GRIGLIA	Raster
+VT_LIBERA	frei
+VT_COLONNE	Spalten
+VT_RIGHE	Zeilen
+VT_AVVIO	Zusammen mit DOpus öffnen
+VT_F_ICONA	Automatisch verbergen
+VT_F_CDDEST	CD Ziel
+VT_F_CDSORG	CD Quelle
+VT_F_DOPUSF	Directory Opus nach vorn
+VT_F_TUTTI	Mit allen Dateien
+VT_F_DOPUSUP	Mit DOpus-Startup
+VT_F_SHELLUP	Mit Shell-Startup
+VT_F_NOQUOTE	Keine Anführungszeichen
+VT_F_OUTFILE	Ausgabe in eine Datei
+VT_F_OUTWIN	Ausgabe in ein Fenster
+VT_F_RICORS	Rekursiv in Verzeichnisse
+VT_F_RICARICA	Änderungen scannen
+VT_F_SCANDEST	Ziel neu einlesen
+VT_F_SCANSORG	Quelle neu einlesen
+VT_F_ASYNC	Asynchron starten
+VT_F_WBF	Workbench nach vorn
+VT_M_ICONA	Ikonifizieren
+VT_FUORI	Offen bleiben, wenn DOpus ein Icon ist
+VT_RIDOTTO	Ikonifiziert als
+VT_R_BARRA	Titelzeile
+VT_R_ICONA	Workbench-Icon
+VT_L_USATO	Die Schaltfläche "%s" ist schon belegt.
+VT_L_SCELTA	Ersetzen|Datei übergeben|Abbrechen
+VT_E_SICURO	Neue Schaltflächenbank in DOpus\nmit den Schaltflächen von "%s" anlegen?\n\nDie anderen Bänke bleiben unverändert.
+VT_E_SCELTA	Anlegen|Abbrechen
+VT_T_PANNELLI	Schaltflächenfelder
+VT_G_APRI	Öffnen
+VT_G_NUOVO	Neu
+VT_G_CAMBIA	Ändern
+VT_G_CANCELLA	Löschen
+VT_G_SICURO	Das Feld "%s"\nmit allen Schaltflächen löschen?\n\nDas ist endgültig.
+VT_G_SCELTA	Löschen|Abbrechen
+VT_G_NOCANC	Kann nicht gelöscht werden:\n%s
+VT_AG_SOST	Der KI-Agent möchte die Schaltfläche\n"%s"\ndes Feldes "%s" ersetzen.
+VT_AG_TOGLI	Der KI-Agent möchte die Schaltfläche\n"%s"\naus dem Feld "%s" entfernen.
+VT_AG_CANC	Der KI-Agent möchte das Feld\n"%s"\nmit allen Schaltflächen löschen.
+VT_AG_SCELTA	Erlauben|Nein
+VS_AG_C_ASK	Rückfragen
+VS_AG_C_ASK_N	fragt vor dem Ersetzen oder Löschen
+VS_AG_ASKON	Schaltflächen: der Agent fragt dich zuerst
+VS_AG_ASKOFF	Schaltflächen: freie Hand für den Agenten, keine Fragen
+VT_CODICI	Button-Befehle...
+VT_T_CODICI	Button-Befehle
+VT_C_METTI	Einfügen
+VT_C_01	erster gewählter Eintrag, mit Pfad
+VT_C_02	alle gewählten Einträge, mit Pfad
+VT_C_03	erster gewählter Eintrag, nur Name
+VT_C_04	alle gewählten Einträge, nur Namen
+VT_C_05	wie {f}, bleibt aber gewählt
+VT_C_06	wie {F}, bleiben aber gewählt
+VT_C_07	wie {o}, bleibt aber gewählt
+VT_C_08	wie {O}, bleiben aber gewählt
+VT_C_09	Quellverzeichnis (die aktive Liste)
+VT_C_10	Zielverzeichnis (die andere Liste)
+VT_C_11	Quellverzeichnis, danach neu einlesen
+VT_C_12	Zielverzeichnis, danach neu einlesen
+VT_C_13	liest danach nur die Quelle neu ein
+VT_C_14	liest danach nur das Ziel neu ein
+VT_C_15	fragt nach einer Datei
+VT_C_16	fragt nach einer oder mehreren Dateien
+VT_C_17	fragt nach einem Verzeichnis
+VT_C_18	fragt nach einem Zeichensatz
+VT_C_19	fragt einmal nach einem Text
+VT_C_20	fragt jedes Mal nach einem Text
+VT_C_21	eine Variable: Namen vor die } schreiben
+VT_C_22	Name des DOpus-Bildschirms
+VT_C_23	Name des ARexx-Ports von DOpus
+VT_C_24	Ergebnis des letzten ARexx-Befehls
+VT_ANGOLO	Ecke

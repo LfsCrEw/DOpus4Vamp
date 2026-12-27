@@ -95,7 +95,7 @@ D(bug("filetype %s matched\n",type->type));
         file->selected=old;
     }
 
-    if (OpenXADlib())
+    if (!status_iconified && OpenXADlib())      /* PORT 1.1.5: da icona non c'e' una lista dove entrare */
      {
       BPTR fh;
       int len;
@@ -377,6 +377,12 @@ char *source,*dest;
             case FUNC_SCREENNOTIFY:
                 if (!status_iconified && checkwindowquit()) iconify(3,0,0);
                 break;
+            case FUNC_UNICONIFY:        /* PORT 1.1.5: dal pulsante di un pannello */
+                if (status_iconified>0) {
+                    agent_icona(-1);
+                    Signal((struct Task *)main_proc,INPUTSIG_UNICONIFY);
+                }
+                break;
             case FUNC_ICONIFY:
                 if (!status_iconified && checkwindowquit()) iconify(2,0,0);
                 break;
@@ -394,6 +400,12 @@ char *source,*dest;
                 break;
             case FUNC_FLAC:                 /* PORT 1.1.2 (20/12/26) */
                 ahi_flac_interruttore();
+                break;
+            case FUNC_BUTTONPANEL:          /* PORT 1.1.5 (26/12/26) */
+                tasti_apri((rexx && rexx_argcount>0)?rexx_args[0]:NULL);
+                break;
+            case FUNC_OPENFILE:             /* PORT 1.1.5: OpenFile <file>, agent.c */
+                if (rexx && rexx_argcount>0) agent_accoda_apri(rexx_args[0]);
                 break;
             case FUNC_MAKELINK:             /* PORT (13/11/26): da dopus4-os3 4.17 */
                 makelink(rexx);

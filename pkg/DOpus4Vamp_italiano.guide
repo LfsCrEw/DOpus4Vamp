@@ -1,14 +1,15 @@
 @database DOpus4Vamp_italiano.guide
-@$VER: DOpus4Vamp_italiano.guide 1.1.4 (24.12.2026)
+@$VER: DOpus4Vamp_italiano.guide 1.1.5 (26.12.2026)
 @author "Versione Vampire: LfsCrew"
 @wordwrap
 
 @node Main "Directory Opus 4 Vampire Edition"
 
-             @{b}Directory Opus 4 - Vampire Edition 1.1.4@{ub}
+             @{b}Directory Opus 4 - Vampire Edition 1.1.5@{ub}
 
     @{" Introduzione        " link Intro}  che cos'e' questa versione
     @{" Installazione       " link Install}  con l'Installer o a mano
+    @{" Novita' della 1.1.5" link New115}  pannelli di pulsanti, menu...
     @{" Novita' della 1.1.4" link New114}  A6000, fumetti, finestre comandi...
     @{" Novita' della 1.1.2" link New112}  mini player, FLAC, OGG...
     @{" Novita' della 1.1.1" link New111}  streaming, MP3, tastiera...
@@ -27,6 +28,87 @@
     @{" File                " link Files}  cosa va dove
     @{" Licenza e crediti   " link License}
 
+@endnode
+
+@node New115 "Novita' della 1.1.5"
+@{b}Novita' della 1.1.5@{ub}
+
+@{b}Pannelli di pulsanti@{ub}
+  * Nuovo comando interno @{b}ButtonPanel@{ub}: pannelli di pulsanti in piu', in
+    finestre a parte, accanto a DOpus. Nel menu "Vampire Mods" e' la voce
+    "Button panel"; "*ButtonPanel Nome" apre subito quel pannello.
+  * I pulsanti sono come quelli di DOpus: nome, colori, una funzione col clic
+    sinistro e una col destro, tasto, flag, stack, priorita', ritardo.
+  * La griglia la scegli tu: 4 x 4, 8 x 8, 2 x 10 o quante colonne e righe
+    vuoi; "Aggiungi una riga" per averne altre, con la barra di
+    scorrimento. La finestra si ridimensiona.
+  * Clic su un posto vuoto, o Shift (Maiuscole) + clic su un pulsante, per
+    modificarlo. "Comandi DOpus" elenca i comandi interni, "Programma"
+    sceglie un file. "Svuota" e Ok toglie il pulsante.
+  * "Comandi bottone" (accanto a "Comandi DOpus") apre l'elenco dei codici
+    da usare in una funzione, con la spiegazione: {f} il primo file
+    selezionato, {F} tutti, {d} il cassetto destinazione, {Rf} chiede un
+    file... Doppio clic e il codice entra dov'e' il cursore; la finestra
+    resta aperta per metterne altri.
+  * Ogni pulsante puo' fare due cose: una col clic sinistro e una col destro.
+    Nella finestra di modifica "Clic sinistro / Clic destro" cambia lato;
+    Shift (Maiuscole) + clic destro su un pulsante la apre gia' sul lato
+    destro.
+    L'angolino dice che c'e' una seconda funzione: tieni premuto il destro
+    per leggerne il nome, e spostati prima di lasciare per non fare niente.
+    Ogni lato ha i suoi colori. "Angolino" sceglie il colore dell'angolino,
+    "A" (automatico) usa lo sfondo del clic destro, o un altro colore che si
+    veda.
+  * Il menu del pannello e' sulla barra del titolo (sui pulsanti il tasto
+    destro esegue la seconda funzione). Da li': nuovo pannello, un pannello
+    fatto dalla bancata di DOpus, una bancata di DOpus fatta dal pannello.
+  * "Apri insieme a DOpus" (menu o Impostazioni). I pannelli si nascondono
+    quando DOpus diventa un'icona o chiude lo schermo, e tornano con lui
+    (un pulsante che stavi modificando in quel momento non si salva).
+  * "Resta fuori con DOpus a icona" (menu o Impostazioni, per ogni
+    pannello): quel pannello rimane e i suoi pulsanti funzionano; se DOpus
+    aveva uno schermo suo, il pannello passa sul Workbench finche' DOpus
+    non torna. I comandi che lavorano sulle liste non fanno niente, quelli
+    che vogliono un file lo chiedono. Un pulsante UnIconify riapre DOpus.
+  * "Gestisci i pannelli..." nel menu: apri, nuovo, modifica (nome,
+    griglia, opzioni), copia e cancella un pannello. Cancella chiede
+    conferma.
+  * Ogni pannello ha il suo pulsantino "iconifica". Nelle Impostazioni:
+    ridotto a barra del titolo (pulsantino o clic destro per riaprirlo) o
+    a icona sul Workbench.
+  * Trascina qualcosa su un pulsante e si imposta da solo: un cassetto si
+    apre nella lista attiva, un programma si avvia (come dalla sua icona,
+    se ce l'ha), uno script si esegue, ogni altro file si apre come col
+    doppio clic. Dalle liste di DOpus su qualsiasi schermo, o dalle icone
+    del Workbench se il pannello sta sul Workbench. Piu' file riempiono i
+    pulsanti vuoti. Se il pulsante e' gia' usato DOpus chiede: sostituirlo
+    o passargli il file.
+  * Nuovo comando interno OpenFile <file>: come un doppio clic sul file.
+  * Posizione e misura di ogni pannello si salvano sempre, un attimo dopo
+    averlo spostato o ridimensionato; anche il posto della barra.
+  * I pannelli sono testi leggibili: S:DOpusTasti/<nome>.tasti.
+
+@{b}Menu Vampire Mods@{ub}
+  * Se la tua configurazione e' piu' vecchia della Vampire Edition, DOpus
+    chiede una volta se aggiungere il menu con Vampire Center, AgenteIA,
+    Undo, Enter archive e Button panel. Il resto non cambia.
+
+@{b}Piccole cose@{ub}
+  * DirectoryOpus -c<configurazione> dalla Shell era ignorato quando era
+    l'ultima parola della riga. Nomi con spazi: -c"Work:Mia dir/Prova".
+  * Con i caratteri piccoli la cornice del cursore copriva parte delle
+    lettere: ora sopra e sotto e' tratteggiata.
+  * ConfigOpus, elenco dei comandi interni: mancavano ButtonPanel,
+    EnterArchive, FLAC e Undo.
+  * Con la traccia accesa i comandi esterni scrivono anche il codice di
+    ritorno.
+
+  * DOpusCmd 1.3: con "panels" e "panel" script e agenti IA leggono,
+    premono e impostano i pulsanti. Per sostituire o cancellare lo chiede
+    prima a te; il nuovo interruttore Conferme di AgenteIA toglie le
+    domande (@{"AgenteIA" link Agent}).
+  * Iconify mandato da DOpusCmd o dal pulsante di un pannello non ferma
+    piu' i comandi successivi finche' DOpus non si riapre a mano.
 @endnode
 
 @node New114 "Novita' della 1.1.4"
@@ -386,7 +468,7 @@ dicono quando girano su un'altra macchina.
   - se copiare DOpusCmd e DOpusRT in C:.
 
 dopus4vamp.library viene sempre copiata in LIBS: (se ne hai gia' una piu'
-recente, l'Installer la tiene). @{b}La 1.1.4 ha bisogno della libreria
+recente, l'Installer la tiene). @{b}La 1.1.5 ha bisogno della libreria
 22.20@{ub}. La tua configurazione S:DirectoryOpus.CFG non viene mai
 toccata: quella di base si installa solo se non ne hai nessuna.
 
@@ -514,12 +596,33 @@ DOpus occupato o con un requester aperto):
   key "<titolo>" <tasto>       un tasto: lettera, esc, return, tab, space, del
   waitwin "<titolo>" [ms] [gone]  aspetta che una finestra compaia (o sparisca)
 
+@{b}Pannelli di pulsanti@{ub} (1.1.5, DOpusCmd 1.3):
+
+  panels                       tutti i pannelli e il loro stato
+  panel "<nome>"               i suoi pulsanti: posto, nome, funzione
+  panel "<nome>" press <pulsante> [right]
+  panel "<nome>" add <percorso> [nome]
+  panel "<nome>" set <pulsante|+> <nome> <funzione> [right]
+  panel "<nome>" move <pulsante> <posto>
+  panel "<nome>" color <pulsante> <testo> <sfondo> [right]
+  panel "<nome>" clear <pulsante>
+  panel "<nome>" new [colonne] [righe]
+  panel "<nome>" open | close | iconify | delete | rename <nuovo>
+  panel "<nome>" option startup|stay on|off
+
+<pulsante> e' il suo nome o #posto (1 = in alto a sinistra); + e' il primo
+posto vuoto. Dentro "..." le virgolette si scrivono *", come in AmigaDOS. Sostituire, togliere e
+cancellare lo chiedono prima a te sull'Amiga. L'interruttore Conferme di
+AgenteIA (ENV:DOpusAgentAsk = 0) toglie le domande: l'agente ha mano libera
+e non si torna indietro. Per cambiare e premere serve l'interruttore dell'agente acceso,
+per leggere no.
+
 Mentre DOpus mostra un suo requester non risponde alla porta: dopo una
 funzione che puo' chiedere qualcosa usare waitwin / gadgets / click. I
 pulsanti dei requester spesso non hanno testo; quello piu' a destra ha id 0
 (Annulla).
 
-Il modulo @{b}AgenteIA@{ub} mostra lo stato del bus, tre interruttori e un
+Il modulo @{b}AgenteIA@{ub} mostra lo stato del bus, quattro interruttori e un
 log, e salva un prompt gia' pronto che spiega tutto questo a un'IA.
 @endnode
 
@@ -624,7 +727,8 @@ blocco del sistema. Le tracce sono spente di serie e non scrivono niente.
   Libs/dopus4vamp.library  va in LIBS:
   Modules/                 ConfigOpus, DOpus_Disk, DOpus_Icon, DOpus_Print,
                            DOpus_Vamp (Vampire Center), DOpus_AgenteIA,
-                           DOpus_Play (mini player)
+                           DOpus_Play (mini player),
+                           DOpus_Tasti (pannelli di pulsanti)
   C/                       DOpusRT, DOpusCmd, WavPlay
   S/                       file di aiuto
   Catalogs/<lingua>/       cataloghi

@@ -1,6 +1,6 @@
 #!/bin/sh
 # make-package.sh - PORT ADDITION (11/11/26, aggiornato 13/11/26 per la 1.0)
-# Pacchetto di Directory Opus 4 Vampire Edition 1.1.4 (24/12/26).
+# Pacchetto di Directory Opus 4 Vampire Edition 1.1.5 (26/12/26).
 #
 #   tools/pkg/make-package.sh            (dalla cartella DOpus4-GCC)
 #
@@ -28,6 +28,9 @@ P=$OUT/DOpus4Vamp
 ICO="python3 -I $ROOT/tools/pkg/mkicon.py"
 MV="SYS:Utilities/MultiView"
 
+# PORT 1.1.5: testi troppo lunghi = l'Installer non parte (27/12/26)
+python3 -I "$ROOT/tools/pkg/controlla-install.py" "$ROOT/pkg/Install"
+
 ./build-gcc.sh > /dev/null
 ./build-catalogs.sh > /dev/null
 
@@ -43,7 +46,7 @@ cp "$PROG"                   "$P/Program/"
 LIB=$ROOT/build/libreria-22.20/dopus4vamp.library
 [ -f "$LIB" ] || LIB=$B/dopus4vamp.library
 cp "$LIB"                    "$P/Program/Libs/dopus4vamp.library"
-for m in ConfigOpus DOpus_Disk DOpus_Icon DOpus_Print DOpus_Vamp DOpus_AgenteIA DOpus_Play; do
+for m in ConfigOpus DOpus_Disk DOpus_Icon DOpus_Print DOpus_Vamp DOpus_AgenteIA DOpus_Play DOpus_Tasti; do
     cp "$B/$m" "$P/Program/Modules/"
 done
 for c in DOpusRT DOpusCmd WavPlay; do cp "$B/$c" "$P/Program/C/"; done

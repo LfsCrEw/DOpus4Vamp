@@ -279,14 +279,25 @@ kprintF("beepwave: %lx\n",beepwave);
                 char token[256];
                 int t=0;
 
-                while (*p2==' ' || *p2=='\t') ++p2;
+                /* PORT 1.1.5: la riga di comando finisce con un "a capo": prima
+                   restava attaccato all'ultima parola (-cT:Prova cercava
+                   "T:Prova\n.CFG", e senza opzioni la cartella d'avvio era "\n") */
+                while (*p2==' ' || *p2=='\t' || *p2=='\n' || *p2=='\r') ++p2;
                 if (!*p2) break;
                 if (*p2=='"') {
                     ++p2;
-                    while (*p2 && *p2!='"' && t<255) token[t++]=*p2++;
+                    while (*p2 && *p2!='"' && *p2!='\n' && t<255) token[t++]=*p2++;
                     if (*p2=='"') ++p2;
                 }
-                else while (*p2 && *p2!=' ' && *p2!='\t' && t<255) token[t++]=*p2++;
+                else while (*p2 && *p2!=' ' && *p2!='\t' && *p2!='\n' && *p2!='\r' && t<255) {
+                    /* PORT 1.1.5: -c"Work:Mia cartella/Prova" */
+                    if (*p2=='"') {
+                        ++p2;
+                        while (*p2 && *p2!='"' && *p2!='\n' && t<255) token[t++]=*p2++;
+                        if (*p2=='"') ++p2;
+                    }
+                    else token[t++]=*p2++;
+                }
                 token[t]=0;
                 if (!token[0]) continue;
 
@@ -294,7 +305,7 @@ kprintF("beepwave: %lx\n",beepwave);
                     switch (token[1]) {
                         case 'i': iconstart=1; break;
                         case 'b': iconstart=2; break;
-                        case 'c': LStrnCpy(str_config_basename,&token[2],256); break;
+                        case 'c': LStrnCpy(str_config_basename,&token[2],255); break;
                         case 'B': resta_dietro=1; break;   /* PORT (13/11/26, da 4.17): BEHINDWB */
                         case 'g': ck=0; break;
                         case 'q': status_flags|=STATUS_IANSCRAP; break;
@@ -318,7 +329,7 @@ kprintF("beepwave: %lx\n",beepwave);
             toolarray=(char **)user_appicon/*dobj*/->do_ToolTypes;
             if ((s=(char *)FindToolType(toolarray,"ICONSTART")))   iconstart=atoi(s);
             if ((s=(char *)FindToolType(toolarray,"BUTTONSTART"))) iconstart=atoi(s)?2:iconstart;
-            if ((s=(char *)FindToolType(toolarray,"CONFIGFILE")))  LStrnCpy(str_config_basename,s,256);
+            if ((s=(char *)FindToolType(toolarray,"CONFIGFILE")))  LStrnCpy(str_config_basename,s,255);
             if (FindToolType((CONST_STRPTR *)toolarray,(CONST_STRPTR)"BEHINDWB")) resta_dietro=1;   /* PORT (13/11/26, da 4.17) */
             if ((s=(char *)FindToolType(toolarray,"CHECK")))       ck=atoi(s);
             if (FindToolType((STRPTR *)toolarray,"FORCEOPENXFD"))  xfdMasterBase = (struct xfdMasterBase *)OpenLibrary("xfdmaster.library",38);
@@ -672,6 +683,8 @@ kprintF("beepwave: %lx\n",beepwave);
     }
     dopus_avviato=1;      /* PORT 1.1.2: da qui quit() salva le ultime cartelle */
     if (!iconstart) unbusy();
+    menuvamp_offri();     /* PORT 1.1.5: menu "Vampire Mods" a chi non ce l'ha */
+    tasti_avvio();        /* PORT 1.1.5: pannelli di pulsanti da aprire con DOpus */
 
 /* Add some test big files to the tree */
 /*      {
@@ -1596,6 +1609,7 @@ tryfonts:
     /* PORT 1.1: misura con cui si e' disegnato (doidcmp.c, IDCMP_NEWSIZE) */
     if (Window) { dopus_disegno_w=Window->Width; dopus_disegno_h=Window->Height; }
     dopus_da_newsize=0;
+    if (Window && dopus_avviato) tasti_mostra();   /* PORT 1.1.5: tornano i pannelli */
     dtrace("== SetUp fine\n");        /* PORT: traccia */
     return(1);
 }
@@ -1835,7 +1849,7 @@ void allocdragbuffers()
     }
 
     InitBitMap(&drag_bob_bitmap,drag_sprite.Depth,drag_sprite.Width*16,drag_sprite.Height);
-    for (a=0;a<drag_sprite.Depth;a++) {
+    for (a=0;a<drag_sprite.Depth && a<8;a++) {      /* PORT 1.1.5: a 16 bit usciva da Planes[8] */
         drag_bob_bitmap.Planes[a]=
             drag_bob_buffer+(RASSIZE(drag_sprite.Width*16,drag_sprite.Height)*a);
     }

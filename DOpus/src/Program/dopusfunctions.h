@@ -309,6 +309,8 @@ enum functionnums {
     FUNC_COMMENTREC,        /* PORT 1.1.1 (30/11/26): Comment anche dentro le cartelle */
     FUNC_MP3,               /* PORT 1.1.1 (30/11/26): MP3 con mpega.library acceso/spento */
     FUNC_FLAC               /* PORT 1.1.2 (20/12/26): FLAC con flacdec.library acceso/spento */
+    ,FUNC_BUTTONPANEL       /* PORT 1.1.5 (26/12/26): pannello di pulsanti esterno (DOpus_Tasti) */
+    ,FUNC_OPENFILE          /* PORT 1.1.5: apre un file come il doppio clic */
 };
 
 

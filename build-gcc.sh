@@ -159,7 +159,7 @@ $CC $CFLAGS $INC -I$SRC/Program -I$SRC/port -c $SRC/port/gui1992.c -o $OUT/obj/g
 $CC -m68020 -o $OUT/DOpus_AgenteIA $OUT/obj/ag_main.o $OUT/obj/gui1992.o $OUT/obj/port_trace.o $OUT/obj/port_vloc.o $OUT/obj/port_amigent.o -lamiga
 
 echo "== DOpusCmd (bus di sola lettura per l'agente)"
-$CC $CFLAGS $INC -I$SRC/Program -c $SRC/../../tools/DOpusCmd.c -o $OUT/obj/cmd_main.o
+$CC $CFLAGS $INC -I$SRC/Program -I$SRC/port -c $SRC/../../tools/DOpusCmd.c -o $OUT/obj/cmd_main.o
 $CC -m68020 -o $OUT/DOpusCmd $OUT/obj/cmd_main.o $OUT/obj/port_amigent.o -lamiga
 # PORT (13/11/26): MakeDefCfg, scrive la .CFG di default (drive standard)
 $CC $CFLAGS $INC -c $SRC/../../tools/makedefcfg.c -o $OUT/obj/mkdefcfg.o
@@ -180,6 +180,10 @@ $CC -m68020 -o $OUT/DOpus_Vamp $OUT/obj/vm_main.o $OUT/obj/gui1992.o $OUT/obj/po
 echo "== DOpus_Play (mini player in sottofondo, 1.1.2)"
 $CC $CFLAGS $INC -c $SRC/DOpus_Play/DOpus_Play.c -o $OUT/obj/pl_main.o
 $CC -m68020 -o $OUT/DOpus_Play $OUT/obj/pl_main.o $OUT/obj/ag_ahiaudio.o $OUT/obj/port_arnecanali.o $OUT/obj/port_ammx_uso.o $OUT/obj/a_ammx080.o $OUT/obj/port_trace.o $OUT/obj/port_dopustrace.o $OUT/obj/port_vloc.o -lamiga
+
+echo "== DOpus_Tasti (pannelli di pulsanti in finestre a parte, 1.1.5)"
+$CC $CFLAGS $INC -I$SRC/port -c $SRC/DOpus_Tasti/DOpus_Tasti.c -o $OUT/obj/ta_main.o
+$CC -m68020 -o $OUT/DOpus_Tasti $OUT/obj/ta_main.o $OUT/obj/port_appunti.o $OUT/obj/port_trace.o $OUT/obj/port_dopustrace.o $OUT/obj/port_vloc.o -lamiga
 
 echo "== link eseguibile"
 $CC -m68020 -o $OUT/DirectoryOpus $OUT/obj/p_*.o $OUT/obj/port_*.o \

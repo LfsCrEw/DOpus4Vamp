@@ -605,8 +605,8 @@ void init_strings()
 
     for (a=0;a<3;a++) separatenames[a]=cfg_string[STR_SEP_MIX_FILES+a];
 
-    for (a=0;a<99;a++) commandlist[a]=cfg_string[func_list_items[a]];   /* PORT 1.1.1: 99 voci in data.c (prima ne restava fuori una: Version) */   /* PORT (13/11/26): 93 -> 96 */
-    commandlist[99]=NULL;
+    for (a=0;a<103;a++) commandlist[a]=cfg_string[func_list_items[a]];   /* PORT 1.1.5: 103 voci; 1.1.1: 99 voci in data.c (prima ne restava fuori una: Version) */   /* PORT (13/11/26): 93 -> 96 */
+    commandlist[103]=NULL;
 
     for (a=0;a<16;a++) arglist[a]=cfg_string[STR_COMMANDSEQ_DESTINATION+a];
     arglist[16]=cfg_string[STR_COMMANDSEQ_VARIABLE];

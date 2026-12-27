@@ -2512,3 +2512,24 @@ MP3           -  MP3-Wiedergabe an/aus
 STR_OP_GENERAL_NONAMEBALLOON
 Keine Blase bei gekürzten Namen
 ;No balloon on cut names
+;
+STR_FUNCTIONLIST_BUTTONPANEL
+ButtonPanel   -  Feld mit eigenen Knöpfen
+;ButtonPanel   -    Panel of extra buttons
+;
+STR_FUNCTIONLIST_ENTERARCHIVE
+EnterArchive  -   Archiv wie Ordner zeigen
+;EnterArchive  -  Enter selected archive
+;
+STR_FUNCTIONLIST_FLAC
+FLAC          -  FLAC-Wiedergabe an/aus
+;FLAC          - Switch FLAC playing on/off
+;
+STR_FUNCTIONLIST_UNDO
+Undo          -  Letzte Aktion rückgängig
+;Undo          -   Undo last operation
+;
+STR_FUNCTIONLIST_OPENFILE
+OpenFile      - Datei öffnen (Doppelklick)
+;OpenFile      - Open a file (double-click)
+;

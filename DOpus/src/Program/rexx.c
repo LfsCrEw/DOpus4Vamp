@@ -34,6 +34,7 @@ the existing commercial status of Directory Opus 5.
 #define MAXRXOUTSTANDING 300
 #define RXERRORIMGONE 100
 #define RXERRORNOCMD 30
+#include "tastiporta.h"   /* PORT 1.1.5 */
 
 static struct RexxMsg *oldrxmsg;
 static int rexx_closing;
@@ -117,6 +118,9 @@ int allfuncs;
                 case DOPUSMSG_AGENT_ACTIVE:
                     if (agent_enabled())
                         agent_do_active((struct AgentActive *)dopusmsg->data);
+                    break;
+                case DOPUSMSG_TASTI:               /* PORT 1.1.5: tasti.c */
+                    tasti_bus(dopusmsg->data);
                     break;
                 case DOPUSMSG_AGENT_CLOSEVIEWERS:
                     if (dopusmsg->data && agent_enabled())

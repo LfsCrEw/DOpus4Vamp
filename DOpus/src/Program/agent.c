@@ -7,6 +7,7 @@
  */
 #include "dopus.h"
 #include <dopus/agent.h>
+#include "tastiporta.h"
 
 static void agent_copy(char *dst, const char *src, int max)
 {
@@ -23,6 +24,8 @@ static char agent_lastfunc[64];
 /* PORT (12/11/26): stato della coda dei comandi (vedi agent_esegui) */
 static int   agent_testa = 0, agent_n = 0, agent_occupato = 0;
 static ULONG agent_seq_dato = 0, agent_seq_fatto = 0;
+static ULONG agent_seq_ora = 0;            /* quello in esecuzione */
+static int   agent_fermo = 0;              /* DOpus sta tornando dall'icona: la coda aspetta */
 
 void agent_fill_status(void *arg)
 {
@@ -34,7 +37,8 @@ void agent_fill_status(void *arg)
     st->version      = AGENT_VERSION;
     st->active_window= data_active_window;
     /* v2: occupato anche finche' c'e' qualcosa in coda o in esecuzione */
-    st->busy         = ((status_flags & STATUS_BUSY) || agent_n > 0 || agent_occupato) ? 1 : 0;
+    /* 1.1.5: da icona STATUS_BUSY puo' essere rimasto dal comando Iconify */
+    st->busy         = ((!status_iconified && (status_flags & STATUS_BUSY)) || agent_n > 0 || agent_occupato) ? 1 : 0;
     st->queued       = agent_n + (agent_occupato ? 1 : 0);
     st->seq_done     = agent_seq_fatto;
     st->seq_last     = agent_seq_dato;
@@ -195,11 +199,16 @@ void agent_do_select(void *arg)
 #define AQ_FUNC      1
 #define AQ_CD        2
 #define AQ_ACTIVE    3
+#define AQ_APRI      5       /* PORT 1.1.5: OpenFile, come un doppio clic */
+#define AQ_TASTO     4       /* PORT 1.1.5: pulsante di un pannello (tasti.c) */
 
 struct agent_voce {
     int   tipo, win;
     ULONG seq;
     char  testo[256];
+    char  nome[TASTO_NOME];         /* AQ_TASTO */
+    struct dopusfuncpar par;        /* AQ_TASTO */
+    char  file[256];                /* AQ_TASTO: file lasciato sul pulsante */
 };
 
 static struct agent_voce agent_coda[AGENT_CODA];
@@ -210,10 +219,26 @@ static struct dopushotkey agent_hotkey;    /* solo un segnaposto riconoscibile *
    (un tasto rapido dell'utente puo' occuparlo: si riprova dopo di lui) */
 void agent_kick(void)
 {
-    if (agent_n > 0 && !agent_occupato && !dopus_globalhotkey) {
+    if (agent_n > 0 && !agent_occupato && !agent_fermo && !dopus_globalhotkey) {
         dopus_globalhotkey = &agent_hotkey;
         Signal((struct Task *)main_proc, INPUTSIG_HOTKEY);
     }
+}
+
+/* PORT 1.1.5 (27/12/26): da iconify(). Mandata dalla coda (func "*Iconify", o un
+   pulsante di un pannello), iconify() torna solo quando DOpus si riapre: senza
+   questo il comando restava "in corso" e la coda ferma, UnIconify compreso.
+   1 = icona pronta, 0 = finestra riaperta, -1 = UnIconify: i comandi dopo
+   aspettano la finestra (cd e active da icona andrebbero persi). */
+void agent_icona(int come)
+{
+    agent_fermo = (come < 0);
+    if (come > 0 && agent_occupato) {
+        agent_seq_fatto = agent_seq_ora;
+        agent_occupato = 0;
+        status_flags &= ~STATUS_FROMHOTKEY;
+    }
+    agent_kick();
 }
 
 int agent_e_suo(struct dopushotkey *h)
@@ -230,6 +255,7 @@ static ULONG agent_accoda(int tipo, int win, const char *testo, int max)
     v = &agent_coda[(agent_testa + agent_n) % AGENT_CODA];
     v->tipo = tipo;
     v->win  = win;
+    v->nome[0] = v->file[0] = 0;
     for (i = 0; testo && i < max && i < (int)sizeof(v->testo) - 1 && testo[i]; i++)
         v->testo[i] = testo[i];
     v->testo[i] = 0;
@@ -245,6 +271,35 @@ static ULONG agent_accoda(int tipo, int win, const char *testo, int max)
     return v->seq;
 }
 
+/* PORT 1.1.5: un pulsante di un pannello esterno, coi suoi flag, stack... */
+int agent_accoda_tasto(struct TastoDati *t, char *file)
+{
+    struct agent_voce *v;
+
+    if (agent_n >= AGENT_CODA || !t->func[0]) return 0;
+    v = &agent_coda[(agent_testa + agent_n) % AGENT_CODA];
+    v->par.which = t->which;
+    v->par.stack = (t->stack >= 4000) ? t->stack : 4000;
+    v->par.key   = t->key;
+    v->par.qual  = t->qual;
+    v->par.type  = t->type;
+    v->par.pri   = t->pri;
+    v->par.delay = t->delay;
+    /* agent_accoda() puo' solo armare il segnale: si esegue piu' tardi, dal
+       ciclo principale, quindi il nome si puo' scrivere dopo */
+    if (!agent_accoda(AQ_TASTO, 0, t->func, sizeof(v->testo) - 1)) return 0;
+    agent_copy(v->nome, t->nome, TASTO_NOME);
+    if (file) agent_copy(v->file, file, sizeof(v->file));
+    return 1;
+}
+
+/* comando interno OpenFile: in coda, cosi' parte dal ciclo principale come un
+   doppio clic vero e non dentro un altro comando */
+void agent_accoda_apri(char *file)
+{
+    if (file && file[0]) agent_accoda(AQ_APRI, 0, file, 255);
+}
+
 /* esegue il primo comando in coda: chiamata dal ciclo principale quando il
    tasto rapido arrivato e' il nostro (doidcmp.c, main11.c) */
 void agent_esegui(void)
@@ -256,6 +311,7 @@ void agent_esegui(void)
     agent_testa = (agent_testa + 1) % AGENT_CODA;
     agent_n--;
     agent_occupato = 1;
+    agent_seq_ora = v.seq;
 
     switch (v.tipo) {
         case AQ_FUNC: {
@@ -273,6 +329,45 @@ void agent_esegui(void)
             status_flags &= ~STATUS_FROMHOTKEY;
             break;
         }
+        case AQ_TASTO:
+            /* come un clic su un pulsante di DOpus (doidcmp.c). Se intanto
+               DOpus e' diventato un'icona, come un tasto rapido */
+            if (status_iconified) {
+                /* gli stessi flag dei tasti rapidi (main11.c): iconificare di
+                   nuovo o rileggere le liste qui non si puo' */
+                v.par.which &= FLAG_OUTWIND | FLAG_NOQUOTE | FLAG_SHELLUP | FLAG_DOPUSUP;
+                v.par.which |= FLAG_ASYNC;
+                if (v.par.which & FLAG_OUTWIND) v.par.which |= FLAG_WB2F;
+                status_flags |= STATUS_FROMHOTKEY;
+            }
+            if (v.file[0]) {
+                /* come un'icona lasciata su un pulsante (doidcmp.c) */
+                strcpy(func_external_file, v.file);
+                if (func_external_file[strlen(func_external_file) - 1] == ':')
+                    TackOn(func_external_file, "Disk.info", 256);
+                if (!CheckExist(func_external_file, NULL)) StrConcat(func_external_file, ".info", 256);
+            }
+            dofunctionstring(v.testo, v.nome, NULL, &v.par);
+            func_external_file[0] = 0;
+            status_flags &= ~STATUS_FROMHOTKEY;
+            status_haveaborted = 0;
+            break;
+        case AQ_APRI: {
+            char dir[256], nome[256];
+
+            /* come un'icona lasciata sulla barra di stato (doidcmp.c, main11.c) */
+            strcpy(dir, v.testo);
+            strcpy(nome, BaseName(dir));
+            if (!nome[0]) break;
+            *(BaseName(dir)) = 0;
+            strcpy(func_external_file, v.testo);
+            ftype_doubleclick(dir, nome, 0);
+            func_external_file[0] = 0;
+            if (status_iconified && Window) ModifyIDCMP(Window, ICON_IDCMP);
+            unbusy();
+            status_haveaborted = 0;
+            break;
+        }
         case AQ_CD:
             /* come il trascinamento di un cassetto sulla finestra (doidcmp.c) */
             if (!status_iconified && v.win >= 0 && v.win <= 1) {
@@ -288,7 +383,8 @@ void agent_esegui(void)
     }
 
     agent_occupato = 0;
-    agent_seq_fatto = v.seq;
+    /* se era Iconify, da icona ne sono gia' passati altri: mai indietro */
+    if ((LONG)(v.seq - agent_seq_fatto) > 0) agent_seq_fatto = v.seq;
     agent_kick();                       /* il prossimo, se c'e' */
 }
 

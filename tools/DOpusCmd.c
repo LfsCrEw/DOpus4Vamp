@@ -16,6 +16,7 @@
  *      DOpusCmd click "<titolo>" <n>        preme il pulsante n di quella finestra
  *      DOpusCmd key "<titolo>" <tasto>      un tasto (lettera, esc, return, tab)
  *      DOpusCmd waitwin "<titolo>" [ms] [gone]  aspetta che compaia (o sparisca)
+ *      DOpusCmd panels | panel "<nome>" ... pannelli di pulsanti (1.1.5)
  *
  * PORT (12/11/26): bus v2. I comandi func/cd/active entrano in una CODA
  * ordinata dentro DOpus e ricevono un numero (seq); "-w" aspetta che quel
@@ -57,13 +58,14 @@ struct Library *KeymapBase = NULL;
 
 #include <dopus/dopusmessage.h>
 #include <dopus/agent.h>
+#include "tastiporta.h"
 /* PORT 1.1 (26/11/26): numero di versione per il comando Version */
-static const char vamp_ver[] __attribute__((used)) = "$VER: DOpusCmd 1.2 (20.12.2026)";
+static const char vamp_ver[] __attribute__((used)) = "$VER: DOpusCmd 1.3 (26.12.2026)";
 
 
 #define MAXARGS 8
 
-static char  argbuf[512];
+static char  argbuf[1024];
 static int   argofs;
 static char *args[MAXARGS];
 static int   nargs;
@@ -105,9 +107,20 @@ static void read_args(void)
         start = argofs;
         if (*p == '"') {
             ++p;
-            while (*p && *p != '"' && argofs < (int)sizeof(argbuf) - 2)
+            /* 1.3: *" = virgolette dentro il testo, come in AmigaDOS. Ma "*" da
+               solo resta l'asterisco (select 0 "*"). */
+            while (*p && *p != '"' && argofs < (int)sizeof(argbuf) - 2) {
+                if (p[0] == '*' && p[1] == '"' &&
+                    !(argofs == start && (!p[2] || p[2] == ' ' || p[2] == '\t' || p[2] == '\r' || p[2] == '\n'))) ++p;
                 argbuf[argofs++] = *p++;
+            }
             if (*p == '"') ++p;
+        }
+        else if (*p == '\'') {              /* 1.3: 'Mio "nome"'. Attenzione: la Shell vede lo stesso > < e ; qui dentro */
+            ++p;
+            while (*p && *p != '\'' && *p != '\n' && argofs < (int)sizeof(argbuf) - 2)
+                argbuf[argofs++] = *p++;
+            if (*p == '\'') ++p;
         }
         else while (*p && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n' && argofs < (int)sizeof(argbuf) - 2)
             argbuf[argofs++] = *p++;
@@ -633,6 +646,56 @@ static void do_waitwin(const char *titolo, long maxms, int sparire)
     }
 }
 
+/* ---------------------------------------------- PORT 1.1.5 (26/12/26)
+ * panels | panel <nome> [azione ...]: li serve il modulo DOpus_Tasti, alla sua
+ * porta. Se non gira lo fa partire DOpus ("ButtonPanel *"). */
+static int do_panel(struct MsgPort *port)
+{
+    static struct TastiAgente ta;
+    static struct AgentFunc af;
+    static char pn[32], out[32768];
+    struct MsgPort *reply, *p = NULL;
+    int i, g;
+
+    strcpy(pn, TASTI_PORTA);
+    i = strlen(pn);
+    pn[i] = (char)(g_portname[strlen(g_portname) - 1] - 1);     /* DOPUS.1 -> DOpus_Tasti.0 */
+    pn[i + 1] = 0;
+    if (!(reply = CreateMsgPort())) { put("out of memory\n"); return 20; }
+    ta.m.mn_Node.ln_Type = NT_MESSAGE;
+    ta.m.mn_ReplyPort = reply;
+    ta.m.mn_Length = sizeof(ta);
+    ta.magia = TASTI_MAGIA;
+    ta.cmd = TASTI_AGENTE;
+    for (i = 0; i < nargs && i < 8; i++) ta.arg[i] = args[i];
+    ta.n = i;
+    ta.out = out; ta.max = sizeof(out);
+    for (g = 0; g < 80 && !p; g++) {
+        Forbid();
+        if ((p = FindPort((CONST_STRPTR)pn))) PutMsg(p, &ta.m);
+        Permit();
+        if (p) break;
+        if (!g) {
+            strcpy(af.func, "*ButtonPanel *");
+            af.started = 0;
+            if (!ask(port, DOPUSMSG_AGENT_FUNC, &af) || !af.started) {
+                put("error: panels are not running and DOpus did not start them (agent bus off?)\n");
+                break;
+            }
+        }
+        Delay(5);
+    }
+    if (p) {
+        /* senza limite: puo' esserci una domanda per l'utente */
+        WaitPort(reply);
+        GetMsg(reply);
+        put(out);
+    }
+    else if (g == 80) put("error: the panel module does not answer\n");
+    DeleteMsgPort(reply);
+    return (!p || !strncmp(out, "error", 5)) ? 5 : 0;
+}
+
 static int ha_w(void)
 {
     int i;
@@ -741,6 +804,8 @@ int main(void)
             "     func <function> [-w] | cd <0|1> <path> [-w] | active <0|1> [-w] |\n"
             "     waitidle [ms] | closeviewers | windows | gadgets <title> |\n"
             "     click <title> <n> | key <title> <key> | waitwin <title> [ms] [gone] |\n"
+            "     panels | panel <name> [buttons | press | add | set | move | color | clear |\n"
+            "     new | open | close | iconify | rename | option | delete] |\n"
             "     amigent | inuse <path> | copy|move <src> <dst> [fail|over|skip] | help\n");
         return(10);
     }
@@ -754,8 +819,8 @@ int main(void)
         return(0);
     }
     if (strcmp(cmd, "help") == 0 || strcmp(cmd, "caps") == 0) {
-        put("DOpusCmd 1.2 bus=2\ncommands=status list select func cd active waitidle closeviewers "
-            "windows gadgets click key waitwin amigent inuse copy move help\n");
+        put("DOpusCmd 1.3 bus=2\ncommands=status list select func cd active waitidle closeviewers "
+            "windows gadgets click key waitwin amigent inuse copy move panels panel help\n");
         return(0);
     }
 
@@ -820,6 +885,8 @@ int main(void)
         put("port not found: "); put(portname); put("\n");
         return(10);
     }
+
+    if (strcmp(cmd, "panels") == 0 || (strcmp(cmd, "panel") == 0 && nargs > 1)) return(do_panel(port));
 
     if (win < 0) {
         static struct AgentStatus st;

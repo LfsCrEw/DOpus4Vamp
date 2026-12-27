@@ -37,8 +37,11 @@ It installs next to any other Opus: it uses its own library, `dopus4vamp.library
 **Vampire Center**
 - A module with the state of the machine, diagnostics, audio, picture and AMMX settings, and speed tests of plain 68k code against AMMX. Without a Vampire its parts are switched off.
 
+**Button panels**
+- Extra buttons in windows of their own beside DOpus, as many panels as you like, each with its own grid. Every button has a left click and a right click, each with its own function and colours. Drag a file, a drawer or a program on a button to set it, or pick commands and `{f}`-style codes from explained lists. A panel can open together with DOpus and stay out when DOpus is an icon.
+
 **Command bus**
-- `DOpusCmd` drives DOpus from scripts through its ARexx port: list, select, change drawer, run functions. The AgenteIA module opens the same bus to an AI agent. It is **off** after installation.
+- `DOpusCmd` drives DOpus from scripts through its ARexx port: list, select, change drawer, run functions, read and set the button panels. The AgenteIA module opens the same bus to an AI agent. It is **off** after installation, and the agent asks you before it replaces or deletes a button.
 
 English built in; Italian, German and French complete, more languages in part. No MUI.
 
@@ -143,7 +146,8 @@ Nelle schermate in alto: la prima è la configurazione originale, quella che tro
 
 - **Immagini:** IFF (anche HAM6/HAM8 e 24/32 bit), PNG, JPEG, GIF e ogni altro datatype a colori veri, in finestra sul Workbench o a schermo pieno.
 - **Vampire Center:** stato della macchina, diagnostica, impostazioni di audio, immagini e AMMX, prove di velocità fra codice 68k e AMMX. Senza Vampire le sue parti restano spente.
-- **Bus di comandi:** `DOpusCmd` comanda DOpus dagli script attraverso la porta ARexx. Il modulo AgenteIA apre lo stesso bus a un agente IA. Dopo l'installazione è **spento**.
+- **Pannelli di pulsanti:** altri pulsanti in finestre a parte accanto a DOpus, quanti pannelli vuoi, ognuno con la sua griglia. Ogni pulsante ha un clic sinistro e uno destro, ognuno con la sua funzione e i suoi colori. Trascina un file, un cassetto o un programma su un pulsante per impostarlo, oppure scegli comandi e codici come `{f}` da elenchi con la spiegazione. Un pannello può aprirsi insieme a DOpus e restare fuori quando DOpus è a icona.
+- **Bus di comandi:** `DOpusCmd` comanda DOpus dagli script attraverso la porta ARexx. Il modulo AgenteIA apre lo stesso bus a un agente IA. Legge e imposta anche i pannelli. Dopo l'installazione è **spento**, e l'agente chiede prima di sostituire o cancellare un pulsante.
 
 Inglese incorporato; italiano, tedesco e francese completi, altre lingue in parte. Niente MUI. L'elenco completo delle novità è in [`pkg/DOpus4Vamp.readme`](pkg/DOpus4Vamp.readme).
 

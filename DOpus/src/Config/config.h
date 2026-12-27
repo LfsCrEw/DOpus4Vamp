@@ -561,7 +561,7 @@ extern char
     *arrowtypetxt[3],
     *filetypeactiongadgets[11],
 
-    *commandlist[100],  /* PORT 1.1.1: 99 comandi + NULL */
+    *commandlist[104],  /* PORT 1.1.5: 103 comandi + NULL */
     *arglist[18],
     *classopslist[], // JRZ: was 12
 

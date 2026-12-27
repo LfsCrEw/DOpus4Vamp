@@ -1718,3 +1718,543 @@ VS_P_USCITA
 Per i pulsanti con Esegui asincrono e per NewCLI. Un pulsante con Workbench in primo piano va sempre sul Workbench.
 ;For buttons that run asynchronously and for NewCLI. A button with Workbench to front always goes to the Workbench.
 ;
+VS_MV_TUTTO
+La tua configurazione non ha un menu per\nle funzioni della Vampire Edition\n(Vampire Center, AgenteIA, Undo,\nEnter archive, Button panel).\n\nAggiungo il menu "Vampire Mods"?\nIl resto non cambia. All'uscita DOpus\nchiede se salvarlo.
+;Your configuration has no menu for the\nfunctions of the Vampire Edition\n(Vampire Center, AgenteIA, Undo,\nEnter archive, Button panel).\n\nAdd a "Vampire Mods" menu?\nNothing else changes. When you quit,\nDOpus asks whether to save it.
+;
+VS_MV_PANNELLO
+Novita' della 1.1.5: pannelli di pulsanti in\nuna finestra a parte. Aggiungo "Button panel"\nal menu dove c'e' Vampire Center?
+;New in 1.1.5: button panels in their own window.\nAdd "Button panel" to the menu\nwhere Vampire Center is?
+;
+VS_MV_SI
+Aggiungi
+;Add it
+;
+VS_MV_NO
+No, non chiedere piu'
+;No, don't ask again
+;
+VT_NOSALVA
+Non riesco a scrivere\n%s
+;Cannot write\n%s
+;
+VT_NODOPUS
+Directory Opus non e' avviato.
+;Directory Opus is not running.
+;
+VT_AMANO
+Questo modulo lo avvia Directory Opus:\nusa il comando interno ButtonPanel.
+;This module is started by Directory Opus:\nuse the internal command ButtonPanel.
+;
+VT_NOFIN
+Non riesco ad aprire la finestra\n(schermo piccolo o poca memoria).
+;Cannot open the window\n(screen too small or not enough memory).
+;
+VT_NOLEGGE
+Non riesco ad aprire il pannello "%s".
+;Cannot open the panel "%s".
+;
+VT_ESISTE
+Il pannello "%s" esiste gia'.
+;A panel "%s" already exists.
+;
+VT_OCCUPATO
+Directory Opus e' occupato: riprova\nquando ha finito.
+;Directory Opus is busy: try again\nwhen it has finished.
+;
+VT_ESPORTATO
+"%s" ora e' una bancata di pulsanti di DOpus.\nAll'uscita DOpus chiede se salvarla.
+;"%s" is now a button bank of DOpus.\nWhen you quit, DOpus asks whether to save it.
+;
+VT_MODIFICA
+modifica
+;edit
+;
+VT_M_PANNELLO
+Pannello
+;Panel
+;
+VT_M_NUOVO
+Nuovo...
+;New...
+;
+VT_M_APRI
+Gestisci i pannelli...
+;Manage the panels...
+;
+VT_M_IMPOSTA
+Impostazioni...
+;Settings...
+;
+VT_M_RIGA
+Aggiungi una riga
+;Add a row
+;
+VT_M_MODIFICA
+Modifica i pulsanti
+;Edit the buttons
+;
+VT_M_IMPORTA
+Nuovo pannello dalla bancata di DOpus
+;New panel from the DOpus bank
+;
+VT_M_ESPORTA
+Fanne una bancata di DOpus
+;Make a DOpus bank of it
+;
+VT_M_CHIUDI
+Chiudi
+;Close
+;
+VT_OK
+Ok
+;Ok
+;
+VT_ANNULLA
+Annulla
+;Cancel
+;
+VT_COPIA
+Copia
+;Copy
+;
+VT_INCOLLA
+Incolla
+;Paste
+;
+VT_VUOTA
+Svuota
+;Clear
+;
+VT_T_COMANDI
+Comandi
+;Commands
+;
+VT_T_APRI
+Apri un pannello
+;Open a panel
+;
+VT_T_PULSANTE
+Pulsante
+;Button
+;
+VT_T_PROGRAMMA
+Scegli un programma
+;Choose a program
+;
+VT_T_IMPOSTA
+Impostazioni del pannello
+;Panel settings
+;
+VT_T_NUOVO
+Nuovo pannello
+;New panel
+;
+VT_NOME
+Nome
+;Name
+;
+VT_FUNZIONE
+Funzione
+;Function
+;
+VT_TASTO
+Tasto
+;Key
+;
+VT_STACK
+Stack
+;Stack
+;
+VT_PRI
+Priorita'
+;Priority
+;
+VT_RITARDO
+Ritardo
+;Delay
+;
+VT_TESTO
+Testo
+;Text
+;
+VT_SFONDO
+Sfondo
+;Background
+;
+VT_SINISTRO
+Clic sinistro
+;Left click
+;
+VT_DESTRO
+Clic destro
+;Right click
+;
+VT_COMANDI
+Comandi DOpus...
+;DOpus commands...
+;
+VT_PROGRAMMA
+Programma...
+;Program...
+;
+VT_TPRENDI
+Scegli tasto
+;Set key
+;
+VT_TTOGLI
+Nessun tasto
+;No key
+;
+VT_PREMI
+premi un tasto
+;press a key
+;
+VT_GRIGLIA
+Griglia
+;Grid
+;
+VT_LIBERA
+libera
+;free
+;
+VT_COLONNE
+Colonne
+;Columns
+;
+VT_RIGHE
+Righe
+;Rows
+;
+VT_AVVIO
+Apri insieme a DOpus
+;Open together with DOpus
+;
+VT_F_ICONA
+Auto-iconifica
+;Auto iconify
+;
+VT_F_CDDEST
+CD destinazione
+;CD destination
+;
+VT_F_CDSORG
+CD sorgente
+;CD source
+;
+VT_F_DOPUSF
+DOpus in primo piano
+;DOpus to front
+;
+VT_F_TUTTI
+Processa tutti i file
+;Do all files
+;
+VT_F_DOPUSUP
+Includi file avvio DOpus
+;Include DOpus-Startup
+;
+VT_F_SHELLUP
+Includi file avvio Shell
+;Include Shell-Startup
+;
+VT_F_NOQUOTE
+Nomi senza virgolette
+;No filename quote
+;
+VT_F_OUTFILE
+Output: file
+;Output to file
+;
+VT_F_OUTWIN
+Output: finestra
+;Output window
+;
+VT_F_RICORS
+Directory ricorsiva
+;Recursive directories
+;
+VT_F_RICARICA
+Ricarica ogni file
+;Reload each file
+;
+VT_F_SCANDEST
+Aggiorna destinazione
+;Rescan destination
+;
+VT_F_SCANSORG
+Aggiorna sorgente
+;Rescan source
+;
+VT_F_ASYNC
+Esegui in asincrono
+;Run asynchronously
+;
+VT_F_WBF
+Workbench in primo piano
+;Workbench to front
+;
+VT_M_ICONA
+Iconifica
+;Iconify
+;
+VT_FUORI
+Resta fuori con DOpus a icona
+;Stay open when DOpus is an icon
+;
+VT_RIDOTTO
+Ridotto a
+;Iconified as
+;
+VT_R_BARRA
+barra del titolo
+;title bar
+;
+VT_R_ICONA
+icona sul Workbench
+;Workbench icon
+;
+VT_L_USATO
+Il pulsante "%s" e' gia' usato.
+;The button "%s" is already in use.
+;
+VT_L_SCELTA
+Sostituisci|Passagli il file|Annulla
+;Replace|Give it the file|Cancel
+;
+VT_E_SICURO
+Aggiungo a DOpus una bancata nuova\ncon i pulsanti di "%s"?\n\nLe altre bancate non cambiano.
+;Add a new button bank to DOpus\nwith the buttons of "%s"?\n\nYour other banks do not change.
+;
+VT_E_SCELTA
+Aggiungi|Annulla
+;Add it|Cancel
+;
+VT_T_PANNELLI
+Pannelli di pulsanti
+;Button panels
+;
+VT_G_APRI
+Apri
+;Open
+;
+VT_G_NUOVO
+Nuovo
+;New
+;
+VT_G_CAMBIA
+Modifica
+;Edit
+;
+VT_G_CANCELLA
+Cancella
+;Delete
+;
+VT_G_SICURO
+Cancello il pannello "%s"\ncon tutti i suoi pulsanti?\n\nNon si puo' tornare indietro.
+;Delete the panel "%s"\nand all its buttons?\n\nThis cannot be undone.
+;
+VT_G_SCELTA
+Cancella|Annulla
+;Delete|Cancel
+;
+VT_G_NOCANC
+Non riesco a cancellare\n%s
+;Cannot delete\n%s
+;
+VT_AG_SOST
+L'agente IA vuole sostituire\nil pulsante "%s"\ndel pannello "%s".
+;The AI agent wants to replace\nthe button "%s"\nof the panel "%s".
+;
+VT_AG_TOGLI
+L'agente IA vuole togliere\nil pulsante "%s"\ndel pannello "%s".
+;The AI agent wants to remove\nthe button "%s"\nof the panel "%s".
+;
+VT_AG_CANC
+L'agente IA vuole cancellare\nil pannello "%s"\ncon tutti i suoi pulsanti.
+;The AI agent wants to delete\nthe panel "%s"\nand all its buttons.
+;
+VT_AG_SCELTA
+Permetti|No
+;Allow|No
+;
+VS_PB_T0
+6) PANNELLI DI PULSANTI (DOpus 1.1.5: finestrelle coi pulsanti dell'utente)
+;6) BUTTON PANELS (DOpus 1.1.5: small windows with the user's buttons)
+;
+VS_PB_T1
+   panels                                    tutti i pannelli e il loro stato
+;   panels                                    all panels and their state
+;
+VS_PB_T2
+   panel "<nome>"                            i suoi pulsanti: posto, nome, funzione
+;   panel "<name>"                            its buttons: place, label, function
+;
+VS_PB_T3
+   panel "<nome>" press <pulsante> [right]   come un clic dell'utente
+;   panel "<name>" press <button> [right]     as if the user clicked it
+;
+VS_PB_T4
+   panel "<nome>" add <percorso> [nome]      un pulsante per un file, cassetto o programma
+;   panel "<name>" add <path> [label]         a button for a file, drawer or program
+;
+VS_PB_T5
+   panel "<nome>" set <pulsante|+> <nome> <funzione> [right]   + = primo posto vuoto
+;   panel "<name>" set <button|+> <label> <function> [right]   + = first empty place
+;
+VS_PB_T6
+   panel "<nome>" move <pulsante> <posto> | color <pulsante> <testo> <sfondo> [right] | clear <pulsante>
+;   panel "<name>" move <button> <place> | color <button> <text> <back> [right] | clear <button>
+;
+VS_PB_T7
+   panel "<nome>" new [colonne] [righe] | open | close | iconify | rename <nuovo> | delete
+;   panel "<name>" new [cols] [rows] | open | close | iconify | rename <new> | delete
+;
+VS_PB_T8
+   panel "<nome>" option startup|stay on|off  (stay = resta con DOpus a icona)
+;   panel "<name>" option startup|stay on|off  (stay = remains when DOpus is an icon)
+;
+VS_PB_T9
+   <pulsante> e' il suo nome o #posto (1 = in alto a sinistra). Dentro le virgolette, " si scrive *".
+;   <button> is its label or #place (1 = top left). Inside quotes write *" for a quote.
+;
+VS_PB_TA
+   Sostituire, togliere e cancellare chiedono all'utente sull'Amiga (DOpusCmd aspetta la risposta),
+;   Replacing, clearing and deleting ask the user on the Amiga (DOpusCmd waits for the answer),
+;
+VS_PB_TB
+   a meno che l'utente l'abbia tolto (ENV:DOpusAgentAsk 0). L'interruttore e' suo: non cambiarlo mai.
+;   unless the user turned that off (ENV:DOpusAgentAsk 0). The switch is the user's: never change it.
+;
+VS_AG_C_ASK
+Conferme
+;Confirm
+;
+VS_AG_C_ASK_N
+chiede prima di sostituire o cancellare
+;ask before replacing or deleting buttons
+;
+VS_AG_ASKON
+pulsanti: l'agente chiede prima a te
+;buttons: the agent asks you first
+;
+VS_AG_ASKOFF
+pulsanti: mano libera all'agente, nessuna domanda
+;buttons: free hand for the agent, no questions
+;
+VT_CODICI
+Comandi bottone...
+;Button commands...
+;
+VT_T_CODICI
+Comandi bottone
+;Button commands
+;
+VT_C_METTI
+Inserisci
+;Insert
+;
+VT_C_01
+prima voce selezionata, col percorso
+;first selected entry, with its path
+;
+VT_C_02
+tutte le voci selezionate, col percorso
+;all selected entries, with their paths
+;
+VT_C_03
+prima voce selezionata, solo il nome
+;first selected entry, name only
+;
+VT_C_04
+tutte le voci selezionate, solo i nomi
+;all selected entries, names only
+;
+VT_C_05
+come {f}, ma resta selezionata
+;like {f}, but it stays selected
+;
+VT_C_06
+come {F}, ma restano selezionate
+;like {F}, but they stay selected
+;
+VT_C_07
+come {o}, ma resta selezionata
+;like {o}, but it stays selected
+;
+VT_C_08
+come {O}, ma restano selezionate
+;like {O}, but they stay selected
+;
+VT_C_09
+cassetto sorgente (la lista attiva)
+;source drawer (the active list)
+;
+VT_C_10
+cassetto destinazione (l'altra lista)
+;destination drawer (the other list)
+;
+VT_C_11
+cassetto sorgente, riletto alla fine
+;source drawer, read again when done
+;
+VT_C_12
+cassetto destinazione, riletto alla fine
+;destination drawer, read again when done
+;
+VT_C_13
+rilegge soltanto la sorgente alla fine
+;only reads the source again when done
+;
+VT_C_14
+rilegge soltanto la destinazione alla fine
+;only reads the destination again when done
+;
+VT_C_15
+ti chiede un file
+;asks you for a file
+;
+VT_C_16
+ti chiede uno o piu' file
+;asks you for one or more files
+;
+VT_C_17
+ti chiede un cassetto
+;asks you for a drawer
+;
+VT_C_18
+ti chiede un font
+;asks you for a font
+;
+VT_C_19
+ti chiede un testo, una volta sola
+;asks you for a text, once
+;
+VT_C_20
+ti chiede un testo, ogni volta
+;asks you for a text, every time
+;
+VT_C_21
+una variabile: scrivi il nome prima di }
+;a variable: write its name before the }
+;
+VT_C_22
+nome dello schermo di DOpus
+;name of the DOpus screen
+;
+VT_C_23
+nome della porta ARexx di DOpus
+;name of the DOpus ARexx port
+;
+VT_C_24
+risultato dell'ultimo comando ARexx
+;result of the last ARexx command
+;
+VS_PB_TC
+   In una funzione {f} e' il primo file selezionato, {F} tutti, {o}/{O} solo i nomi, {s} cassetto sorgente, {d} destinazione.
+;   In a function {f} is the first selected file, {F} all, {o}/{O} names only, {s} source, {d} destination drawer.
+;
+VT_ANGOLO
+Angolino
+;Corner
+;

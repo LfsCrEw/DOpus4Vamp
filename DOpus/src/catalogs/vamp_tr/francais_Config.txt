@@ -203,3 +203,8 @@ STR_OP_GENERAL_FORCEQUIT	Ne pas demander avant de quitter
 STR_FUNCTIONLIST_MAKELINK	MakeLink      -             Créer un lien
 STR_OP_GENERAL_MMBSELECTS	Clic milieu sélectionne la liste
 STR_OP_GENERAL_NONAMEBALLOON	Pas de bulle sur les noms coupés
+STR_FUNCTIONLIST_BUTTONPANEL	ButtonPanel   - Panneau de boutons en plus
+STR_FUNCTIONLIST_ENTERARCHIVE	EnterArchive  -    Entrer dans l'archive
+STR_FUNCTIONLIST_FLAC	FLAC          -   Lecture FLAC oui/non
+STR_FUNCTIONLIST_UNDO	Undo          -  Annuler l'opération
+STR_FUNCTIONLIST_OPENFILE	OpenFile      - Ouvrir (double-clic)

@@ -29,6 +29,7 @@ the existing commercial status of Directory Opus 5.
 */
 
 #include "dopus.h"
+#include "trace.h"
 
 void defaultpar(par)
 struct dopusfuncpar *par;
@@ -1236,8 +1237,8 @@ struct function_data *funcdata;
 {
     struct MsgPort *msgport;
     struct Message *msg;
-    char buf[256],buf2[512],portname[50],pubname[140];
-    int wb2f,setcust=0,tnil=0,otemp=0,oldmodes,okayflag=0,bit,flags=0;
+    char buf[256],buf2[512],portname[50],pubname[140],buf2_rc[340];
+    int traccia_rc,wb2f,setcust=0,tnil=0,otemp=0,oldmodes,okayflag=0,bit,flags=0;
 
     if (run>0 && par && funcdata->output_file) {
         flags=par->which;
@@ -1262,6 +1263,13 @@ struct function_data *funcdata;
         else if (flags&FLAG_ASYNC) lsprintf(buf2,"run execute %s",funcdata->scriptname);
         else lsprintf(buf2,"execute %s",funcdata->scriptname);
 
+        /* PORT 1.1.5: con la traccia accesa anche il codice di ritorno
+           dell'ultimo comando. Set e' interno alla Shell e non puo' fallire;
+           la riga si scrive in fondo. Se manca, il comando si e' fermato con
+           un errore (>= FailAt) o non e' ancora finito. */
+        traccia_rc=(TraceLevel()>0 && TraceFileName()[0]);
+        if (traccia_rc) Write(funcdata->output_file,"Set DOpusEsito $RC\n",19);
+
         if (flags&FLAG_OUTWIND) {
             if (par->delay!=0) {
                 lsprintf(buf,"\"%s\" -w %ld \"%s\"\n",
@@ -1274,8 +1282,20 @@ struct function_data *funcdata;
                 lsprintf(buf,"\"%s\" -p %s\n",str_dopusrt_path,portname);
                 Write(funcdata->output_file,buf,strlen(buf));
             }
-            Write(funcdata->output_file,"EndCLI >NIL:\n",13);
         }
+        if (traccia_rc) {
+            /* FailAt: se la traccia e' occupata lo script deve finire lo stesso */
+            char traccia[256];
+
+            LStrnCpy(traccia,(char *)TraceFileName(),255);
+            if (!Strnicmp(traccia,"PROGDIR:",8)) {      /* nella Shell sarebbe un'altra cartella */
+                if (NameFromLock(GetProgramDir(),traccia,200)) TackOn(traccia,(char *)TraceFileName()+8,256);
+                else strcpy(traccia,"NIL:");
+            }
+            lsprintf(buf2_rc,"FailAt 99999\nEcho >>\"%s\" \"CMD: esito $DOpusEsito\"\n",traccia);
+            Write(funcdata->output_file,buf2_rc,strlen(buf2_rc));
+        }
+        if (flags&FLAG_OUTWIND) Write(funcdata->output_file,"EndCLI >NIL:\n",13);
 
         Close(funcdata->output_file); funcdata->output_file=0;
 

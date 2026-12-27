@@ -30,13 +30,14 @@
 #include "amigent.h"   /* PORT 1.1: amigentd 1.5.0 (facoltativo) */
 #include "asl_pos.h"  /* PORT 1.1: finestre ASL ricordate */
 /* PORT 1.1 (26/11/26): numero di versione per il comando Version */
-static const char vamp_ver[] __attribute__((used)) = "$VER: DOpus_AgenteIA 1.1.4 (24.12.2026)";
+static const char vamp_ver[] __attribute__((used)) = "$VER: DOpus_AgenteIA 1.1.5 (26.12.2026)";
 
 
 struct Library *AslBase = NULL;
 
 #include "../port/busporta.h"
 static char *ag_porta = NULL;
+static int   ag_chiede = 1;             /* ENV:DOpusAgentAsk, lo legge DOpus_Tasti */
 static int   ag_agente = 1, ag_async = 1, ag_trace = 0;
 static int   ag_scroll = 0;
 
@@ -272,6 +273,7 @@ static void disegna_contenuto(void)
     }
 
     spunta_led(AG_RIGA_CHK1, S(VS_AG_C_AGENT), ag_agente, S(VS_AG_C_AGENT_N));
+    spunta_led(AG_RIGA_CHKC, S(VS_AG_C_ASK), ag_chiede, S(VS_AG_C_ASK_N));
     spunta_led(AG_RIGA_CHK2, S(VS_AG_C_ASYNC), ag_async, S(VS_AG_C_ASYNC_N));
     spunta_led(AG_RIGA_CHK3, S(VS_AG_C_TRACE), ag_trace, S(VS_AG_C_TRACE_N));
 
@@ -424,6 +426,8 @@ static int prompt_ids[] = {
     VS_PB_35,
     VS_PB_36,
     VS_PB_37,
+    -1,
+    VS_PB_T0, VS_PB_T1, VS_PB_T2, VS_PB_T3, VS_PB_T4, VS_PB_T5, VS_PB_T6, VS_PB_T7, VS_PB_T8, VS_PB_T9, VS_PB_TA, VS_PB_TB, VS_PB_TC,    /* PORT 1.1.5 */
     -2 };
 
 
@@ -491,6 +495,7 @@ int main(int argc, char *argv[])
     TraceInit("dopus_agenteia");
 
     ag_agente = leggi_env_flag("DOpusAgent", 0);   /* PORT (13/11/26): spento di default */
+    ag_chiede = leggi_env_flag("DOpusAgentAsk", 1);
     ag_async  = leggi_env_flag("DOpusAsync", 1);
     ag_trace  = leggi_env_flag("DOpusTrace", 0);
 
@@ -500,7 +505,7 @@ int main(int argc, char *argv[])
     }
 
     gui_sezione(1, AG_RIGA_SEZ1, AG_LARG_SEZ, 13, S(VS_AG_S_INSTALL));
-    gui_sezione(1, AG_RIGA_SEZ2, AG_LARG_SEZ, 9, S(VS_AG_S_PREFS));
+    gui_sezione(1, AG_RIGA_SEZ2, AG_LARG_SEZ, 11, S(VS_AG_S_PREFS));
     gui_sezione(1, AG_RIGA_SEZ3, AG_LARG_SEZ, 6, "Log");
 
     {   /* etichette dei pulsanti nella lingua dell'utente */
@@ -523,6 +528,7 @@ int main(int argc, char *argv[])
 
     /* le spunte devono mostrare le preferenze VERE, non il valore predefinito */
     gui_gadget_stato(AG_CHK_AGENTE, ag_agente);
+    gui_gadget_stato(AG_CHK_CHIEDI, ag_chiede);
     gui_gadget_stato(AG_CHK_ASYNC,  ag_async);
     gui_gadget_stato(AG_CHK_TRACE,  ag_trace);
 
@@ -556,6 +562,12 @@ int main(int argc, char *argv[])
                             ag_agente = (gui_gadget_n(AG_CHK_AGENTE)->Flags & GFLG_SELECTED) ? 1 : 0;
                             scrivi_env("DOpusAgent", ag_agente ? "1" : "0");
                             logmsg(ag_agente ? S(VS_AG_BUSON) : S(VS_AG_BUSRO));
+                            disegna_contenuto();
+                            break;
+                        case AG_CHK_CHIEDI:
+                            ag_chiede = (gui_gadget_n(AG_CHK_CHIEDI)->Flags & GFLG_SELECTED) ? 1 : 0;
+                            scrivi_env("DOpusAgentAsk", ag_chiede ? "1" : "0");
+                            logmsg(ag_chiede ? S(VS_AG_ASKON) : S(VS_AG_ASKOFF));
                             disegna_contenuto();
                             break;
                         case AG_CHK_ASYNC:

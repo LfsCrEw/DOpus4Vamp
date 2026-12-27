@@ -1,17 +1,17 @@
-Short:        DOpus 4 Vampire Edition 1.1.4 (68020+)
+Short:        DOpus 4 Vampire Edition 1.1.5 (68020+)
 Author:       Jonathan Potter, Jacek Rzeuski, Vampire Edition by LfsCrew
 Uploader:     SkIzZoLFs <lfscr3w@gmail.com>
 Type:         util/dopus
-Version:      1.1.4
+Version:      1.1.5
 Replaces:     util/dopus/DOpus4Vamp.lha
 Architecture: m68k-amigaos >= 3.0.0
 Requires:     68020+, OS 3.0+; opt: AHI P96 xadmaster mpega flacdec tremor
 Distribution: Aminet
-Kurz:         DOpus 4 Vampire Edition 1.1.4 (68020+)
+Kurz:         DOpus 4 Vampire Edition 1.1.5 (68020+)
 
 [ENGLISH]
 
-Directory Opus 4 Vampire Edition 1.1.4
+Directory Opus 4 Vampire Edition 1.1.5
 ======================================
 
 The classic two-panel file manager Directory Opus 4 (GPL sources by
@@ -28,9 +28,82 @@ name "4 Vampire Edition" instead of a 4.1x number.
 It installs next to any other Opus: it uses its own library,
 dopus4vamp.library, and never touches dopus.library.
 
-This is version 1.1.4. There is ONE package: it runs on every 68020+
+This is version 1.1.5. There is ONE package: it runs on every 68020+
 Amiga and finds out by itself whether a Vampire (68080, AMMX, SAGA, Arne)
 is there.
+
+
+NEW IN 1.1.5
+------------
+
+Button panels:
+  * New internal command ButtonPanel: panels of extra buttons in windows
+    of their own, beside DOpus. The menu "Vampire Mods" has it as
+    "Button panel"; "*ButtonPanel Name" opens that panel directly.
+  * The buttons are those of DOpus: name, colours, a function for the left
+    click and one for the right click, a key, flags, stack, priority, delay.
+  * Choose the grid: 4 x 4, 8 x 8, 2 x 10 or any number of columns and rows;
+    "Add a row" for more, with a scroll bar. The window can be resized.
+  * Click an empty place, or Shift-click a button, to edit it. "DOpus
+    commands" lists the internal commands, "Program" picks a file.
+    "Clear" and Ok empties the button.
+  * "Button commands" (next to "DOpus commands") opens the list of the codes
+    you can use in a function, each one explained: {f} the first selected
+    file, {F} all of them, {d} the destination drawer, {Rf} asks for a
+    file... Double click and the code goes where the cursor is; the window
+    stays open to add more.
+  * Every button can do two things: one with the left button of the mouse,
+    one with the right. In the editing window "Left click / Right click"
+    changes side; Shift-right-click on a button opens it on the right side.
+    The small corner says that there is a second function: hold the right
+    button down to read its name, move away before releasing to do nothing.
+    Each side has its own colours. "Corner" sets the colour of the corner,
+    "A" (automatic) uses the background of the right side, or another colour
+    that can be seen.
+  * The panel menu is on its title bar (over the buttons the right mouse
+    button runs the second function). From there: new panel, a panel made
+    from the current DOpus bank, a DOpus bank made from the panel.
+  * "Open together with DOpus" (menu or Settings). They hide when DOpus is
+    iconified or its screen closes, and come back with it (a button being
+    edited in that moment is not saved).
+  * "Stay open when DOpus is an icon" (menu or Settings, for each panel):
+    that panel remains and its buttons keep working; if DOpus had a screen
+    of its own, the panel moves to the Workbench until DOpus is back.
+    Commands that need the file lists do nothing, those that need a file
+    ask for it. The command UnIconify in a button brings DOpus back.
+  * "Manage the panels..." in the menu: open, new, edit (name, grid,
+    options), copy and delete a panel. Delete asks first.
+  * Every panel has its own iconify gadget. In Settings: iconified as a
+    title bar (gadget or right click to open it) or as a Workbench icon.
+  * Drag something on a button and it sets itself: a drawer opens in the
+    active list, a program is started (from its icon if it has one), a
+    script is run, any other file opens like a double-click. From the
+    DOpus lists on any screen, or from Workbench icons when the panel is
+    on the Workbench. Several files fill the empty buttons. If the button
+    is in use, DOpus asks: replace it, or give it the file.
+  * New internal command OpenFile <file>: like a double-click on it.
+  * DOpusCmd 1.3: "panels" and "panel" let scripts and AI agents read,
+    press and set the buttons. Replacing or deleting asks you first; the
+    new Confirm switch of AgenteIA turns the questions off.
+  * Iconify sent by DOpusCmd or by a panel button no longer stops the
+    commands that follow until DOpus is opened again by hand.
+  * Position and size of every panel are always saved, a moment after you
+    move or resize it; so is the position of its title bar.
+  * Panels are readable text files: S:DOpusTasti/<name>.tasti.
+
+Vampire Mods menu:
+  * If your configuration is older than the Vampire Edition, DOpus asks once
+    whether to add the menu with Vampire Center, AgenteIA, Undo, Enter
+    archive and Button panel. Nothing else changes.
+
+Small things:
+  * DirectoryOpus -c<configuration> from the Shell was ignored when it was
+    the last word of the line. Names with spaces: -c"Work:My drawer/Test".
+  * With small fonts the cursor frame covered part of the letters: it is
+    dotted above and below now.
+  * ConfigOpus, list of the internal commands: ButtonPanel, EnterArchive,
+    FLAC and Undo were missing.
+  * With the trace on, external commands also write their return code.
 
 
 NEW IN 1.1.4
@@ -454,7 +527,7 @@ choose, dopus4vamp.library to LIBS:, the catalogs of the languages you
 pick to LOCALE:Catalogs/, the file classes to S: (it asks before
 replacing yours) and optionally DOpusCmd and DOpusRT to C:. An existing
 configuration is never touched; on a first installation the default
-configuration is installed. Version 1.1.4 needs dopus4vamp.library 22.20,
+configuration is installed. Version 1.1.5 needs dopus4vamp.library 22.20,
 the same as 1.1.2.
 
 Manual installation: copy the drawer anywhere, copy
@@ -471,7 +544,8 @@ if you used the function; delete them from both places:
 
     DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
     DOpusMP3 DOpusFLAC DOpusAMMX DOpusSchermoImmagini DOpusAgent
-    DOpusAsync
+    DOpusAgentAsk
+    DOpusAsync DOpusTasti DOpusMenuVamp
     DOpusToolAIPath DOpusTrace DOpusTracePath
     DOpusVampDir DOpusPlayer DOpusPlayPos DOpusAvvio
 
@@ -542,7 +616,7 @@ unofficial, free, GPL derived version, as allowed by the license.
 
 [ITALIANO]
 
-Directory Opus 4 Vampire Edition 1.1.4
+Directory Opus 4 Vampire Edition 1.1.5
 ======================================
 
 Il classico file manager a due pannelli Directory Opus 4 (sorgenti GPL di
@@ -559,8 +633,87 @@ si chiama "4 Vampire Edition" invece di un numero 4.1x.
 Si installa accanto a qualsiasi altro Opus: usa una sua libreria,
 dopus4vamp.library, e non tocca mai dopus.library.
 
-Questa e' la versione 1.1.4. Il pacchetto e' UNO SOLO: gira su ogni
+Questa e' la versione 1.1.5. Il pacchetto e' UNO SOLO: gira su ogni
 Amiga 68020+ e riconosce da solo se c'e' un Vampire (68080, AMMX, SAGA, Arne).
+
+
+NOVITA' DELLA 1.1.5
+-------------------
+
+Pannelli di pulsanti:
+  * Nuovo comando interno ButtonPanel: pannelli di pulsanti in piu', in
+    finestre a parte, accanto a DOpus. Nel menu "Vampire Mods" e' la voce
+    "Button panel"; "*ButtonPanel Nome" apre subito quel pannello.
+  * I pulsanti sono come quelli di DOpus: nome, colori, una funzione col clic
+    sinistro e una col destro, tasto, flag, stack, priorita', ritardo.
+  * La griglia la scegli tu: 4 x 4, 8 x 8, 2 x 10 o quante colonne e righe
+    vuoi; "Aggiungi una riga" per averne altre, con la barra di
+    scorrimento. La finestra si ridimensiona.
+  * Clic su un posto vuoto, o Shift (Maiuscole) + clic su un pulsante, per
+    modificarlo. "Comandi DOpus" elenca i comandi interni, "Programma"
+    sceglie un file. "Svuota" e Ok toglie il pulsante.
+  * "Comandi bottone" (accanto a "Comandi DOpus") apre l'elenco dei codici
+    da usare in una funzione, con la spiegazione: {f} il primo file
+    selezionato, {F} tutti, {d} il cassetto destinazione, {Rf} chiede un
+    file... Doppio clic e il codice entra dov'e' il cursore; la finestra
+    resta aperta per metterne altri.
+  * Ogni pulsante puo' fare due cose: una col clic sinistro e una col destro.
+    Nella finestra di modifica "Clic sinistro / Clic destro" cambia lato;
+    Shift (Maiuscole) + clic destro su un pulsante la apre gia' sul lato
+    destro.
+    L'angolino dice che c'e' una seconda funzione: tieni premuto il destro
+    per leggerne il nome, e spostati prima di lasciare per non fare niente.
+    Ogni lato ha i suoi colori. "Angolino" sceglie il colore dell'angolino,
+    "A" (automatico) usa lo sfondo del clic destro, o un altro colore che si
+    veda.
+  * Il menu del pannello e' sulla barra del titolo (sui pulsanti il tasto
+    destro esegue la seconda funzione). Da li': nuovo pannello, un pannello
+    fatto dalla bancata di DOpus, una bancata di DOpus fatta dal pannello.
+  * "Apri insieme a DOpus" (menu o Impostazioni). I pannelli si nascondono
+    quando DOpus diventa un'icona o chiude lo schermo, e tornano con lui
+    (un pulsante che stavi modificando in quel momento non si salva).
+  * "Resta fuori con DOpus a icona" (menu o Impostazioni, per ogni
+    pannello): quel pannello rimane e i suoi pulsanti funzionano; se DOpus
+    aveva uno schermo suo, il pannello passa sul Workbench finche' DOpus
+    non torna. I comandi che lavorano sulle liste non fanno niente, quelli
+    che vogliono un file lo chiedono. Un pulsante UnIconify riapre DOpus.
+  * "Gestisci i pannelli..." nel menu: apri, nuovo, modifica (nome,
+    griglia, opzioni), copia e cancella un pannello. Cancella chiede
+    conferma.
+  * Ogni pannello ha il suo pulsantino "iconifica". Nelle Impostazioni:
+    ridotto a barra del titolo (pulsantino o clic destro per riaprirlo) o
+    a icona sul Workbench.
+  * Trascina qualcosa su un pulsante e si imposta da solo: un cassetto si
+    apre nella lista attiva, un programma si avvia (come dalla sua icona,
+    se ce l'ha), uno script si esegue, ogni altro file si apre come col
+    doppio clic. Dalle liste di DOpus su qualsiasi schermo, o dalle icone
+    del Workbench se il pannello sta sul Workbench. Piu' file riempiono i
+    pulsanti vuoti. Se il pulsante e' gia' usato DOpus chiede: sostituirlo
+    o passargli il file.
+  * Nuovo comando interno OpenFile <file>: come un doppio clic sul file.
+  * DOpusCmd 1.3: con "panels" e "panel" script e agenti IA leggono,
+    premono e impostano i pulsanti. Per sostituire o cancellare lo chiede
+    prima a te; il nuovo interruttore Conferme di AgenteIA toglie le domande.
+  * Iconify mandato da DOpusCmd o dal pulsante di un pannello non ferma piu'
+    i comandi successivi finche' DOpus non si riapre a mano.
+  * Posizione e misura di ogni pannello si salvano sempre, un attimo dopo
+    averlo spostato o ridimensionato; anche il posto della barra.
+  * I pannelli sono testi leggibili: S:DOpusTasti/<nome>.tasti.
+
+Menu Vampire Mods:
+  * Se la tua configurazione e' piu' vecchia della Vampire Edition, DOpus
+    chiede una volta se aggiungere il menu con Vampire Center, AgenteIA,
+    Undo, Enter archive e Button panel. Il resto non cambia.
+
+Piccole cose:
+  * DirectoryOpus -c<configurazione> dalla Shell era ignorato quando era
+    l'ultima parola della riga. Nomi con spazi: -c"Work:Mia dir/Prova".
+  * Con i caratteri piccoli la cornice del cursore copriva parte delle
+    lettere: ora sopra e sotto e' tratteggiata.
+  * ConfigOpus, elenco dei comandi interni: mancavano ButtonPanel,
+    EnterArchive, FLAC e Undo.
+  * Con la traccia accesa i comandi esterni scrivono anche il codice di
+    ritorno.
 
 
 NOVITA' DELLA 1.1.4
@@ -995,7 +1148,7 @@ scegli, dopus4vamp.library in LIBS:, i cataloghi delle lingue scelte in
 LOCALE:Catalogs/, le classi di file in S: (chiede prima di sostituire le
 tue) e, a scelta, DOpusCmd e DOpusRT in C:. Una configurazione esistente
 non viene mai toccata; alla prima installazione si installa quella
-predefinita. La 1.1.4 usa dopus4vamp.library 22.20, la stessa della 1.1.2.
+predefinita. La 1.1.5 usa dopus4vamp.library 22.20, la stessa della 1.1.2.
 
 Installazione manuale: copia la cartella dove vuoi, copia
 Libs/dopus4vamp.library in LIBS:, avvia DirectoryOpus.
@@ -1011,7 +1164,8 @@ solo se hai usato la funzione; cancellali da tutti e due i posti:
 
     DOpusLastDir0 DOpusLastDir1 DOpusAudio DOpusAudioCh DOpusAudioVol
     DOpusMP3 DOpusFLAC DOpusAMMX DOpusSchermoImmagini DOpusAgent
-    DOpusAsync
+    DOpusAgentAsk
+    DOpusAsync DOpusTasti DOpusMenuVamp
     DOpusToolAIPath DOpusTrace DOpusTracePath
     DOpusVampDir DOpusPlayer DOpusPlayPos DOpusAvvio
 

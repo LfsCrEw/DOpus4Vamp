@@ -1895,6 +1895,11 @@ struct DefaultString
         {STR_FUNCTIONLIST_COMMENTREC,"CommentRec    -  Comment also inside dirs"},  /* PORT 1.1.1 */
         {STR_FUNCTIONLIST_MP3,"MP3           -  Switch MP3 playing on/off"},  /* PORT 1.1.1 */
         {STR_OP_GENERAL_NONAMEBALLOON,"No balloon on cut names"},  /* PORT 1.1.4 */
+        {STR_FUNCTIONLIST_BUTTONPANEL,"ButtonPanel   -    Panel of extra buttons"},  /* PORT 1.1.5 */
+        {STR_FUNCTIONLIST_ENTERARCHIVE,"EnterArchive  -  Enter selected archive"},  /* PORT 1.1.5 */
+        {STR_FUNCTIONLIST_FLAC,"FLAC          - Switch FLAC playing on/off"},  /* PORT 1.1.5 */
+        {STR_FUNCTIONLIST_UNDO,"Undo          -   Undo last operation"},  /* PORT 1.1.5 */
+        {STR_FUNCTIONLIST_OPENFILE,"OpenFile      - Open a file (double-click)"},  /* PORT 1.1.5 */
 
         {STR_STRING_COUNT,NULL}};
 
